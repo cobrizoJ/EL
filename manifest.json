@@ -1,0 +1,114 @@
+{
+  "version": "1.1.0",
+  "last_updated": "2026-12-01T20:45:00+09:00",
+  "pipeline_config": {
+    "lectures_dir": "자료실",
+    "demo_answers_dir": "데모답안",
+    "videos_dir": "영상자료",
+    "style_guide_path": "./data/a_plus_style_guide.md",
+    "exam_sheet_template": "자료실/답안지 양식.pdf"
+  },
+  "processed_files": [
+    {
+      "file_path": "자료실/1간선_01.배전배선 시공(기본이해 및 정리)rev8.pdf",
+      "category": "lecture",
+      "subject_code": "SUBJ01",
+      "processed_at": "2026-11-30T22:21:00+09:00",
+      "generated_topics": [
+        "SUBJ01_01_feeder_design_and_load_calculation",
+        "SUBJ01_02_distribution_systems_and_lvdc",
+        "SUBJ01_03_wiring_topologies_and_kec232_conduits",
+        "SUBJ01_04_cable_tray_trench_and_busduct",
+        "SUBJ01_05_underground_cables_and_utility_tunnels"
+      ]
+    },
+    {
+      "file_path": "자료실/답안지 양식.pdf",
+      "category": "exam_sheet_template",
+      "processed_at": "2026-12-01T20:45:00+09:00",
+      "note": "22줄×4칸(좌측 목차 3열 + 본문) 기술사 실전 답안지 양식 UI 적용"
+    },
+    {
+      "file_path": "데모답안/20250311_권성진_배전배선(1).pdf",
+      "category": "a_plus_demo_answer",
+      "processed_at": "2026-11-30T22:17:38+09:00",
+      "note": "A+ 스타일 가이드 추출 완료"
+    },
+    {
+      "file_path": "데모답안/20250311_김호일_배전배선(1).pdf",
+      "category": "a_plus_demo_answer",
+      "processed_at": "2026-11-30T22:17:38+09:00",
+      "note": "A+ 스타일 가이드 추출 완료"
+    },
+    {
+      "file_path": "데모답안/20250311_박명석_배전배선(1).pdf",
+      "category": "a_plus_demo_answer",
+      "processed_at": "2026-11-30T22:17:38+09:00",
+      "note": "A+ 스타일 가이드 추출 완료"
+    }
+  ],
+  "subjects": [
+    {
+      "subject_code": "SUBJ01",
+      "subject_name": "1과목. 배전 및 배선설비 시공·설계 (간선)",
+      "source_folder": "자료실",
+      "topics": [
+        {
+          "topic_id": "SUBJ01_01_feeder_design_and_load_calculation",
+          "number": "01",
+          "slug": "feeder_design_and_load_calculation",
+          "title": "간선설비 설계절차(KDS 32 25 10) 및 부하용량 산정",
+          "json_path": "./data/topics/SUBJ01_01_feeder_design_and_load_calculation.json",
+          "source_pages": "pp. 11~27",
+          "question_count": 2,
+          "regulation_count": 4,
+          "legacy_suspected_count": 1
+        },
+        {
+          "topic_id": "SUBJ01_02_distribution_systems_and_lvdc",
+          "number": "02",
+          "slug": "distribution_systems_and_lvdc",
+          "title": "교류 배전방식·배전전압 결정 및 구내 직류(LVDC) 배전",
+          "json_path": "./data/topics/SUBJ01_02_distribution_systems_and_lvdc.json",
+          "source_pages": "pp. 29~49",
+          "question_count": 2,
+          "regulation_count": 3,
+          "legacy_suspected_count": 2
+        },
+        {
+          "topic_id": "SUBJ01_03_wiring_topologies_and_kec232_conduits",
+          "number": "03",
+          "slug": "wiring_topologies_and_kec232_conduits",
+          "title": "간선의 배선방식(4대 방식) 및 KEC 232 배선설비(전선관·덕트) 시공기준",
+          "json_path": "./data/topics/SUBJ01_03_wiring_topologies_and_kec232_conduits.json",
+          "source_pages": "pp. 51~82",
+          "question_count": 2,
+          "regulation_count": 5,
+          "legacy_suspected_count": 0
+        },
+        {
+          "topic_id": "SUBJ01_04_cable_tray_trench_and_busduct",
+          "number": "04",
+          "slug": "cable_tray_trench_and_busduct",
+          "title": "배선설비 경제성 선정 및 케이블트레이·트렌치·버스덕트 시공기준",
+          "json_path": "./data/topics/SUBJ01_04_cable_tray_trench_and_busduct.json",
+          "source_pages": "pp. 83~120",
+          "question_count": 2,
+          "regulation_count": 5,
+          "legacy_suspected_count": 1
+        },
+        {
+          "topic_id": "SUBJ01_05_underground_cables_and_utility_tunnels",
+          "number": "05",
+          "slug": "underground_cables_and_utility_tunnels",
+          "title": "지중전선로(KEC 334) 시공방식 및 공동구 전기설비·케이블 방화대책",
+          "json_path": "./data/topics/SUBJ01_05_underground_cables_and_utility_tunnels.json",
+          "source_pages": "pp. 121~141",
+          "question_count": 2,
+          "regulation_count": 5,
+          "legacy_suspected_count": 0
+        }
+      ]
+    }
+  ]
+}
