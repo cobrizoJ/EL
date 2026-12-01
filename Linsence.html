@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>건축전기설비기술사 A+ 웹 가이드북 (1과목 데모 파이프라인)</title>
+
+  <!-- KaTeX CSS & JS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Marked.js (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
+  <!-- Mermaid.js (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+
+  <!-- Local Study Data Bundle & Technical SVG Diagrams (Works via file:// without a web server) -->
+  <script src="./data/diagrams.js"></script>
+  <script src="./data/bundle.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-sidebar: #1e293b;
+      --bg-surface: #ffffff;
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      line-height: 1.6;
+    }
+
+    /* 1. Left Sidebar (Collapsible via Tab) */
+    .sidebar {
+      width: 280px;
+      min-width: 280px;
+      background-color: var(--bg-dark);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #334155;
+      z-index: 20;
+      position: relative;
+      transition: margin-left 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar.collapsed {
+      margin-left: -280px;
+    }
+
+    /* Protruding Folder-Style Tab on Sidebar Right Edge */
+    .sidebar-edge-tab {
+      position: absolute;
+      top: 50%;
+      right: -24px;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 84px;
+      background-color: #1e293b;
+      color: #93c5fd;
+      border: 1px solid #334155;
+      border-left: none;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      z-index: 30;
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.18);
+      transition: background-color 0.15s, color 0.15s;
+      user-select: none;
+      padding: 0;
+    }
+
+    .sidebar-edge-tab:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .sidebar-edge-tab .tab-icon {
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    .sidebar-edge-tab .tab-vertical-text {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .sidebar-header {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      border-bottom: 1px solid #334155;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(59, 130, 246, 0.25);
+      color: #93c5fd;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+    }
+
+    .sidebar-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .sidebar-subtitle {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .subject-selector-box {
+      padding: 14px 16px;
+      background-color: var(--bg-sidebar);
+      border-bottom: 1px solid #334155;
+    }
+
+    .subject-selector-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .subject-select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .subject-select:focus {
+      border-color: #60a5fa;
+    }
+
+    .topic-list-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .topic-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      padding: 4px 8px 10px;
+      text-transform: uppercase;
+    }
+
+    .topic-item {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background-color: rgba(30, 41, 59, 0.65);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topic-item:hover {
+      background-color: #1e293b;
+      border-color: #475569;
+    }
+
+    .topic-item.active {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      border-color: #60a5fa;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .topic-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .topic-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: #93c5fd;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .topic-item.active .topic-num {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .topic-pages {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .topic-item.active .topic-pages {
+      color: #dbeafe;
+    }
+
+    .topic-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.4;
+    }
+
+    .topic-badges {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-badge {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+    }
+
+    .mini-badge.warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .sidebar-footer {
+      padding: 12px 16px;
+      background-color: #090e1a;
+      border-top: 1px solid #1e293b;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .sidebar-footer strong {
+      color: #e2e8f0;
+    }
+
+    .style-guide-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      background-color: #1e293b;
+      color: #93c5fd;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .style-guide-btn:hover {
+      background-color: #334155;
+      color: #ffffff;
+    }
+
+    /* 2. Main Layout & Ultra-Compact Single Top Control Bar */
+    .main-wrapper {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 5px 16px;
+      min-height: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      box-shadow: var(--shadow);
+      z-index: 15;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sidebar-top-toggle {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: #f8fafc;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .sidebar-top-toggle:hover {
+      background-color: #e2e8f0;
+    }
+
+    .plan-selector-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background-color: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 2px 4px;
+      border-radius: 7px;
+    }
+
+    .plan-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0 5px;
+    }
+
+    .plan-btn {
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: none;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .plan-btn:hover {
+      background-color: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    .plan-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Compact Learning Status & Step Countdown Timer (Right Next to Course Selector) */
+    .timer-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 7px;
+    }
+
+    .stage-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stage-pill {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background-color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stage-pill.active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .stage-pill.done {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .stage-arrow {
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    .timer-display {
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 48px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .timer-display.running {
+      color: #dc2626;
+    }
+
+    .timer-controls {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .timer-btn {
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .timer-btn.primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .timer-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Integrated Compact Tabs in Topbar */
+    .tabs-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .tab-btn {
+      padding: 5px 12px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tab-btn:hover {
+      color: var(--accent);
+      background-color: #f1f5f9;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    .tab-count {
+      font-size: 10.5px;
+      padding: 0 6px;
+      border-radius: 99px;
+      background-color: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active .tab-count {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* 3. Main Scrollable Content Area (Maximized Study Space) */
+    .content-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 24px 40px;
+    }
+
+    .tab-pane {
+      display: none;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Keywords */
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .keyword-chip {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Formulas */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 14px;
+    }
+
+    .formula-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .formula-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .formula-math {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      margin-bottom: 8px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .formula-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Markdown Rendered Content */
+    .markdown-body h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 18px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .markdown-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 14px 0 8px;
+    }
+
+    .markdown-body p {
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .markdown-body li {
+      margin-bottom: 4px;
+    }
+
+    .markdown-body hr {
+      border: none;
+      border-top: 1px dashed #cbd5e1;
+      margin: 16px 0;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 13px;
+    }
+
+    .markdown-body th, .markdown-body td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .markdown-body th {
+      background-color: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .markdown-body tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    .markdown-body pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 12.5px;
+      margin: 12px 0;
+    }
+
+    .mermaid-container {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .mermaid-container svg {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Video Reference Box */
+    .video-ref-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .video-ref-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .video-path-badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e40af;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timestamp-badge {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      font-family: monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .instructor-tip {
+      font-size: 13.5px;
+      color: #1e293b;
+      background-color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border-left: 4px solid #f59e0b;
+    }
+
+    /* Tab 2: Visual Blueprint & Authentic Exam Answer Sheet (답안지 양식.pdf 22줄 규격) */
+    .practice-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-filter-group, .sheet-mode-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .toolbar-pill {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: #f8fafc;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toolbar-pill:hover {
+      background-color: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    .toolbar-pill.active {
+      background-color: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    .question-card {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* 3-Second Scan Blueprint Header */
+    .q-top-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .score-badge {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .score-badge.s10 {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    .score-badge.s25 {
+      background-color: #fae8ff;
+      color: #86198f;
+    }
+
+    .blueprint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      background: linear-gradient(90deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .bp-flow-step {
+      background-color: #ffffff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .bp-arrow {
+      color: #60a5fa;
+      font-weight: 800;
+    }
+
+    .bp-draw-tag {
+      background-color: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .question-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .action-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-answer-btn {
+      padding: 6px 14px;
+      border-radius: 7px;
+      border: none;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .toggle-answer-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .toggle-pad-btn {
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: 1px solid #94a3b8;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toggle-pad-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Collapsible Ruled Exam Practice Pad */
+    .practice-pad-drawer {
+      display: none;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .practice-pad-drawer.open {
+      display: block;
+    }
+
+    .memo-area-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .answer-textarea {
+      width: 100%;
+      min-height: 196px;
+      padding: 6px 12px 6px 46px;
+      border-radius: 4px;
+      border: 2px solid #1e293b;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(90deg, transparent 38px, #cbd5e1 38px, #cbd5e1 39px, transparent 39px),
+        repeating-linear-gradient(to bottom, #ffffff 0px, #ffffff 27px, #cbd5e1 27px, #cbd5e1 28px);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 28px;
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+
+    .answer-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .clear-memo-btn {
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Model Answer Exam Sheets Container */
+    .model-answer-box {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .model-answer-box.open {
+      display: block;
+    }
+
+    .exam-sheets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .exam-sheets-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    /* Authentic 답안지 양식.pdf Paper Card */
+    .exam-sheet-paper {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px 16px 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .exam-sheet-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+      padding: 0 2px;
+    }
+
+    .exam-sheet-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .exam-sheet-pagenum {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 13px;
+      color: #0f172a;
+    }
+
+    /* Outer Solid Border + 3 Left Dotted Margin Columns (38px | 28px | 26px) */
+    .exam-sheet-frame {
+      border: 2.2px solid #0f172a;
+      position: relative;
+      background-color: #ffffff;
+    }
+
+    .exam-sheet-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right,
+          transparent 38px, #94a3b8 38px, #94a3b8 39px,
+          transparent 39px, transparent 66px, #94a3b8 66px, #94a3b8 67px,
+          transparent 67px, transparent 92px, #94a3b8 92px, #94a3b8 93px,
+          transparent 93px);
+      opacity: 0.65;
+      z-index: 1;
+    }
+
+    .exam-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      min-height: 28px;
+      border-bottom: 1px dotted #94a3b8;
+      font-size: 12.5px;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+
+    .exam-row:last-child {
+      border-bottom: none;
+    }
+
+    .exam-row.question-row {
+      background-color: rgba(241, 245, 249, 0.75);
+      border-bottom: 1.5px solid #334155;
+      font-weight: 800;
+      padding: 4px 8px 4px 0;
+    }
+
+    .exam-row.section-row {
+      background-color: rgba(239, 246, 255, 0.45);
+    }
+
+    .exam-c1 {
+      width: 38px;
+      min-width: 38px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12px;
+      color: #1e3a8a;
+    }
+
+    .exam-c2 {
+      width: 28px;
+      min-width: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12px;
+      color: #0f172a;
+    }
+
+    .exam-c3 {
+      width: 26px;
+      min-width: 26px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 11.5px;
+      color: #334155;
+    }
+
+    .exam-c-text {
+      flex: 1;
+      padding: 3px 10px 3px 6px;
+      word-break: keep-all;
+    }
+
+    .exam-subnote {
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* Full-Width Visual Diagram Block inside Exam Sheet (No side elements, zero empty margin) */
+    .exam-visual-block {
+      position: relative;
+      z-index: 2;
+      padding: 6px 8px;
+      border-bottom: 1px dotted #94a3b8;
+      display: block;
+      background-color: #ffffff;
+    }
+
+    @media (max-width: 680px) {
+      .exam-sheets-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .exam-svg-box {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1.5px solid #1e293b;
+      border-radius: 4px;
+      padding: 5px 8px;
+      display: block;
+    }
+
+    .exam-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Crisp Full-Width Dark-Ink Table inside Exam Sheet */
+    .exam-table-wrap {
+      position: relative;
+      z-index: 2;
+      padding: 5px 8px 6px 8px;
+      border-bottom: 1px dotted #94a3b8;
+      background-color: #ffffff;
+      overflow-x: auto;
+    }
+
+    .exam-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.6px solid #0f172a;
+      background-color: #ffffff;
+      font-size: 11.8px;
+      line-height: 1.42;
+    }
+
+    .exam-table th, .exam-table td {
+      border: 1px solid #475569;
+      padding: 5px 7px;
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    .exam-table th {
+      background-color: #f1f5f9;
+      font-weight: 800;
+      text-align: center;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .exam-table td.svg-cell {
+      text-align: center;
+      padding: 4px 6px;
+      background-color: #ffffff;
+    }
+
+    .exam-table td.svg-cell svg {
+      width: 100%;
+      max-height: 120px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* End Line & Red Pen A+ Grade Stamp */
+    .exam-end-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 36px;
+      border-bottom: none;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      color: #0f172a;
+    }
+
+    .red-aplus-mark {
+      position: absolute;
+      right: 12px;
+      bottom: 4px;
+      z-index: 5;
+      color: #dc2626;
+      font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', serif;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1;
+      transform: rotate(-10deg);
+      border: 2px solid rgba(220, 38, 38, 0.55);
+      border-radius: 50%;
+      padding: 4px 9px;
+      background: rgba(254, 242, 242, 0.78);
+      pointer-events: none;
+    }
+
+    .exam-sheet-footer {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      padding-top: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .instructor-comment-bar {
+      margin-top: 10px;
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: #78350f;
+    }
+
+    .aplus-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fef2f2;
+      color: #dc2626;
+      border: 1.5px solid #fca5a5;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    /* Tab 3: Regulation Check */
+    .reg-filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .reg-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      background-color: #ffffff;
+      transition: all 0.15s;
+    }
+
+    .reg-item.legacy-suspected {
+      background-color: #fffbeb;
+      border: 2px solid #f59e0b;
+    }
+
+    .reg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .reg-code {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e3a8a;
+      background-color: #dbeafe;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .reg-item.legacy-suspected .reg-code {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .reg-status-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .reg-status-badge.ok {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .reg-status-badge.legacy {
+      background-color: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .reg-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .reg-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      background-color: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .reg-item.legacy-suspected .reg-value {
+      background-color: #fef3c7;
+      border-left-color: #d97706;
+    }
+
+    .reg-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Modal for Style Guide */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      border: none;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Left Sidebar (Collapsible) -->
+  <aside id="sidebar" class="sidebar">
+    <button id="sidebarEdgeTab" class="sidebar-edge-tab" title="좌측 목차 접기/펼치기">
+      <span id="sidebarEdgeIcon" class="tab-icon">◀</span>
+      <span class="tab-vertical-text">목차</span>
+    </button>
+
+    <div class="sidebar-header">
+      <span class="brand-badge">A+ Demo Pipeline</span>
+      <div class="sidebar-title">건축전기설비기술사<br/>웹 가이드북</div>
+      <div class="sidebar-subtitle">누적 파이프라인 (manifest.json 연동)</div>
+    </div>
+
+    <div class="subject-selector-box">
+      <label class="subject-selector-label" for="subjectSelect">과목 선택 (Subject)</label>
+      <select id="subjectSelect" class="subject-select"></select>
+    </div>
+
+    <div class="topic-list-container">
+      <div class="topic-list-header">
+        <span>핵심 주제 리스트 (Topics)</span>
+        <span id="topicCountLabel">0개</span>
+      </div>
+      <div id="topicList"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div>처리된 원본 파일: <strong id="processedFileCount">0</strong>개</div>
+      <div style="margin-top: 2px;">최종 업데이트: <span id="lastUpdatedLabel">-</span></div>
+      <button id="openStyleGuideBtn" class="style-guide-btn">📄 A+ 답안 스타일 가이드 보기</button>
+    </div>
+  </aside>
+
+  <!-- 2. Main Area -->
+  <div class="main-wrapper">
+    <!-- Single Ultra-Slim Top Control Bar (Course + Learning Status + Tabs) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="sidebarTopToggleBtn" class="sidebar-top-toggle" title="좌측 과목·주제 목록 숨기기/보이기">
+          <span id="sidebarTopIcon">◀</span>
+          <span id="sidebarTopLabel">목차 숨김</span>
+        </button>
+
+        <div id="planSelectorGroup" class="plan-selector-group" title="공부량 코스 선택">
+          <span class="plan-label">⏱️ 코스</span>
+          <button class="plan-btn" data-plan="light_60">60분</button>
+          <button class="plan-btn active" data-plan="standard_90">90분</button>
+          <button class="plan-btn" data-plan="deep_120">120분</button>
+        </div>
+
+        <div class="timer-bar" title="단계별 학습현황 타이머">
+          <div class="stage-pills">
+            <div class="stage-pill active" data-stage="learn">
+              <span>학습</span>
+              <strong id="stageLearnMin">35m</strong>
+            </div>
+            <span class="stage-arrow">▸</span>
+            <div class="stage-pill" data-stage="solve">
+              <span>풀이</span>
+              <strong id="stageSolveMin">40m</strong>
+            </div>
+            <span class="stage-arrow">▸</span>
+            <div class="stage-pill" data-stage="review">
+              <span>복기</span>
+              <strong id="stageReviewMin">15m</strong>
+            </div>
+          </div>
+
+          <div id="timerDisplay" class="timer-display">35:00</div>
+
+          <div class="timer-controls">
+            <button id="timerStartPauseBtn" class="timer-btn primary">시작</button>
+            <button id="timerNextStageBtn" class="timer-btn">다음</button>
+            <button id="timerResetBtn" class="timer-btn">리셋</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabs-nav">
+        <button class="tab-btn active" data-tab="tab-learn">
+          <span>1. 핵심 학습</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-questions">
+          <span>2. 실전 문제</span>
+          <span id="tabQuestionCount" class="tab-count">2</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-regulations">
+          <span>3. 법규 체크</span>
+          <span id="tabRegCount" class="tab-count">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="content-body">
+      <!-- Tab 1: Core Study -->
+      <section id="tab-learn" class="tab-pane active">
+        <div class="card">
+          <div class="card-title">
+            <span>🔑 핵심 암기 키워드 (Keywords)</span>
+          </div>
+          <div id="keywordsContainer" class="keyword-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📘 이론 핵심 요약 (Lecture Fact Summary)</span>
+          </div>
+          <div id="summaryMarkdownContainer" class="markdown-body"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📐 필수 암기 수식 (LaTeX Formulas)</span>
+          </div>
+          <div id="formulasContainer" class="formula-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📊 핵심 계통도 및 플로우차트 (Mermaid Diagram)</span>
+          </div>
+          <div id="mermaidContainer" class="mermaid-container"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🎬 매칭된 강의 영상 구간 및 강사 강조 팁 (Video Refs)</span>
+          </div>
+          <div id="videoRefsContainer"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Practice Questions (Authentic 22-Line Exam Answer Sheet View) -->
+      <section id="tab-questions" class="tab-pane">
+        <div class="practice-toolbar">
+          <div class="q-filter-group">
+            <span style="font-size:12px;font-weight:800;color:#475569;margin-right:4px;">📌 문제 선택:</span>
+            <button class="toolbar-pill active" data-qfilter="all">전체 보기</button>
+            <button class="toolbar-pill" data-qfilter="0">[문 1] 10점 단답형 (1교시)</button>
+            <button class="toolbar-pill" data-qfilter="1">[문 2] 25점 서술형 (2~4교시)</button>
+          </div>
+          <div class="sheet-mode-group">
+            <span style="font-size:12px;font-weight:800;color:#475569;margin-right:4px;">📄 답안지 보기 방식:</span>
+            <button class="toolbar-pill active" id="modeSingleColBtn">🔎 1쪽씩 꽉 차게 보기</button>
+            <button class="toolbar-pill" id="modeMultiColBtn">📐 2쪽 나란히 펼쳐보기</button>
+          </div>
+        </div>
+        <div id="questionsContainer"></div>
+      </section>
+
+      <!-- Tab 3: Regulation Check -->
+      <section id="tab-regulations" class="tab-pane">
+        <div class="card">
+          <div class="reg-filter-bar">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 800;">⚖️ 법규 / KEC / KDS 조항 및 수치 체크리스트</h3>
+              <p style="font-size: 12.5px; color: var(--text-secondary);">
+                구 기준(내선규정, 구 판단기준, 2016 설계기준 등)이 의심되는 항목은 <strong style="color: #d97706;">주황색 하이라이트(is_legacy_suspected: true)</strong>로 표시됩니다.
+              </p>
+            </div>
+            <label style="font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+              <input type="checkbox" id="filterLegacyOnly" />
+              <span>⚠️ 구 기준 의심 항목만 보기</span>
+            </label>
+          </div>
+          <div id="regulationsContainer"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- A+ Style Guide Modal -->
+  <div id="styleGuideModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">🏆 건축전기설비기술사 A+ 모범답안 스타일 가이드</div>
+        <button id="closeStyleGuideBtn" class="modal-close">닫기 ✕</button>
+      </div>
+      <div id="styleGuideContent" class="modal-body markdown-body">불러오는 중...</div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Mermaid safely
+    if (window.mermaid) {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'default',
+        securityLevel: 'loose',
+        flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+      });
+    }
+
+    // Safe localStorage wrapper for strict file:// browser policies
+    const memoryStore = {};
+    function safeGetItem(key) {
+      try { return window.localStorage.getItem(key) || ''; }
+      catch (e) { return memoryStore[key] || ''; }
+    }
+    function safeSetItem(key, val) {
+      try { window.localStorage.setItem(key, val); }
+      catch (e) { memoryStore[key] = val; }
+    }
+    function safeRemoveItem(key) {
+      try { window.localStorage.removeItem(key); }
+      catch (e) { delete memoryStore[key]; }
+    }
+
+    // Global State
+    let manifestData = null;
+    let currentSubject = null;
+    let currentTopicData = null;
+    let currentPlanKey = 'standard_90';
+    let currentStage = 'learn'; // 'learn' | 'solve' | 'review'
+    let stageDurationsSec = { learn: 35 * 60, solve: 40 * 60, review: 15 * 60 };
+    let remainingSec = 35 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    let isSingleColSheet = true;
+    let currentQFilter = 'all';
+
+    // Format inline text for Exam Sheet cells/lines (SVG tokens, KaTeX $...$, **bold**, *note*)
+    function formatExamInline(rawStr) {
+      if (!rawStr) return '';
+      let s = String(rawStr);
+
+      // 1. Check for standalone or inline @@SVG:id@@ token
+      s = s.replace(/@@SVG:([a-zA-Z0-9_]+)@@/g, (_, svgId) => {
+        return (window.EXAM_SVGS && window.EXAM_SVGS[svgId]) ? window.EXAM_SVGS[svgId] : `[도식: ${svgId}]`;
+      });
+
+      // 2. Protect inline KaTeX $...$
+      const mathHolders = [];
+      s = s.replace(/\$([^\$\n]+?)\$/g, (_, tex) => {
+        const idx = mathHolders.length;
+        let rendered = tex;
+        if (window.katex) {
+          try {
+            rendered = katex.renderToString(tex.trim(), { displayMode: false, throwOnError: false });
+          } catch (e) {
+            rendered = escapeHtml(tex);
+          }
+        }
+        mathHolders.push(rendered);
+        return `@@INLINE_MATH_${idx}@@`;
+      });
+
+      // 3. Bold & Subnote formatting
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\*([^*]+)\*/g, '<span class="exam-subnote">$1</span>');
+
+      // 4. Restore KaTeX HTML
+      s = s.replace(/@@INLINE_MATH_(\d+)@@/g, (_, idx) => mathHolders[Number(idx)] || '');
+      return s;
+    }
+
+    // Merge wrapped side-note lines so each bullet renders cleanly on full-width ruled lines below the diagram
+    function normalizeDiagramNotes(notes) {
+      const merged = [];
+      (notes || []).forEach((raw) => {
+        const line = String(raw || '');
+        if (!line.trim()) return;
+        if (/^  +/.test(line) && merged.length > 0) {
+          const trimmed = line.trim();
+          const prev = merged[merged.length - 1];
+          if (trimmed.startsWith('•')) {
+            if (prev.trim().endsWith(':')) {
+              merged[merged.length - 1] = prev + ' ' + trimmed.replace(/^•\s*/, '');
+            } else {
+              merged.push(trimmed);
+            }
+          } else {
+            merged[merged.length - 1] = prev + ' ' + trimmed;
+          }
+        } else {
+          merged.push(line.trim());
+        }
+      });
+      return merged;
+    }
+
+    // Build Authentic Exam Answer Sheet HTML (답안지 양식.pdf 규격 - Full-Width Diagrams & Zero Empty Space)
+    function buildExamSheetsHtml(q) {
+      const pages = q.exam_pages || [];
+      const gridClass = isSingleColSheet ? 'exam-sheets-grid single-col' : 'exam-sheets-grid';
+      let sheetsHtml = `<div class="${gridClass}">`;
+
+      pages.forEach((page) => {
+        let rowsHtml = '';
+        let endGrade = '';
+
+        (page.rows || []).forEach((r) => {
+          if (r.kind === 'question') {
+            rowsHtml += `
+              <div class="exam-row question-row">
+                <div class="exam-c1">${escapeHtml(r.c1 || '[문]')}</div>
+                <div class="exam-c-text">${formatExamInline(r.text)}</div>
+              </div>
+            `;
+          } else if (r.kind === 'line') {
+            const isSection = Boolean(r.c1 || (r.c2 && /^\d+\.$/.test(r.c2.trim())));
+            rowsHtml += `
+              <div class="exam-row ${isSection ? 'section-row' : ''}">
+                <div class="exam-c1">${escapeHtml(r.c1 || '')}</div>
+                <div class="exam-c2">${escapeHtml(r.c2 || '')}</div>
+                <div class="exam-c3">${escapeHtml(r.c3 || '')}</div>
+                <div class="exam-c-text">${formatExamInline(r.text)}</div>
+              </div>
+            `;
+          } else if (r.kind === 'visual') {
+            const svgMarkup = (window.EXAM_SVGS && window.EXAM_SVGS[r.svg_id])
+              ? window.EXAM_SVGS[r.svg_id]
+              : `<div style="padding:12px;font-size:12px;">[도식: ${escapeHtml(r.svg_id)}]</div>`;
+            // 1. Render diagram/graph across 100% full width with nothing beside it
+            rowsHtml += `
+              <div class="exam-visual-block">
+                <div class="exam-svg-box">${svgMarkup}</div>
+              </div>
+            `;
+            // 2. Render key notes on full-width ruled lines directly underneath the diagram
+            const fullLines = normalizeDiagramNotes(r.side_notes);
+            fullLines.forEach((noteLine) => {
+              const markerMatch = noteLine.match(/^([①②③④⑤⑥•\*])\s*(.*)$/);
+              const c3Marker = markerMatch ? markerMatch[1] : '';
+              const bodyText = markerMatch ? markerMatch[2] : noteLine;
+              rowsHtml += `
+                <div class="exam-row">
+                  <div class="exam-c1"></div>
+                  <div class="exam-c2"></div>
+                  <div class="exam-c3">${escapeHtml(c3Marker)}</div>
+                  <div class="exam-c-text">${formatExamInline(bodyText)}</div>
+                </div>
+              `;
+            });
+          } else if (r.kind === 'table') {
+            const thHtml = (r.headers || []).map(h => `<th>${formatExamInline(h)}</th>`).join('');
+            const trsHtml = (r.rows || []).map(rowCells => {
+              const tds = rowCells.map(cell => {
+                const isSvg = String(cell).includes('@@SVG:');
+                return `<td class="${isSvg ? 'svg-cell' : ''}">${formatExamInline(cell)}</td>`;
+              }).join('');
+              return `<tr>${tds}</tr>`;
+            }).join('');
+            rowsHtml += `
+              <div class="exam-table-wrap">
+                <table class="exam-table">
+                  <thead><tr>${thHtml}</tr></thead>
+                  <tbody>${trsHtml}</tbody>
+                </table>
+              </div>
+            `;
+          } else if (r.kind === 'end') {
+            if (r.grade) endGrade = r.grade;
+            rowsHtml += `
+              <div class="exam-end-row">${escapeHtml(r.text || '- 끝 -')}</div>
+            `;
+          }
+        });
+
+        const gradeHtml = endGrade ? `<div class="red-aplus-mark">${escapeHtml(endGrade)}</div>` : '';
+
+        sheetsHtml += `
+          <div class="exam-sheet-paper">
+            <div class="exam-sheet-top-meta">
+              <span class="exam-sheet-badge">국가기술자격 기술사 실전 답안지</span>
+              <span class="exam-sheet-pagenum">${page.page_num} page</span>
+            </div>
+            <div class="exam-sheet-frame">
+              ${rowsHtml}
+              ${gradeHtml}
+            </div>
+            <div class="exam-sheet-footer">좋은씨앗 전기·소방 학원(기술사 스터디)</div>
+          </div>
+        `;
+      });
+
+      sheetsHtml += `</div>`;
+      if (q.instructor_comment) {
+        sheetsHtml += `
+          <div class="instructor-comment-bar">
+            <strong>🖍️ 강사 A+ 첨삭 총평:</strong> ${escapeHtml(q.instructor_comment)}
+          </div>
+        `;
+      }
+      return sheetsHtml;
+    }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Helper: Render Markdown + KaTeX + Mermaid inside a container without Markdown-math collisions
+    async function renderRichContent(container, markdownText) {
+      const raw = markdownText || '';
+      const mathTokens = [];
+
+      // Protect fenced code blocks first so $ inside ```...``` is untouched
+      const codeTokens = [];
+      let protectedText = raw.replace(/```[\s\S]*?```/g, (match) => {
+        const idx = codeTokens.length;
+        codeTokens.push(match);
+        return `@@CODE_BLOCK_${idx}@@`;
+      });
+
+      // Extract display math $$...$$
+      protectedText = protectedText.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => {
+        const idx = mathTokens.length;
+        mathTokens.push({ tex: tex.trim(), display: true });
+        return `@@MATH_TOKEN_${idx}@@`;
+      });
+
+      // Extract inline math $...$
+      protectedText = protectedText.replace(/\$([^\$\n]+?)\$/g, (_, tex) => {
+        const idx = mathTokens.length;
+        mathTokens.push({ tex: tex.trim(), display: false });
+        return `@@MATH_TOKEN_${idx}@@`;
+      });
+
+      // Restore code blocks before Markdown parse
+      protectedText = protectedText.replace(/@@CODE_BLOCK_(\d+)@@/g, (_, idx) => codeTokens[Number(idx)]);
+
+      // Parse Markdown
+      let html = window.marked ? marked.parse(protectedText) : `<pre>${escapeHtml(protectedText)}</pre>`;
+
+      // Restore math tokens with KaTeX rendered HTML
+      html = html.replace(/@@MATH_TOKEN_(\d+)@@/g, (_, idx) => {
+        const item = mathTokens[Number(idx)];
+        if (!item) return '';
+        if (window.katex) {
+          try {
+            return katex.renderToString(item.tex, {
+              displayMode: item.display,
+              throwOnError: false
+            });
+          } catch (e) {
+            return escapeHtml(item.tex);
+          }
+        }
+        return item.display ? `$$${escapeHtml(item.tex)}$$` : `$${escapeHtml(item.tex)}$`;
+      });
+
+      container.innerHTML = html;
+
+      // Convert ```mermaid code blocks into div.mermaid
+      const mermaidCodeBlocks = container.querySelectorAll('pre code.language-mermaid');
+      mermaidCodeBlocks.forEach((codeBlock) => {
+        const pre = codeBlock.parentElement;
+        const div = document.createElement('div');
+        div.className = 'mermaid';
+        div.dataset.mermaidSrc = codeBlock.textContent;
+        div.textContent = codeBlock.textContent;
+        pre.replaceWith(div);
+      });
+
+      // Render Mermaid diagrams inside container if visible
+      if (window.mermaid && container.offsetParent !== null) {
+        const mermaidNodes = container.querySelectorAll('.mermaid:not([data-processed="true"])');
+        if (mermaidNodes.length > 0) {
+          try {
+            await mermaid.run({ nodes: mermaidNodes });
+          } catch (err) {
+            console.warn('Mermaid render warning:', err);
+          }
+        }
+      }
+    }
+
+    // Load Manifest on Startup (Directly from window.STUDY_BUNDLE for file:// support)
+    async function initApp() {
+      try {
+        if (window.STUDY_BUNDLE && window.STUDY_BUNDLE.manifest) {
+          manifestData = window.STUDY_BUNDLE.manifest;
+        } else {
+          const res = await fetch('./data/manifest.json');
+          if (!res.ok) throw new Error('manifest.json 로드 실패');
+          manifestData = await res.json();
+        }
+
+        document.getElementById('processedFileCount').textContent =
+          (manifestData.processed_files || []).length;
+        document.getElementById('lastUpdatedLabel').textContent =
+          (manifestData.last_updated || '').replace('T', ' ').slice(0, 16);
+
+        // Restore saved sidebar collapse state
+        if (safeGetItem('sidebar_collapsed') === '1') {
+          setSidebarCollapsed(true);
+        }
+
+        populateSubjects();
+      } catch (err) {
+        document.getElementById('summaryMarkdownContainer').innerHTML =
+          '<p style="color:#dc2626;font-weight:700;">데이터 로드 오류: ./data/bundle.js 파일을 확인해 주세요.</p>';
+        console.error(err);
+      }
+    }
+
+    function populateSubjects() {
+      const select = document.getElementById('subjectSelect');
+      select.innerHTML = '';
+
+      const subjects = manifestData.subjects || [];
+      subjects.forEach((subj, idx) => {
+        const opt = document.createElement('option');
+        opt.value = subj.subject_code;
+        opt.textContent = `${subj.subject_name} (${subj.topics.length}개 주제)`;
+        select.appendChild(opt);
+      });
+
+      select.addEventListener('change', () => {
+        const chosen = subjects.find(s => s.subject_code === select.value);
+        if (chosen) selectSubject(chosen);
+      });
+
+      if (subjects.length > 0) {
+        selectSubject(subjects[0]);
+      }
+    }
+
+    function selectSubject(subject) {
+      currentSubject = subject;
+      const listEl = document.getElementById('topicList');
+      listEl.innerHTML = '';
+
+      const topics = subject.topics || [];
+      document.getElementById('topicCountLabel').textContent = `${topics.length}개`;
+
+      topics.forEach((t, idx) => {
+        const item = document.createElement('div');
+        item.className = 'topic-item';
+        item.dataset.topicId = t.topic_id;
+
+        const legacyBadge = t.legacy_suspected_count > 0
+          ? `<span class="mini-badge warn">⚠️ 구기준 의심 ${t.legacy_suspected_count}</span>`
+          : '';
+
+        item.innerHTML = `
+          <div class="topic-item-top">
+            <span class="topic-num">TOPIC ${t.number}</span>
+            <span class="topic-pages">${t.source_pages || ''}</span>
+          </div>
+          <div class="topic-item-title">${t.title}</div>
+          <div class="topic-badges">
+            <span class="mini-badge">실전문제 ${t.question_count || 2}</span>
+            <span class="mini-badge">법규 ${t.regulation_count || 0}</span>
+            ${legacyBadge}
+          </div>
+        `;
+
+        item.addEventListener('click', () => loadTopic(t));
+        listEl.appendChild(item);
+      });
+
+      if (topics.length > 0) {
+        loadTopic(topics[0]);
+      }
+    }
+
+    async function loadTopic(topicMeta) {
+      // Highlight active topic in sidebar
+      document.querySelectorAll('.topic-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.topicId === topicMeta.topic_id);
+      });
+
+      try {
+        if (window.STUDY_BUNDLE && window.STUDY_BUNDLE.topics && window.STUDY_BUNDLE.topics[topicMeta.topic_id]) {
+          currentTopicData = window.STUDY_BUNDLE.topics[topicMeta.topic_id];
+        } else {
+          const res = await fetch(topicMeta.json_path);
+          if (!res.ok) throw new Error(`Topic JSON 로드 실패: ${topicMeta.json_path}`);
+          currentTopicData = await res.json();
+        }
+        renderCurrentTopic();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function renderCurrentTopic() {
+      if (!currentTopicData) return;
+
+      // Update Study Plan & Timer
+      applyStudyPlan(currentPlanKey);
+
+      // 1. Keywords
+      const kwContainer = document.getElementById('keywordsContainer');
+      kwContainer.innerHTML = '';
+      (currentTopicData.study_content?.keywords || []).forEach(kw => {
+        const span = document.createElement('span');
+        span.className = 'keyword-chip';
+        span.textContent = kw;
+        kwContainer.appendChild(span);
+      });
+
+      // 2. Summary Markdown
+      const summaryEl = document.getElementById('summaryMarkdownContainer');
+      await renderRichContent(summaryEl, currentTopicData.study_content?.summary_markdown || '');
+
+      // 3. Formulas (LaTeX)
+      const formulasEl = document.getElementById('formulasContainer');
+      formulasEl.innerHTML = '';
+      (currentTopicData.study_content?.formulas || []).forEach(f => {
+        const box = document.createElement('div');
+        box.className = 'formula-box';
+        const mathHtml = window.katex
+          ? katex.renderToString(f.latex || '', { displayMode: true, throwOnError: false })
+          : `$$${escapeHtml(f.latex || '')}$$`;
+        box.innerHTML = `
+          <div class="formula-title">📌 ${escapeHtml(f.title || '')}</div>
+          <div class="formula-math">${mathHtml}</div>
+          <div class="formula-desc">${escapeHtml(f.description || '')}</div>
+        `;
+        formulasEl.appendChild(box);
+      });
+
+      // 4. Mermaid Diagram
+      const mermaidEl = document.getElementById('mermaidContainer');
+      mermaidEl.innerHTML = '';
+      if (currentTopicData.study_content?.mermaid) {
+        const mDiv = document.createElement('div');
+        mDiv.className = 'mermaid';
+        mDiv.textContent = currentTopicData.study_content.mermaid;
+        mermaidEl.appendChild(mDiv);
+        if (window.mermaid && mermaidEl.offsetParent !== null) {
+          try {
+            await mermaid.run({ nodes: [mDiv] });
+          } catch (e) {
+            console.warn('Mermaid topic render warning:', e);
+          }
+        }
+      }
+
+      // 5. Video References
+      const videoEl = document.getElementById('videoRefsContainer');
+      videoEl.innerHTML = '';
+      (currentTopicData.video_refs || []).forEach(v => {
+        const div = document.createElement('div');
+        div.className = 'video-ref-item';
+        div.innerHTML = `
+          <div class="video-ref-header">
+            <div class="video-path-badge">🎥 ${v.video_path}</div>
+            <span class="timestamp-badge">⏱️ 구간: ${v.timestamp}</span>
+          </div>
+          <div class="instructor-tip">
+            <strong>💡 강사 강조 포인트 (A+ 득점 팁):</strong><br/>
+            ${v.instructor_tip}
+          </div>
+        `;
+        videoEl.appendChild(div);
+      });
+
+      // 6. Questions (10점 & 25점 - Authentic Exam Sheet UI)
+      const qList = currentTopicData.questions || [];
+      document.getElementById('tabQuestionCount').textContent = qList.length;
+      const qContainer = document.getElementById('questionsContainer');
+      qContainer.innerHTML = '';
+
+      for (let i = 0; i < qList.length; i++) {
+        const q = qList[i];
+        const storageKey = `memo_${currentTopicData.topic_id}_q${i}`;
+        const savedMemo = safeGetItem(storageKey);
+        const targetLines = q.score === 10 ? 22 : 66;
+
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.dataset.qindex = String(i);
+        if (currentQFilter !== 'all' && currentQFilter !== String(i)) {
+          card.style.display = 'none';
+        }
+
+        const badgeClass = q.score === 10 ? 's10' : 's25';
+        const bp = q.blueprint || {};
+        const flowHtml = (bp.flow || [])
+          .map(step => `<span class="bp-flow-step">${escapeHtml(step)}</span>`)
+          .join('<span class="bp-arrow">➔</span>');
+        const drawHtml = (bp.must_draw || [])
+          .map(d => `<span class="bp-draw-tag">🎨 ${escapeHtml(d)}</span>`)
+          .join('');
+
+        const hasExamPages = Array.isArray(q.exam_pages) && q.exam_pages.length > 0;
+        const sheetsMarkup = hasExamPages ? buildExamSheetsHtml(q) : `<div class="markdown-body" id="fallbackMd_${i}"></div>`;
+
+        card.innerHTML = `
+          <div class="q-top-summary">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="score-badge ${badgeClass}">${escapeHtml(q.question_number || `문 ${i + 1}`)} · ${escapeHtml(q.type)}</span>
+              <strong style="font-size:14.5px;color:#0f172a;">${escapeHtml(q.question_text)}</strong>
+            </div>
+            <span style="font-size:11.5px;font-weight:800;color:#475569;">목표 분량: ${escapeHtml(bp.target_pages || (q.score === 10 ? '1 Page (22줄)' : '3 Pages (66줄)'))}</span>
+          </div>
+
+          <div class="blueprint-bar">
+            <strong style="color:#1e3a8a;">⚡ 한눈에 보는 답안 설계:</strong>
+            ${flowHtml}
+            ${drawHtml}
+          </div>
+
+          <div class="question-actions">
+            <div class="action-left">
+              <button class="toggle-answer-btn" id="toggleBtn_${i}">🔼 A+ 시험지 모범답안 가리기 (암기 테스트)</button>
+              <button class="toggle-pad-btn" id="togglePadBtn_${i}">✍️ 내 답안지 작성 연습장 열기 (22줄 노트)</button>
+            </div>
+          </div>
+
+          <div class="practice-pad-drawer" id="padDrawer_${i}">
+            <div class="memo-area-label">
+              <span>✍️ 실전 답안지 작성 연습장 (좌측 목차칸 + 22줄 가이드라인, 자동 저장)</span>
+              <div>
+                <span id="lineCount_${i}" style="margin-right:10px;color:#1d4ed8;font-weight:800;">0 / ${targetLines}줄</span>
+                <button class="clear-memo-btn" id="clearBtn_${i}">🗑️ 초기화</button>
+              </div>
+            </div>
+            <textarea id="memo_${i}" class="answer-textarea" placeholder="1. 개요\n  1) 핵심 정의 및 선정 고려사항 (개조식 1줄 요약)\n2. 종류별 특징 비교 (표 + 결선도/단면도 스케치)\n3. 설계/시공 기준 수치 및 그래프\n4. 결언 (- 끝 -)"></textarea>
+          </div>
+
+          <div class="model-answer-box open" id="modelBox_${i}">
+            ${sheetsMarkup}
+          </div>
+        `;
+        qContainer.appendChild(card);
+
+        if (!hasExamPages) {
+          const fb = card.querySelector(`#fallbackMd_${i}`);
+          if (fb) await renderRichContent(fb, q.model_answer_markdown || '');
+        }
+
+        const textarea = card.querySelector(`#memo_${i}`);
+        const lineCountEl = card.querySelector(`#lineCount_${i}`);
+        const updateLines = () => {
+          const val = textarea.value;
+          const lines = val ? val.split('\n').length : 0;
+          lineCountEl.textContent = `${lines} / ${targetLines}줄 (${val.length}자)`;
+        };
+        textarea.value = savedMemo;
+        updateLines();
+
+        textarea.addEventListener('input', () => {
+          safeSetItem(storageKey, textarea.value);
+          updateLines();
+        });
+
+        card.querySelector(`#clearBtn_${i}`).addEventListener('click', () => {
+          textarea.value = '';
+          safeRemoveItem(storageKey);
+          updateLines();
+        });
+
+        const togglePadBtn = card.querySelector(`#togglePadBtn_${i}`);
+        const padDrawer = card.querySelector(`#padDrawer_${i}`);
+        togglePadBtn.addEventListener('click', () => {
+          const open = padDrawer.classList.toggle('open');
+          togglePadBtn.classList.toggle('active', open);
+          togglePadBtn.textContent = open
+            ? '✍️ 내 답안지 연습장 접기'
+            : '✍️ 내 답안지 작성 연습장 열기 (22줄 노트)';
+        });
+
+        const toggleBtn = card.querySelector(`#toggleBtn_${i}`);
+        const modelBox = card.querySelector(`#modelBox_${i}`);
+        toggleBtn.addEventListener('click', () => {
+          const isOpen = modelBox.classList.toggle('open');
+          toggleBtn.textContent = isOpen
+            ? '🔼 A+ 시험지 모범답안 가리기 (암기 테스트)'
+            : '🔍 A+ 시험지 모범답안 확인 (펼치기)';
+        });
+      }
+
+      // 7. Regulations Check
+      renderRegulations();
+    }
+
+    function renderRegulations() {
+      if (!currentTopicData) return;
+      const regs = currentTopicData.regulation_refs || [];
+      const legacyOnly = document.getElementById('filterLegacyOnly').checked;
+      document.getElementById('tabRegCount').textContent = regs.length;
+
+      const regContainer = document.getElementById('regulationsContainer');
+      regContainer.innerHTML = '';
+
+      const filtered = legacyOnly ? regs.filter(r => r.is_legacy_suspected) : regs;
+
+      if (filtered.length === 0) {
+        regContainer.innerHTML = `<div style="padding: 20px; text-align: center; color: var(--text-secondary);">표시할 법규 항목이 없습니다.</div>`;
+        return;
+      }
+
+      filtered.forEach(r => {
+        const div = document.createElement('div');
+        div.className = `reg-item ${r.is_legacy_suspected ? 'legacy-suspected' : ''}`;
+
+        const badgeHtml = r.is_legacy_suspected
+          ? `<span class="reg-status-badge legacy">⚠️ 구 기준 의심 (is_legacy_suspected: true)</span>`
+          : `<span class="reg-status-badge ok">✅ 현행 KEC / KDS 기준</span>`;
+
+        div.innerHTML = `
+          <div class="reg-top">
+            <span class="reg-code">${r.code}</span>
+            ${badgeHtml}
+          </div>
+          <div class="reg-title">${r.title}</div>
+          <div class="reg-value">📌 핵심 수치 / 기준: ${r.value}</div>
+          <div class="reg-desc">${r.description}</div>
+        `;
+        regContainer.appendChild(div);
+      });
+    }
+
+    // Study Plan & Step Countdown Timer Logic
+    function applyStudyPlan(planKey) {
+      currentPlanKey = planKey;
+      document.querySelectorAll('.plan-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.plan === planKey);
+      });
+
+      const plan = currentTopicData?.study_plans?.[planKey] || {
+        learn_minutes: 35,
+        solve_minutes: 40,
+        review_minutes: 15,
+        focus: '핵심 이론 학습 후 10점/25점 실전 답안 작성 및 복기'
+      };
+
+      document.getElementById('stageLearnMin').textContent = `${plan.learn_minutes}m`;
+      document.getElementById('stageSolveMin').textContent = `${plan.solve_minutes}m`;
+      document.getElementById('stageReviewMin').textContent = `${plan.review_minutes}m`;
+      const planGroup = document.getElementById('planSelectorGroup');
+      if (planGroup) {
+        planGroup.title = `🎯 코스 목표: ${plan.focus}`;
+      }
+
+      stageDurationsSec = {
+        learn: plan.learn_minutes * 60,
+        solve: plan.solve_minutes * 60,
+        review: plan.review_minutes * 60
+      };
+
+      setStage('learn');
+    }
+
+    function setStage(stageName) {
+      pauseTimer();
+      currentStage = stageName;
+      remainingSec = stageDurationsSec[stageName] || 1800;
+
+      const order = ['learn', 'solve', 'review'];
+      const currIdx = order.indexOf(stageName);
+
+      document.querySelectorAll('.stage-pill').forEach(pill => {
+        const pStage = pill.dataset.stage;
+        const pIdx = order.indexOf(pStage);
+        pill.classList.toggle('active', pStage === stageName);
+        pill.classList.toggle('done', pIdx < currIdx);
+      });
+
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      const formatted = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const displayEl = document.getElementById('timerDisplay');
+      displayEl.textContent = formatted;
+      displayEl.classList.toggle('running', isTimerRunning);
+    }
+
+    function startTimer() {
+      if (isTimerRunning) return;
+      isTimerRunning = true;
+      document.getElementById('timerStartPauseBtn').textContent = '일시정지';
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (remainingSec > 0) {
+          remainingSec--;
+          updateTimerDisplay();
+        } else {
+          advanceStageAutomatically();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isTimerRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      document.getElementById('timerStartPauseBtn').textContent = '시작';
+      updateTimerDisplay();
+    }
+
+    function advanceStageAutomatically() {
+      pauseTimer();
+      if (currentStage === 'learn') {
+        setStage('solve');
+        switchTab('tab-questions');
+        startTimer();
+      } else if (currentStage === 'solve') {
+        setStage('review');
+        switchTab('tab-regulations');
+        startTimer();
+      } else {
+        alert('🎉 현재 주제의 3단계(학습 → 문제풀이 → 복기) 목표 시간을 모두 완료했습니다!');
+      }
+    }
+
+    async function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === tabId);
+      });
+      const activePane = document.getElementById(tabId);
+      if (activePane && window.mermaid) {
+        const pendingNodes = activePane.querySelectorAll('.mermaid:not([data-processed="true"])');
+        if (pendingNodes.length > 0) {
+          try {
+            await mermaid.run({ nodes: pendingNodes });
+          } catch (e) {
+            console.warn('Mermaid tab switch render warning:', e);
+          }
+        }
+      }
+    }
+
+    // Sidebar Collapse / Expand Logic
+    function setSidebarCollapsed(collapsed) {
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar) return;
+      sidebar.classList.toggle('collapsed', collapsed);
+      document.getElementById('sidebarEdgeIcon').textContent = collapsed ? '▶' : '◀';
+      document.getElementById('sidebarTopIcon').textContent = collapsed ? '▶' : '◀';
+      document.getElementById('sidebarTopLabel').textContent = collapsed ? '목차 열기' : '목차 숨김';
+      safeSetItem('sidebar_collapsed', collapsed ? '1' : '0');
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      setSidebarCollapsed(!sidebar.classList.contains('collapsed'));
+    }
+
+    document.getElementById('sidebarEdgeTab').addEventListener('click', toggleSidebar);
+    document.getElementById('sidebarTopToggleBtn').addEventListener('click', toggleSidebar);
+
+    // Event Listeners
+    document.querySelectorAll('.plan-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyStudyPlan(btn.dataset.plan));
+    });
+
+    document.querySelectorAll('.stage-pill').forEach(pill => {
+      pill.addEventListener('click', () => setStage(pill.dataset.stage));
+    });
+
+    document.getElementById('timerStartPauseBtn').addEventListener('click', () => {
+      if (isTimerRunning) pauseTimer();
+      else startTimer();
+    });
+
+    document.getElementById('timerNextStageBtn').addEventListener('click', () => {
+      if (currentStage === 'learn') setStage('solve');
+      else if (currentStage === 'solve') setStage('review');
+      else setStage('learn');
+    });
+
+    document.getElementById('timerResetBtn').addEventListener('click', () => {
+      setStage(currentStage);
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('filterLegacyOnly').addEventListener('change', renderRegulations);
+
+    // Tab 2 Question Filter & Sheet Layout Mode Listeners
+    document.querySelectorAll('[data-qfilter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentQFilter = btn.dataset.qfilter;
+        document.querySelectorAll('[data-qfilter]').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('#questionsContainer .question-card').forEach(card => {
+          card.style.display = (currentQFilter === 'all' || card.dataset.qindex === currentQFilter) ? '' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('modeMultiColBtn').addEventListener('click', () => {
+      isSingleColSheet = false;
+      document.getElementById('modeMultiColBtn').classList.add('active');
+      document.getElementById('modeSingleColBtn').classList.remove('active');
+      document.querySelectorAll('.exam-sheets-grid').forEach(g => g.classList.remove('single-col'));
+    });
+
+    document.getElementById('modeSingleColBtn').addEventListener('click', () => {
+      isSingleColSheet = true;
+      document.getElementById('modeSingleColBtn').classList.add('active');
+      document.getElementById('modeMultiColBtn').classList.remove('active');
+      document.querySelectorAll('.exam-sheets-grid').forEach(g => g.classList.add('single-col'));
+    });
+
+    // Style Guide Modal
+    document.getElementById('openStyleGuideBtn').addEventListener('click', async () => {
+      const modal = document.getElementById('styleGuideModal');
+      const contentEl = document.getElementById('styleGuideContent');
+      modal.classList.add('open');
+      try {
+        let text = '';
+        if (window.STUDY_BUNDLE && typeof window.STUDY_BUNDLE.styleGuide === 'string') {
+          text = window.STUDY_BUNDLE.styleGuide;
+        } else {
+          const res = await fetch('./data/a_plus_style_guide.md');
+          text = await res.text();
+        }
+        await renderRichContent(contentEl, text);
+      } catch (e) {
+        contentEl.textContent = 'a_plus_style_guide.md를 불러올 수 없습니다.';
+      }
+    });
+
+    document.getElementById('closeStyleGuideBtn').addEventListener('click', () => {
+      document.getElementById('styleGuideModal').classList.remove('open');
+    });
+
+    document.getElementById('styleGuideModal').addEventListener('click', (e) => {
+      if (e.target.id === 'styleGuideModal') {
+        document.getElementById('styleGuideModal').classList.remove('open');
+      }
+    });
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
