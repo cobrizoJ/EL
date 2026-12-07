@@ -1,0 +1,116 @@
+{
+  "topic_id": "SUBJ02_02_harmonic_indices_and_limits",
+  "subject_code": "SUBJ02",
+  "subject_name": "고조파 및 전기품질",
+  "number": "02",
+  "slug": "harmonic_indices_and_limits",
+  "title": "고조파 함유율·THD·TDD·EDC·IT Product·HVF 지표 및 관리기준(한전·IEEE 519)",
+  "source_file": "G:/좋은씨앗/강의자료/25년 상반기 강의자료/2품질_01.고조파(기본이해 및 정리)rev8.pdf",
+  "source_pages": "pp. 8, 39~52",
+  "study_plans": {
+    "light_60": { "total_minutes": 60, "learn_minutes": 25, "solve_minutes": 25, "review_minutes": 10, "focus": "THD·TDD 수식 구분, 한전 5%·IEEE 519 표, EDC 3.8A 암기" },
+    "standard_90": { "total_minutes": 90, "learn_minutes": 35, "solve_minutes": 40, "review_minutes": 15, "focus": "THD vs TDD 분모 차이(I1 vs I_L), SCR 구간별 TDD 한도, 480V 모선 THD 계산" },
+    "deep_120": { "total_minutes": 120, "learn_minutes": 45, "solve_minutes": 50, "review_minutes": 25, "focus": "93회 기출형 계산(변압기 %Z·h배 전압환산)과 관리기준 비교표를 25점 답안으로 완성" }
+  },
+  "study_content": {
+    "summary_markdown": "### 1. 고조파 지표\n\n| 지표 | 수식 | 의미 |\n| :--- | :--- | :--- |\n| **함유율(HD)** | $I=\\dfrac{I_n}{I_1}\\times100,\\ V=\\dfrac{V_n}{V_1}\\times100$ | 특정 차수 성분의 기본파 대비 비 |\n| **THD** | $\\dfrac{\\sqrt{\\sum_{n=2}^{50} X_n^2}}{X_1}\\times100$ | 순시 **기본파** 대비 종합 왜형률 (V_THD, I_THD) |\n| **TDD** | $\\dfrac{\\sqrt{\\sum_{n=2}^{50} I_n^2}}{I_L}\\times100$ | **최대수요전류 $I_L$(15~30분)** 대비 → 수용가 고조파 *절대량* 평가 |\n| **EDC** | $J_P=\\sqrt{\\sum S_n^2 I_{n0}^2}$ | 통신선 영향 등가방해전류 (한전 기준 **3.8A**), **영상분** 기준 |\n| **IT Product** | $I_{TIF}=\\sqrt{\\sum_{n=1}^{100}(I_n T_n)^2}$ | 청각 장해 정도(10,000↓ 무영향 / 10,000~25,000 가능 / 25,000↑ 발생) |\n| **HVF** | $\\sqrt{\\sum_{n=5}^{50}\\dfrac{V_n^2}{n}}$ | 유도전동기 출력감소 계수(**3% 이하 영향없음, 5% 이하 관리**) |\n\n> **THD vs TDD**: THD는 *측정 순간의 기본파*가 분모이므로 경부하에서 과대평가되고, TDD는 *최대수요전류*가 분모이므로 한전(공급자) 입장에서 **총 수요전력 대비 고조파량**을 공정하게 판정한다.\n\n### 2. 관리기준\n\n| 구분 | 기준 |\n| :--- | :--- |\n| **한전 전기공급약관 시행세칙 제26조** | 22.9kV 이하 종합 전압왜형률 $V_{THD}$ **5% 이하** (5차 3.8%, 7차 3.1%, 11차 2.2% 등 개별 한도) |\n| **IEEE 519-2014 (전압)** | ≤1kV: 개별 5.0/THD 8.0 · 1~69kV: 3.0/5.0 · 69~161kV: 1.5/2.5 · >161kV: 1.0/1.5 |\n| **IEEE 519-2014 (전류, SCR=Isc/IL)** | <20: 3≤h<11 → 4.0, **TDD 5.0** · 20~50: 7.0 / 8.0 · 50~100: 10.0 / 12.0 · 100~1,000: 12.0 / 15.0 · >1,000: 15.0 / **20.0** (짝수차는 홀수 한도의 25%) |\n\n> SCR(단락비)이 클수록(계통이 강할수록) 허용 전류 고조파 한도가 완화된다.",
+    "keywords": ["THD(분모 I1) vs TDD(분모 I_L, 15~30분 최대수요)", "한전 22.9kV 이하 V_THD 5%", "IEEE 519-2014 V≤1kV 8%·1~69kV 5%", "SCR=Isc/IL, TDD 5~20%", "EDC 3.8A(영상분)", "IT Product 10,000/25,000", "HVF 3%·5%", "짝수차 한도 = 홀수의 25%"],
+    "formulas": [
+      { "title": "종합 왜형률 THD (전압·전류)", "latex": "V_{THD}=\\frac{\\sqrt{V_2^2+V_3^2+\\cdots+V_{50}^2}}{V_1}\\times100[\\%],\\quad I_{THD}=\\frac{\\sqrt{I_2^2+\\cdots+I_{50}^2}}{I_1}\\times100[\\%]", "description": "순시 기본파를 분모로 하는 왜형률" },
+      { "title": "종합 수요 왜형률 TDD", "latex": "I_{TDD}=\\frac{\\sqrt{\\sum_{n=2}^{50} I_n^2}}{I_L}\\times100[\\%]", "description": "I_L: 최대부하전류(15~30분 수요전류). 한전 입장 평가지표" },
+      { "title": "전류 고조파에 의한 모선 전압 왜형(변압기 %X 환산)", "latex": "V_h[\\%]=\\%X_T\\times h\\times\\frac{I_h}{I_{base}},\\qquad V_{THD}=\\sqrt{\\sum V_h^2}", "description": "고조파 리액턴스는 h배, I_base=kVA/(√3·V)" }
+    ],
+    "mermaid": "flowchart LR\n    A[\"고조파 평가지표\"] --> B[\"THD\\n기본파 대비\"]\n    A --> C[\"TDD\\n최대수요전류 대비\"]\n    A --> D[\"EDC\\n통신선 3.8A\"]\n    A --> E[\"IT Product\\n청각 25,000\"]\n    A --> F[\"HVF\\n전동기 5%\"]\n    C --> G[\"IEEE 519\\nSCR별 한도\"]\n    B --> H[\"한전 5%\\nIEEE 전압한도\"]"
+  },
+  "questions": [
+    {
+      "type": "10점 (1교시 단답형)",
+      "score": 10,
+      "question_number": "문 1",
+      "question_text": "전류 고조파 왜형률 I_THD와 종합수요왜형률 TDD의 차이점을 설명하고, 고조파 관리에서 TDD를 적용하는 이유를 쓰시오. ★ [87회, 66회, 69회]",
+      "blueprint": {
+        "target_pages": "1 Page 완결 (22줄)",
+        "flow": ["1. 개요(THD 정의)", "2. THD vs TDD 비교표(수식·분모·용도)", "3. TDD 적용 이유 및 IEEE 519 연계", "4. 결언"],
+        "must_draw": ["부하전류 변화에 따른 THD·TDD 비교 개념(경부하 시 THD 과대)"]
+      },
+      "instructor_comment": "분모(I1 ↔ I_L)의 차이를 한 줄로 쓰는 것이 핵심입니다. 한전의 입장(총 수요전력 대비 고조파)을 마지막에 강조하세요.",
+      "exam_pages": [
+        {
+          "page_num": 1,
+          "rows": [
+            { "kind": "question", "c1": "[문 1]", "text": "전류 THD와 TDD의 차이점 및 TDD 적용 이유를 설명하시오. (10점)" },
+            { "kind": "line", "c1": "[답]", "c2": "1.", "text": "**개요**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**THD**: 고조파 실효치와 **순시 기본파 실효치**의 비 → 회로의 고조파 발생 정도 표시" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**TDD**: 고조파 전류와 **최대수요전류($I_L$, 15~30분)** 의 비 → IEEE 519 전류 관리지표" },
+            { "kind": "line", "c1": "", "c2": "2.", "text": "**THD와 TDD 비교**", "bold": true },
+            { "kind": "table", "indent": 2, "headers": ["구분", "$I_{THD}$", "$I_{TDD}$"], "rows": [["**수식**", "$\\dfrac{\\sqrt{\\sum_{n=2}^{50}I_n^2}}{I_1}\\times100$", "$\\dfrac{\\sqrt{\\sum_{n=2}^{50}I_n^2}}{I_L}\\times100$"], ["**분모**", "측정 시점 기본파 전류 $I_1$", "최대부하(수요)전류 $I_L$ (고정값)"], ["**부하변동**", "• 경부하 시 $I_1$ 작아 **과대 평가**", "• 부하와 무관한 **일정 기준**"], ["**용도**", "• 기기·회로의 왜곡 정도", "• **수용가 규제값 판정(IEEE 519)**"]] },
+            { "kind": "line", "c1": "", "c2": "3.", "text": "**TDD 적용 이유 및 결언**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "한전 입장에서는 **측정 THD보다 수용가 총 수요전력 대비 고조파량**이 중요 → $I_{THD}$를 $I_{TDD}$로 **환산 적용**하여 적합 여부 판정" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "따라서 **역률 90% 이상 개선 후 THD·TDD를 병행 평가**하고 SCR별 한도(IEEE 519)로 관리해야 함." },
+            { "kind": "end", "text": "- 끝 -", "grade": "A+" }
+          ]
+        }
+      ],
+      "model_answer_markdown": "시험지 양식(`exam_pages`) 기반 렌더링 적용"
+    },
+    {
+      "type": "25점 (2~4교시 서술형)",
+      "score": 25,
+      "question_number": "문 2",
+      "question_text": "480[V] 모선에 가변속 모터 등 고조파 발생부하가 연결되어 있다. 이 모선은 1,500[kVA], 임피던스 6[%] 변압기에서 전력을 공급받으며 5차 120A, 7차 72A, 11차 42A, 13차 24A의 고조파 전류가 흐른다. 1) 480V 모선의 전압왜형률(THD)을 구하고(변압기 고압측 임피던스 무시), 2) 고조파 관리기준(한전·IEEE 519·EDC·IT Product)을 설명하시오. ★ [93회, 101회, 87회]",
+      "blueprint": {
+        "target_pages": "3 Pages 완결 (66줄)",
+        "flow": ["1. 개요", "2. 고조파 지표 수식", "3. 480V 모선 V_THD 계산", "4. 한전·IEEE 519 관리기준표", "5. 결언"],
+        "must_draw": ["변압기 임피던스에 의한 고조파 전압강하 등가회로 개념", "IEEE 519 관리기준표"]
+      },
+      "instructor_comment": "계산은 I_base=1500/(√3×0.48)=1,804A → V_h=6%×h×I_h/I_base 순으로 정리하면 3.2%입니다. 전압왜형률=Σ(h·%X·Ih/Ibase)의 제곱근 합 구조를 반드시 명시하세요.",
+      "exam_pages": [
+        {
+          "page_num": 1,
+          "rows": [
+            { "kind": "question", "c1": "[문 2]", "text": "1,500kVA·%Z=6% 변압기 2차 480V 모선(5차 120A·7차 72A·11차 42A·13차 24A)의 전압 THD 계산 및 고조파 관리기준을 설명하시오. (25점)" },
+            { "kind": "line", "c1": "[답]", "c2": "1.", "text": "**개요**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "전류 고조파가 계통 임피던스를 통과하면 **$V_h=h\\cdot X\\cdot I_h$** 의 전압 왜곡이 발생 → 전압 THD로 관리" },
+            { "kind": "line", "c1": "", "c2": "2.", "text": "**고조파 지표 정리**", "bold": true },
+            { "kind": "table", "indent": 2, "headers": ["지표", "수식", "비고"], "rows": [["**함유율**", "$I_n/I_1\\times100$", "특정 차수"], ["**THD**", "$\\sqrt{\\sum X_n^2}/X_1\\times100$", "기본파 대비"], ["**TDD**", "$\\sqrt{\\sum I_n^2}/I_L\\times100$", "최대수요전류 대비"], ["**EDC**", "$\\sqrt{\\sum S_n^2 I_{n0}^2}$", "한전 3.8A"], ["**IT Product**", "$\\sqrt{\\sum (I_nT_n)^2}$", "25,000 이상 청각장해"]] },
+            { "kind": "line", "c1": "", "c2": "3.", "text": "**480V 모선 전압왜형률 계산**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**기준전류**: $I_{base}=\\dfrac{1500}{\\sqrt3\\times0.48}\\fallingdotseq1{,}804\\text{A}$" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**차수별 전압**: $V_h=\\%X\\cdot h\\cdot\\dfrac{I_h}{I_{base}}$ → 고조파 리액턴스는 $h$배로 증가" }
+          ]
+        },
+        {
+          "page_num": 2,
+          "rows": [
+            { "kind": "table", "indent": 2, "headers": ["차수 $h$", "$I_h$[A]", "$V_h=6\\times h\\times I_h/1804$ [%]"], "rows": [["5", "120", "$6\\times5\\times120/1804=1.995$"], ["7", "72", "$6\\times7\\times72/1804=1.676$"], ["11", "42", "$6\\times11\\times42/1804=1.536$"], ["13", "24", "$6\\times13\\times24/1804=1.038$"]] },
+            { "kind": "line", "c1": "", "c2": "3)", "text": "**종합**: $V_{THD}=\\sqrt{1.995^2+1.676^2+1.536^2+1.038^2}=\\sqrt{10.23}\\fallingdotseq\\mathbf{3.2\\%}$ → **한전 5% 이하 → 적합**" },
+            { "kind": "line", "c1": "", "c2": "4.", "text": "**고조파 관리기준**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**한전(시행세칙 제26조)**: 22.9kV 이하 종합 $V_{THD}$ **5% 이하**(5차 3.8%, 7차 3.1%, 11차 2.2%)" },
+            { "kind": "table", "indent": 2, "headers": ["IEEE 519-2014 전압", "개별(%)", "THD(%)"], "rows": [["$V\\le1$kV", "5.0", "8.0"], ["1kV<$V\\le$69kV", "3.0", "5.0"], ["69<$V\\le$161kV", "1.5", "2.5"], ["$V>$161kV", "1.0", "1.5"]] },
+            { "kind": "table", "indent": 2, "headers": ["SCR($I_{sc}/I_L$)", "3≤h<11", "11≤h<17", "TDD"], "rows": [["<20", "4.0", "2.0", "5.0"], ["20~50", "7.0", "3.5", "8.0"], ["50~100", "10.0", "4.5", "12.0"], ["100~1,000", "12.0", "5.5", "15.0"], [">1,000", "15.0", "7.0", "20.0"]] }
+          ]
+        },
+        {
+          "page_num": 3,
+          "rows": [
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**EDC·IT Product**: EDC **3.8A**(영상분 기준, 통신선 유도) / IT Product **10,000 이하 무영향, 25,000 이상 청각장해**" },
+            { "kind": "line", "c1": "", "c2": "3)", "text": "**짝수차 한도**는 홀수차 한도의 **25% 이내**, SCR이 클수록(계통이 강할수록) 허용 전류왜형 완화" },
+            { "kind": "line", "c1": "", "c2": "5.", "text": "**결언**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "480V 모선 $V_{THD}\\fallingdotseq3.2\\%$로 한전 기준(5%) 이내이나, **차수별 한도와 TDD(수용가 전류)를 함께 확인**해야 함." },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "추후 부하 증설 시 **%Z 저감·필터·다펄스화** 및 **IEEE 519 SCR별 한도**를 반영한 고조파 관리계획이 필요함." },
+            { "kind": "end", "text": "- 끝 -", "grade": "A+" }
+          ]
+        }
+      ],
+      "model_answer_markdown": "시험지 양식(`exam_pages`) 기반 렌더링 적용"
+    }
+  ],
+  "video_refs": [
+    { "video_path": "G:/좋은씨앗/강의/25년 상반기 강의/(2품질 영상 미확인 - 파일 매칭 필요)", "timestamp": "1.2(1) 고조파 계수 및 관리기준 구간 (영상 확인 후 보완)", "instructor_tip": "THD와 TDD의 분모 차이, 한전 5%·IEEE 519 표, EDC 3.8A는 표 형태로 암기. 93회 계산형은 %X×h×Ih/Ibase 흐름." }
+  ],
+  "regulation_refs": [
+    { "code": "한전 전기공급약관 시행세칙 제26조", "title": "수용가 고조파 전압왜형률 관리기준", "value": "22.9kV 이하 V_THD 5% 이하 (5차 3.8%, 7차 3.1%, 11차 2.2%, 3차 3.1%, 9차 0.9%, 4차 0.6% 등)", "description": "강의자료 p.42 '개정 내용' 표기. 최신 약관 개정 여부는 확인 필요", "is_legacy_suspected": false },
+    { "code": "IEEE Std 519-2014 Table 1, 2", "title": "전압·전류 고조파 한계(PCC)", "value": "V≤1kV 5/8%, 1~69kV 3/5%, 69~161kV 1.5/2.5%, >161kV 1.0/1.5% / 전류 TDD 5~20%(SCR별)", "description": "SCR=Isc/IL, 짝수차는 홀수 한도의 25%", "is_legacy_suspected": false },
+    { "code": "IEEE Std 519-1992", "title": "구 해외 규정(69kV 이하 개별 3.0/THD 5.0 등)", "value": "69kV 이하 3.0/5.0, 69~161kV 1.5/2.5, 161kV 이상 1.0/1.5", "description": "2014년 개정으로 1kV 이하(5.0/8.0) 구간이 신설되어 구 기준과 혼동 주의", "is_legacy_suspected": true },
+    { "code": "한전 EDC 기준 / IEEE 519 IT Product", "title": "통신유도 및 청각장해 지표", "value": "EDC 3.8A / IT Product 10,000 이하 무영향, 25,000 이상 청각장해", "description": "EDC는 영상분 고조파 전류 기준(정상·역상분은 평형전류로 전자유도 없음)", "is_legacy_suspected": false }
+  ]
+}
