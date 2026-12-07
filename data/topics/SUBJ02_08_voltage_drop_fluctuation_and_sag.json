@@ -1,0 +1,111 @@
+{
+  "topic_id": "SUBJ02_08_voltage_drop_fluctuation_and_sag",
+  "subject_code": "SUBJ02",
+  "subject_name": "고조파 및 전기품질",
+  "number": "08",
+  "slug": "voltage_drop_fluctuation_and_sag",
+  "title": "전압강하·전압변동 계산법(임피던스·%Z·등가저항·A·m) 및 순시전압강하(Sag) 대책",
+  "source_file": "G:/좋은씨앗/강의자료/25년 상반기 강의자료/2품질_02전력품질(기본이해 및 정리)rev8.pdf",
+  "source_pages": "pp. 41~77",
+  "study_plans": {
+    "light_60": { "total_minutes": 60, "learn_minutes": 25, "solve_minutes": 25, "review_minutes": 10, "focus": "전압강하율 vs 전압변동률 구분, 4대 계산법, Sag 허용한도(변압기 10~15%·발전기 20~25%)" },
+    "standard_90": { "total_minutes": 90, "learn_minutes": 35, "solve_minutes": 40, "review_minutes": 15, "focus": "등가저항 최대조건(tanθ=X/R), 최대전압변동률(tanφ=q/p), Sag 기기별 내량(VVVF 15%·MC 50%)" },
+    "deep_120": { "total_minutes": 120, "learn_minutes": 45, "solve_minutes": 50, "review_minutes": 25, "focus": "133회·130회·119회 기출형 Sag 대책(3권선TR·DVR·SVC·UPS·부스터) 및 전압변동 억제대책 25점 서술" }
+  },
+  "study_content": {
+    "summary_markdown": "### 1. 전압강하 vs 전압변동 및 4대 계산법\n\n| 구분 | 전압강하율 ($e$) | 전압변동률 ($\\varepsilon$) |\n| :--- | :--- | :--- |\n| **정의** | 임피던스에 전류가 흘러 생기는 **송전단−수전단 전압차** | 부하 급변 시 무효전력 흐름에 의한 **무부하−전부하 전압차** |\n| **수식** | $e=\\dfrac{E_s-E_r}{E_r}\\times100[\\%]$ | $\\varepsilon=\\dfrac{V_{20}-V_{2n}}{V_{2n}}\\times100[\\%]$ |\n\n- **4대 계산법**:\n  1. **임피던스법**: $\\Delta E=E_s-E_r=IR\\cos\\phi+IX\\sin\\phi+j(IX\\cos\\phi-IR\\sin\\phi) \\fallingdotseq K\\cdot I(R\\cos\\phi+X\\sin\\phi)$ ($1\\phi2\\text{W}\\cdot\\text{DC}:2$, $1\\phi3\\text{W}\\cdot3\\phi4\\text{W}:1$, $3\\phi3\\text{W}:\\sqrt3$)\n  2. **%임피던스법**: $\\varepsilon=\\dfrac{P\\%R+Q\\%X}{\\text{기준용량[kVA]}}=p\\cos\\phi+q\\sin\\phi$ (최대조건: $\\tan\\phi=q/p$, 즉 선로 $X/R$비 = 부하 $X/R$비)\n  3. **등가저항법**: $R_e=R\\cos\\phi+X\\sin\\phi\\,[\\Omega/\\text{km}]$, $\\Delta E=I R_e l$ ($R_e$ 최대조건: $\\theta=\\tan^{-1}(X/R)$)\n  4. **암페어미터법**: $1\\text{V}$ 전압강하에 대한 $I\\cdot L\\,[\\text{A}\\cdot\\text{m}]$ 표 활용\n\n### 2. 순시전압강하(Voltage Sag) 원인 및 기기별 영향\n\n- **원인**: ① 한전 계통 지락·단락 및 Recloser 재폐로 ② 수용가 대용량 전동기 기동·아크로·전기로 ③ 낙뢰·수목접촉\n- **허용한도(기동 시)**: **변압기 모선 $10\\sim15\\%$**, **발전기 모선 $20\\sim25\\%$** (전동기 출력 > TR 용량 $1/10$ 시 감전압 기동 검토)\n- **기기별 영향 (Voltage Sag 내량)**:\n  - **컴퓨터(OA·FA)**: **30% 이상, 50ms** → 메모리 소실·오동작 (ITIC: 10% 저하, 10ms)\n  - **VVVF(가변속 전동기)**: **15% 저하, 10ms** → 제어장치 보호정지\n  - **HID 램프**: **15~20% 저하, 50ms** → 소등 후 재점등 6~10분 소요 (LED는 SMPS DC제어로 영향 적음)\n  - **전자접촉기(MC)**: **50% 저하, 10~50ms** → 개방·정지 / **계전기(UVR)**: 30% 저하, 20ms\n\n### 3. 전압변동 및 순시전압강하 대책 ($\\Delta V \\approx X_s \\cdot \\Delta Q / E$)\n\n| 구분 | 주요 대책 |\n| :--- | :--- |\n| **전원·공급측** | 단락용량 증대($P_s=100/\\%Z\\cdot P_n$), 전선굵기↑(임피던스↓), **3권선 보상변압기**(1차 $X_1\\approx0$, 변동부하 분리), 전용 TR |\n| **직접·무효전력 보상** | OLTC·AVR/IVR, **DVR(동적전압강하보상기: 직렬TR+인버터)**, 부스터, **SVC(TSC·FC-TCR)**·**SVG(STATCOM)** |\n| **피해 부하측** | **UPS(근본대책)**, VVVF 잠금(By-pass)운전, **지연석방형 MC(1~5초)**, 순시점등형 안정기(LED), UVR 동작지연, **감압기동** |",
+    "keywords": ["전압강하율 vs 전압변동률", "임피던스·%Z·등가저항·암페어미터법", "최대변동 조건 tanφ=q/p (선로 X/R=부하 X/R)", "ΔV ≈ Xs·ΔQ/E", "Sag 허용: 변압기 10~15% · 발전기 20~25%", "VVVF 15%(10ms) · MC 50%(10~50ms) · HID 20%", "3권선 TR(1차 X1=0) · DVR · SVC · SVG", "UPS · 지연석방형 MC(1~5초)"],
+    "formulas": [
+      { "title": "전압강하 정식·근사식 및 %임피던스법", "latex": "\\Delta E = K\\cdot I(R\\cos\\phi+X\\sin\\phi), \\qquad \\varepsilon = \\frac{P\\%R+Q\\%X}{\\text{기준용량[kVA]}}\\% = p\\cos\\phi+q\\sin\\phi", "description": "최대변동률 조건: tanφ = q/p (선로 X/R비 = 부하 X/R비)" },
+      { "title": "전압변동 근사 원리식", "latex": "\\Delta V \\approx \\frac{X_s \\cdot \\Delta Q}{E} \\quad \\Longrightarrow \\quad X_s\\text{ 저감 · } \\Delta Q\\text{ 보상 · } E\\text{ 승압}", "description": "전력계통은 R≪Xs이므로 무효전력 변동분 ΔQ와 전원 리액턴스 Xs가 전압변동을 지배" },
+      { "title": "3권선 보상변압기 등가 리액턴스", "latex": "X_1=\\frac{X_{12}+X_{13}-X_{23}}{2},\\quad X_2=\\frac{X_{12}+X_{23}-X_{13}}{2},\\quad X_3=\\frac{X_{23}+X_{13}-X_{12}}{2}", "description": "1차 권선 X1≈0으로 설계하여 3차 변동부하가 2차 일반부하에 미치는 전압변동 차단" }
+    ],
+    "mermaid": "flowchart LR\n    A[\"전압변동 · Sag\\n(ΔV ≈ Xs·ΔQ/E)\"] --> B[\"전원측(Xs↓)\\n단락용량↑ · 3권선TR · 전용TR\"]\n    A --> C[\"보상측(ΔQ·ΔV 보상)\\nDVR · SVC · SVG · 부스터\"]\n    A --> D[\"부하측(내량강화)\\nUPS · 지연석방MC · 감압기동\"]"
+  },
+  "questions": [
+    {
+      "type": "10점 (1교시 단답형)",
+      "score": 10,
+      "question_number": "문 1",
+      "question_text": "전압강하율과 전압변동률의 차이점을 비교 설명하고, 등가저항법 및 %임피던스법에서 전압강하(변동률)가 최대가 되는 부하역률 조건을 유도하시오. ★ [126회, 112회, 87회]",
+      "blueprint": {
+        "target_pages": "1 Page 완결 (22줄)",
+        "flow": ["1. 전압강하율 vs 전압변동률 비교표", "2. 등가저항법·%Z법 최대 조건 유도", "3. 결언"],
+        "must_draw": ["전압강하율/변동률 비교표"]
+      },
+      "instructor_comment": "1교시 단골 비교 문제입니다. 두 용어의 정의(송전단-수전단 vs 무부하-전부하)와 최대 변동률 조건(tanθ=X/R, tanφ=q/p) 미분 유도를 깔끔히 적으세요.",
+      "exam_pages": [
+        {
+          "page_num": 1,
+          "rows": [
+            { "kind": "question", "c1": "[문 1]", "text": "전압강하율과 전압변동률 비교 및 최대가 되는 부하역률 조건을 설명하시오. (10점)" },
+            { "kind": "line", "c1": "[답]", "c2": "1.", "text": "**전압강하율과 전압변동률 비교**", "bold": true },
+            { "kind": "table", "indent": 2, "headers": ["구분", "전압강하율 ($e$)", "전압변동률 ($\\varepsilon$)"], "rows": [["**정의**", "• 전류가 흘러 생기는 **송전단−수전단 전압차**", "• 부하 급변 시 **무부하−전부하 단자전압 차**"], ["**발생원인**", "• 선로·변압기·리액터 임피던스 강하", "• **부하의 급격한 변동**(무효전력 $\\Delta Q$)"], ["**적용대상**", "• 간선·분기선 정상상태 (KEC 허용기준)", "• **변압기**, 전동기 기동($15\\%$ 이내), 플리커"], ["**계산식**", "$e=\\dfrac{E_s-E_r}{E_r}\\times100[\\%]$", "$\\varepsilon=\\dfrac{V_{20}-V_{2n}}{V_{2n}}\\times100[\\%]$"]] },
+            { "kind": "line", "c1": "", "c2": "2.", "text": "**전압강하(변동률) 최대 조건 유도**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**등가저항법**: $R_e=R\\cos\\theta+X\\sin\\theta$ 를 $\\theta$로 미분 → $\\dfrac{dR_e}{d\\theta}=-R\\sin\\theta+X\\cos\\theta=0 \\implies \\tan\\theta=\\dfrac{X}{R}$" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**%임피던스법**: $\\varepsilon=p\\cos\\phi+q\\sin\\phi$ 최대 조건 → $\\tan\\phi=\\dfrac{q}{p}$ (**선로 $X/R$비 = 부하 $X/R$비** 일 때 최대)" },
+            { "kind": "line", "c1": "", "c2": "3.", "text": "**결언**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "배전선로 설계 시 정상 **전압강하율(KEC)** 과 기동·변동 시 **전압변동률($\\Delta V\\approx X_s\\Delta Q/E$)** 을 모두 검토해 대책을 수립해야 함." },
+            { "kind": "end", "text": "- 끝 -", "grade": "A+" }
+          ]
+        }
+      ],
+      "model_answer_markdown": "시험지 양식(`exam_pages`) 기반 렌더링 적용"
+    },
+    {
+      "type": "25점 (2~4교시 서술형)",
+      "score": 25,
+      "question_number": "문 2",
+      "question_text": "건축전기설비의 전력계통에서 순시전압강하(Voltage Sag)에 대하여 1) 정의 및 IEEE 기준, 2) 발생원인 및 주요 기기별 영향, 3) 전력공급측·변동부하측·피해부하측 대책을 설명하시오. ★ [133회, 119회, 111회, 102회, 83회]",
+      "blueprint": {
+        "target_pages": "3 Pages 완결 (66줄)",
+        "flow": ["1. 개요(Sag 정의·IEEE 1159)", "2. 발생원인 및 기기별 영향표", "3. 공급측·변동부하측 대책(3권선TR·DVR·SVC)", "4. 피해부하측 대책(UPS·지연석방MC)", "5. 결언"],
+        "must_draw": ["Sag 파형 및 DVR 구성도", "3권선 변압기 또는 SVC 등가개념"]
+      },
+      "instructor_comment": "133회·119회·111회 반복 출제된 특A급 주제입니다. 기기별 정지 임계치(VVVF 15%·10ms, MC 50%·10~50ms, HID 15~20%·50ms)와 3축 대책(공급측-변동부하측-피해부하측)을 명확히 나누어 쓰세요.",
+      "exam_pages": [
+        {
+          "page_num": 1,
+          "rows": [
+            { "kind": "question", "c1": "[문 2]", "text": "순시전압강하(Voltage Sag)의 정의·원인·기기별 영향 및 3축 억제대책을 설명하시오. (25점)" },
+            { "kind": "line", "c1": "[답]", "c2": "1.", "text": "**개요 및 IEEE 기준**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**정의**: 운전 중 **$0.5\\text{ cycle}(8\\text{ms})\\sim\\text{수초}$** 동안 전압이 **$0.1\\sim0.9\\text{ pu}$** 로 저하되는 현상 (IEC: DIP, 정전$<0.1\\text{ pu}$와 구분)" },
+            { "kind": "visual", "indent": 2, "svg_id": "svg_pq_sag_dvr", "side_notes": ["① **IEEE 1159**: 순시($0.5\\sim30\\text{c}$), 순간($30\\text{c}\\sim3\\text{s}$), 일시($3\\text{s}\\sim1\\text{m}$)", "② 반도체 소자는 $5\\text{ms}$↑ Sag 시 오류 → UPS 절체 **$4\\text{ms}$ 이하** 필수"] },
+            { "kind": "line", "c1": "", "c2": "2.", "text": "**발생원인 및 기기별 영향**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**원인**: ① 한전 계통 지락·단락 및 Recloser 재폐로 ② 수용가 대용량 전동기 기동·아크로·전기로 ③ 낙뢰·수목접촉" },
+            { "kind": "table", "indent": 2, "headers": ["대상 기기", "동작·정지 임계치", "발생 장해"], "rows": [["**컴퓨터(OA·FA)**", "• $30\\%$ 저하, $50\\text{ms}$ (ITIC $10\\%, 10\\text{ms}$)", "• 메모리 소실, 프로그램 오동작"], ["**VVVF 전동기**", "• **$15\\%$ 저하, $10\\text{ms}$**", "• SCR/인버터 보호회로 동작으로 정지"], ["**HID 램프**", "• **$15\\sim20\\%$ 저하, $50\\text{ms}$**", "• 소등 및 재점등 6~10분 소요 (LED는 영향 적음)"], ["**전자접촉기(MC)**", "• **$50\\%$ 저하, $10\\sim50\\text{ms}$**", "• 코일 여자 상실로 개방·동력 정지"], ["**계전기(UVR)**", "• $30\\%$ 저하, $20\\text{ms}$", "• 저전압 트립으로 회로 정전"]] }
+          ]
+        },
+        {
+          "page_num": 2,
+          "rows": [
+            { "kind": "line", "c1": "", "c2": "3.", "text": "**전력공급측 및 변동부하측 대책 ($\\Delta V\\approx X_s\\cdot\\Delta Q/E$)**", "bold": true },
+            { "kind": "table", "indent": 2, "headers": ["구분", "대책 기기·방식", "원리 및 적용 효과"], "rows": [["**전력공급측**", "• **전용계통·전용 TR** • **3권선 보상TR** • 전원 단락용량↑", "• 변동부하 분리, 3권선 TR($X_1\\approx0$)로 일반부하 전압변동 차단"], ["**변동부하측**", "• **SVC(FC-TCR)** • **DVR(동적전압강하보상기)** • 부스터", "• SVC: $\\Delta Q$ 순시보상 / **DVR**: 직렬TR+인버터로 강하분 실시간 직렬보상"]] },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**기동 허용한도**: 변압기 모선 **$10\\sim15\\%$**, 발전기 모선 **$20\\sim25\\%$** (전동기 용량 > TR $1/10$ 시 감전압 기동)" },
+            { "kind": "line", "c1": "", "c2": "4.", "text": "**피해발생 부하(기기)측 대책**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**컴퓨터·중요부하**: **UPS(무정전전원장치)** 설치 → 정전·Sag·Swell·Noise에 대한 근본 대책" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**VVVF·전자접촉기**: VVVF 전압강하 시 **잠금(By-pass) 운전** 후 복귀 / MC는 **지연석방형(1~5초 지연)** 적용" },
+            { "kind": "line", "c1": "", "c2": "3)", "text": "**조명·계전기**: HID **순시점등형 안정기** 또는 **LED 조명** 교체 / UVR 동작시간 **지연 정정**" }
+          ]
+        },
+        {
+          "page_num": 3,
+          "rows": [
+            { "kind": "line", "c1": "", "c2": "5.", "text": "**결언**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "계통 낙뢰·지락에 의한 Sag는 원천 차단이 어려우므로, **중요부하는 UPS·DVR**, **동력부하는 지연석방 MC·감압기동**으로 **최소율(리비히 법칙) 관점**의 내량을 확보해야 함." },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "아울러 **3권선 변압기·SVC·단락용량 증대**로 내부 변동부하에 의한 Sag 파급을 차단해야 함." },
+            { "kind": "end", "text": "- 끝 -", "grade": "A+" }
+          ]
+        }
+      ],
+      "model_answer_markdown": "시험지 양식(`exam_pages`) 기반 렌더링 적용"
+    }
+  ],
+  "video_refs": [
+    { "video_path": "G:/좋은씨앗/강의/25년 상반기 강의/(2품질 영상 미확인 - 파일 매칭 필요)", "timestamp": "2.2 전압강하·전압변동 / 2.3 순시전압강하(Sag) 구간 (영상 확인 후 보완)", "instructor_tip": "전압강하와 전압변동의 차이, 등가저항 최대조건(tanθ=X/R), Sag 기기별 임계치(VVVF 15%, MC 50%) 및 DVR·SVC·UPS 3축 대책은 필수 암기입니다." }
+  ],
+  "regulation_refs": [
+    { "code": "강의자료 p.53, 64 (실무 허용한도)", "title": "전동기 기동 순시전압강하 허용한도", "value": "변압기 모선 10~15% 이내, 발전기 모선 20~25% 이내", "description": "전동기 출력이 변압기 용량의 1/10 초과 시 감전압 기동 검토 필요", "is_legacy_suspected": false },
+    { "code": "IEEE Std 1159 (Voltage Sag)", "title": "순시전압강하 지속시간·크기 기준", "value": "0.5~30 cycle(순시), 30 cycle~3s(순간), 3s~1min(일시), 0.1~0.9 pu", "description": "IEC에서는 Voltage DIP으로 표기", "is_legacy_suspected": false }
+  ]
+}

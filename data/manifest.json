@@ -1,10 +1,12 @@
 {
-  "version": "1.1.0",
-  "last_updated": "2026-12-01T20:45:00+09:00",
+  "version": "1.4.0",
+  "last_updated": "2026-12-07T22:26:00+09:00",
   "pipeline_config": {
     "lectures_dir": "자료실",
+    "external_lectures_dir": "G:/좋은씨앗/강의자료/25년 상반기 강의자료",
     "demo_answers_dir": "데모답안",
     "videos_dir": "영상자료",
+    "external_videos_dir": "G:/좋은씨앗/강의/25년 상반기 강의",
     "style_guide_path": "./data/a_plus_style_guide.md",
     "exam_sheet_template": "자료실/답안지 양식.pdf"
   },
@@ -20,6 +22,45 @@
         "SUBJ01_03_wiring_topologies_and_kec232_conduits",
         "SUBJ01_04_cable_tray_trench_and_busduct",
         "SUBJ01_05_underground_cables_and_utility_tunnels"
+      ]
+    },
+    {
+      "file_path": "G:/좋은씨앗/강의자료/25년 상반기 강의자료/1간선_02.간선 설계(기본이해 및 정리)rev8.pdf",
+      "category": "lecture",
+      "subject_code": "SUBJ01",
+      "processed_at": "2026-12-03T19:31:00+09:00",
+      "generated_topics": [
+        "SUBJ01_06_breaker_sizing_and_ampacity_correction",
+        "SUBJ01_07_eps_panelboard_and_pullbox_sizing",
+        "SUBJ01_08_short_circuit_mechanical_thermal_strength",
+        "SUBJ01_09_voltage_drop_and_highrise_feeder_plan"
+      ]
+    },
+    {
+      "file_path": "G:/좋은씨앗/강의자료/25년 상반기 강의자료/2품질_01.고조파(기본이해 및 정리)rev8.pdf",
+      "category": "lecture",
+      "subject_code": "SUBJ02",
+      "processed_at": "2026-12-07T22:11:00+09:00",
+      "generated_topics": [
+        "SUBJ02_01_harmonic_generation_sources_and_sequence",
+        "SUBJ02_02_harmonic_indices_and_limits",
+        "SUBJ02_03_power_factor_capacitor_and_resonance",
+        "SUBJ02_04_transformer_motor_generator_effects",
+        "SUBJ02_05_neutral_zero_sequence_harmonics",
+        "SUBJ02_06_harmonic_mitigation_and_filters"
+      ]
+    },
+    {
+      "file_path": "G:/좋은씨앗/강의자료/25년 상반기 강의자료/2품질_02전력품질(기본이해 및 정리)rev8.pdf",
+      "category": "lecture",
+      "subject_code": "SUBJ02",
+      "processed_at": "2026-12-07T22:26:00+09:00",
+      "generated_topics": [
+        "SUBJ02_07_power_quality_parameters_and_reliability",
+        "SUBJ02_08_voltage_drop_fluctuation_and_sag",
+        "SUBJ02_09_voltage_flicker_and_overvoltage",
+        "SUBJ02_10_inductive_interference_and_shielding",
+        "SUBJ02_11_emi_ems_emc_and_noise_countermeasures"
       ]
     },
     {
@@ -51,7 +92,7 @@
     {
       "subject_code": "SUBJ01",
       "subject_name": "1과목. 배전 및 배선설비 시공·설계 (간선)",
-      "source_folder": "자료실",
+      "source_folder": "자료실 / 25년 상반기 강의자료",
       "topics": [
         {
           "topic_id": "SUBJ01_01_feeder_design_and_load_calculation",
@@ -59,7 +100,7 @@
           "slug": "feeder_design_and_load_calculation",
           "title": "간선설비 설계절차(KDS 32 25 10) 및 부하용량 산정",
           "json_path": "./data/topics/SUBJ01_01_feeder_design_and_load_calculation.json",
-          "source_pages": "pp. 11~27",
+          "source_pages": "01.시공 pp. 11~27",
           "question_count": 2,
           "regulation_count": 4,
           "legacy_suspected_count": 1
@@ -70,7 +111,7 @@
           "slug": "distribution_systems_and_lvdc",
           "title": "교류 배전방식·배전전압 결정 및 구내 직류(LVDC) 배전",
           "json_path": "./data/topics/SUBJ01_02_distribution_systems_and_lvdc.json",
-          "source_pages": "pp. 29~49",
+          "source_pages": "01.시공 pp. 29~49",
           "question_count": 2,
           "regulation_count": 3,
           "legacy_suspected_count": 2
@@ -81,7 +122,7 @@
           "slug": "wiring_topologies_and_kec232_conduits",
           "title": "간선의 배선방식(4대 방식) 및 KEC 232 배선설비(전선관·덕트) 시공기준",
           "json_path": "./data/topics/SUBJ01_03_wiring_topologies_and_kec232_conduits.json",
-          "source_pages": "pp. 51~82",
+          "source_pages": "01.시공 pp. 51~82",
           "question_count": 2,
           "regulation_count": 5,
           "legacy_suspected_count": 0
@@ -92,7 +133,7 @@
           "slug": "cable_tray_trench_and_busduct",
           "title": "배선설비 경제성 선정 및 케이블트레이·트렌치·버스덕트 시공기준",
           "json_path": "./data/topics/SUBJ01_04_cable_tray_trench_and_busduct.json",
-          "source_pages": "pp. 83~120",
+          "source_pages": "01.시공 pp. 83~120",
           "question_count": 2,
           "regulation_count": 5,
           "legacy_suspected_count": 1
@@ -103,9 +144,181 @@
           "slug": "underground_cables_and_utility_tunnels",
           "title": "지중전선로(KEC 334) 시공방식 및 공동구 전기설비·케이블 방화대책",
           "json_path": "./data/topics/SUBJ01_05_underground_cables_and_utility_tunnels.json",
-          "source_pages": "pp. 121~141",
+          "source_pages": "01.시공 pp. 121~141",
           "question_count": 2,
           "regulation_count": 5,
+          "legacy_suspected_count": 0
+        },
+        {
+          "topic_id": "SUBJ01_06_breaker_sizing_and_ampacity_correction",
+          "number": "06",
+          "slug": "breaker_sizing_and_ampacity_correction",
+          "title": "과전류차단기 정격 선정(기동부하) 및 도체 허용전류(KEC 공사방법·보정계수)",
+          "json_path": "./data/topics/SUBJ01_06_breaker_sizing_and_ampacity_correction.json",
+          "source_pages": "02.설계 pp. 13~76",
+          "question_count": 2,
+          "regulation_count": 4,
+          "legacy_suspected_count": 1
+        },
+        {
+          "topic_id": "SUBJ01_07_eps_panelboard_and_pullbox_sizing",
+          "number": "07",
+          "slug": "eps_panelboard_and_pullbox_sizing",
+          "title": "전기 샤프트(EPS·TPS) 계획, 분전반 설치기준 및 풀박스(Pull Box) 규격 산정",
+          "json_path": "./data/topics/SUBJ01_07_eps_panelboard_and_pullbox_sizing.json",
+          "source_pages": "02.설계 pp. 8~11, 77~86",
+          "question_count": 2,
+          "regulation_count": 2,
+          "legacy_suspected_count": 0
+        },
+        {
+          "topic_id": "SUBJ01_08_short_circuit_mechanical_thermal_strength",
+          "number": "08",
+          "slug": "short_circuit_mechanical_thermal_strength",
+          "title": "전력간선(케이블·버스덕트)의 단락 열적·기계적 강도 및 열신축·진동·발열 대책",
+          "json_path": "./data/topics/SUBJ01_08_short_circuit_mechanical_thermal_strength.json",
+          "source_pages": "02.설계 pp. 45~47, 88~101",
+          "question_count": 2,
+          "regulation_count": 3,
+          "legacy_suspected_count": 1
+        },
+        {
+          "topic_id": "SUBJ01_09_voltage_drop_and_highrise_feeder_plan",
+          "number": "09",
+          "slug": "voltage_drop_and_highrise_feeder_plan",
+          "title": "배전선로 전압강하·순시전압변동 계산 및 초고층 건축물(50층·200m↑) 수직간선 계획",
+          "json_path": "./data/topics/SUBJ01_09_voltage_drop_and_highrise_feeder_plan.json",
+          "source_pages": "02.설계 pp. 103~148",
+          "question_count": 2,
+          "regulation_count": 3,
+          "legacy_suspected_count": 1
+        }
+      ]
+    },
+    {
+      "subject_code": "SUBJ02",
+      "subject_name": "2과목. 고조파 및 전기품질 (고조파·전력품질)",
+      "source_folder": "25년 상반기 강의자료 / 2품질_01.고조파 · 2품질_02전력품질",
+      "topics": [
+        {
+          "topic_id": "SUBJ02_01_harmonic_generation_sources_and_sequence",
+          "number": "01",
+          "slug": "harmonic_generation_sources_and_sequence",
+          "title": "고조파 정의·발생원리·발생원 및 영상·정상·역상 고조파 분류",
+          "json_path": "./data/topics/SUBJ02_01_harmonic_generation_sources_and_sequence.json",
+          "source_pages": "고조파 pp. 5~10, 30~32, 39~40, 61~66",
+          "question_count": 2,
+          "regulation_count": 1,
+          "legacy_suspected_count": 0
+        },
+        {
+          "topic_id": "SUBJ02_02_harmonic_indices_and_limits",
+          "number": "02",
+          "slug": "harmonic_indices_and_limits",
+          "title": "고조파 함유율·THD·TDD·EDC·IT Product·HVF 지표 및 관리기준(한전·IEEE 519)",
+          "json_path": "./data/topics/SUBJ02_02_harmonic_indices_and_limits.json",
+          "source_pages": "고조파 pp. 8, 39~52",
+          "question_count": 2,
+          "regulation_count": 4,
+          "legacy_suspected_count": 1
+        },
+        {
+          "topic_id": "SUBJ02_03_power_factor_capacitor_and_resonance",
+          "number": "03",
+          "slug": "power_factor_capacitor_and_resonance",
+          "title": "고조파와 역률(왜곡역률) 관계 및 콘덴서 병렬·직렬공진·영향·대책",
+          "json_path": "./data/topics/SUBJ02_03_power_factor_capacitor_and_resonance.json",
+          "source_pages": "고조파 pp. 11, 27~28, 33, 53~58, 91~94, 107~110",
+          "question_count": 2,
+          "regulation_count": 2,
+          "legacy_suspected_count": 0
+        },
+        {
+          "topic_id": "SUBJ02_04_transformer_motor_generator_effects",
+          "number": "04",
+          "slug": "transformer_motor_generator_effects",
+          "title": "고조파가 변압기·전동기·발전기에 미치는 영향과 대책 (K-Factor·THDF·HVF)",
+          "json_path": "./data/topics/SUBJ02_04_transformer_motor_generator_effects.json",
+          "source_pages": "고조파 pp. 10, 59, 69~78, 88~90, 95~104",
+          "question_count": 2,
+          "regulation_count": 2,
+          "legacy_suspected_count": 0
+        },
+        {
+          "topic_id": "SUBJ02_05_neutral_zero_sequence_harmonics",
+          "number": "05",
+          "slug": "neutral_zero_sequence_harmonics",
+          "title": "중성선 영상고조파(3고조파) 영향·대책 (NCE·Zig-Zag·IEC 환산계수 케이블 선정)",
+          "json_path": "./data/topics/SUBJ02_05_neutral_zero_sequence_harmonics.json",
+          "source_pages": "고조파 pp. 60, 63~68, 79~87, 95~98",
+          "question_count": 2,
+          "regulation_count": 3,
+          "legacy_suspected_count": 1
+        },
+        {
+          "topic_id": "SUBJ02_06_harmonic_mitigation_and_filters",
+          "number": "06",
+          "slug": "harmonic_mitigation_and_filters",
+          "title": "고조파 억제대책 (다펄스화·리액터·수동/능동필터·계통분리·단락용량·내량강화)",
+          "json_path": "./data/topics/SUBJ02_06_harmonic_mitigation_and_filters.json",
+          "source_pages": "고조파 pp. 12~29, 34~38, 99~104",
+          "question_count": 2,
+          "regulation_count": 2,
+          "legacy_suspected_count": 0
+        },
+        {
+          "topic_id": "SUBJ02_07_power_quality_parameters_and_reliability",
+          "number": "07",
+          "slug": "power_quality_parameters_and_reliability",
+          "title": "전력품질 파라미터(IEEE 1159·ITIC 곡선·전기사업법 3대 지표·SAIDI) 및 전원신뢰도 향상 대책",
+          "json_path": "./data/topics/SUBJ02_07_power_quality_parameters_and_reliability.json",
+          "source_pages": "전력품질 pp. 4~40",
+          "question_count": 2,
+          "regulation_count": 2,
+          "legacy_suspected_count": 0
+        },
+        {
+          "topic_id": "SUBJ02_08_voltage_drop_fluctuation_and_sag",
+          "number": "08",
+          "slug": "voltage_drop_fluctuation_and_sag",
+          "title": "전압강하·전압변동 계산법(임피던스·%Z·등가저항·A·m) 및 순시전압강하(Sag) 대책",
+          "json_path": "./data/topics/SUBJ02_08_voltage_drop_fluctuation_and_sag.json",
+          "source_pages": "전력품질 pp. 41~77",
+          "question_count": 2,
+          "regulation_count": 2,
+          "legacy_suspected_count": 0
+        },
+        {
+          "topic_id": "SUBJ02_09_voltage_flicker_and_overvoltage",
+          "number": "09",
+          "slug": "voltage_flicker_and_overvoltage",
+          "title": "전압 플리커(ΔV10·한전 2.5%/0.45%V·SVC) 및 이상전압(철공진·개폐서지·뇌서지·절연협조)",
+          "json_path": "./data/topics/SUBJ02_09_voltage_flicker_and_overvoltage.json",
+          "source_pages": "전력품질 pp. 79~104",
+          "question_count": 2,
+          "regulation_count": 2,
+          "legacy_suspected_count": 1
+        },
+        {
+          "topic_id": "SUBJ02_10_inductive_interference_and_shielding",
+          "number": "10",
+          "slug": "inductive_interference_and_shielding",
+          "title": "통신선 유도장해(정전유도·전자유도·고조파유도), 차폐선 차폐계수(λ) 및 유도전압 제한값",
+          "json_path": "./data/topics/SUBJ02_10_inductive_interference_and_shielding.json",
+          "source_pages": "전력품질 pp. 105~121",
+          "question_count": 2,
+          "regulation_count": 1,
+          "legacy_suspected_count": 1
+        },
+        {
+          "topic_id": "SUBJ02_11_emi_ems_emc_and_noise_countermeasures",
+          "number": "11",
+          "slug": "emi_ems_emc_and_noise_countermeasures",
+          "title": "전자파 장해(EMI·EMS·EMC), 노이즈 침입모드(Normal/Common), NCT 및 EMC 시험",
+          "json_path": "./data/topics/SUBJ02_11_emi_ems_emc_and_noise_countermeasures.json",
+          "source_pages": "전력품질 pp. 123~154",
+          "question_count": 2,
+          "regulation_count": 2,
           "legacy_suspected_count": 0
         }
       ]

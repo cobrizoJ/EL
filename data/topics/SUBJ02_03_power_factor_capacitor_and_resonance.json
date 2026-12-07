@@ -1,0 +1,116 @@
+{
+  "topic_id": "SUBJ02_03_power_factor_capacitor_and_resonance",
+  "subject_code": "SUBJ02",
+  "subject_name": "고조파 및 전기품질",
+  "number": "03",
+  "slug": "power_factor_capacitor_and_resonance",
+  "title": "고조파와 역률(왜곡역률) 관계 및 콘덴서 병렬·직렬공진·영향·대책",
+  "source_file": "G:/좋은씨앗/강의자료/25년 상반기 강의자료/2품질_01.고조파(기본이해 및 정리)rev8.pdf",
+  "source_pages": "pp. 11, 27~28, 33, 53~58, 91~94, 107~110",
+  "study_plans": {
+    "light_60": { "total_minutes": 60, "learn_minutes": 25, "solve_minutes": 25, "review_minutes": 10, "focus": "cosθ'=cosθ/√(1+THD²), 공진차수 h=√(Ps/Qc) 암기, 4가지 공진 패턴" },
+    "standard_90": { "total_minutes": 90, "learn_minutes": 35, "solve_minutes": 40, "review_minutes": 15, "focus": "비선형부하 역률 3차원 벡터(S²=P²+Q²+H²), 전류 THD 평가 시 역률 90% 이상 선개선 원칙" },
+    "deep_120": { "total_minutes": 120, "learn_minutes": 45, "solve_minutes": 50, "review_minutes": 25, "focus": "97회 기출형(750kVAR·2000kVA·6%) 공진차수 계산, 콘덴서 135%/120% 과전류·과전압 기준과 직렬리액터 설계" }
+  },
+  "study_content": {
+    "summary_markdown": "### 1. 고조파와 역률의 관계\n\n- **기본파 전류**: $I_1=\\dfrac{P}{\\sqrt3 V\\cos\\theta}$ → **역률에 반비례** (역률 저하 → I1 증가 → $I_{THD}$ 작게 나타남)\n- 고조파 발생량이 같아도 역률에 따라 THD가 변하므로, **전류 THD 평가 시 역률을 90% 이상으로 개선한 후 평가**한다.\n- **선형부하**: $pf=\\dfrac{P}{S}=\\cos\\theta,\\ S=\\sqrt{P^2+Q^2}$\n- **비선형부하(왜곡역률)**: $pf=\\dfrac{P}{S'},\\ S'=\\sqrt{P^2+Q^2+H^2}$ ($H$: 고조파 무효전력=왜곡전력) → 3차원 전력벡터\n- **역률저하식**: $\\cos\\theta'\\fallingdotseq\\dfrac{1}{\\sqrt{1+THD_i^2}}\\times\\cos\\theta$\n- IEEE 519: $\\cos\\theta_{TPF}=\\cos\\theta_{dispPF}\\cdot\\cos\\theta_{distPF}$, $\\cos\\theta_{distPF}=\\dfrac{1}{\\sqrt{1+THD_V^2}\\sqrt{1+THD_I^2}}$\n- **역률 평가 시 주의**: 역률 낮으면 먼저 개선 후 고조파 측정 / 역률개선용 콘덴서는 **공진이 발생하지 않도록** 설치\n\n### 2. 콘덴서와 고조파 공진\n\n| 구분 | 조건 | 결과 |\n| :--- | :--- | :--- |\n| (1) 유도성 | $nX_L-X_C/n>0$ | 콘덴서 회로 유도성 → **확대 없음(바람직)** |\n| (2) 직렬공진 | $nX_L-X_C/n=0$ | 고조파 전류가 **전부 콘덴서 회로로 유입**(필터 원리), 콘덴서 과열 |\n| (3) 용량성 | $nX_L-X_C/n<0$ | 전원측 고조파 확대, 모선전압 왜곡 증대 |\n| (4) 병렬공진 | $nX_0+(nX_L-X_C/n)\\fallingdotseq0$ | **극단적 확대**, 절대 회피 |\n\n- **병렬공진 차수**: $h_r=\\sqrt{\\dfrac{P_S}{Q_C}}=\\sqrt{\\dfrac{kVA_{sc}}{kVAR_c}}$ , $f_r=\\dfrac{1}{2\\pi\\sqrt{L_N C}}$\n- 5고조파 시: $X_C\\propto1/f\\to1/5$, $X_L\\propto f\\to5$배 → 콘덴서 회로 임피던스 감소·**전류 실효치 증가**\n- **콘덴서 영향**: 과전류·단자전압 상승($V=V_1(1+\\sum\\frac{1}{n}\\frac{I_n}{I_1})$), 실효용량 증가, 유전체 손실·열화, 소손\n\n### 3. 콘덴서 보호대책\n\n| 구분 | 대책 |\n| :--- | :--- |\n| **직렬리액터 無** | 직렬리액터 부착(유도성화) / 합성전류 실효값 **정격전류의 135% 이내**(저압 130%) |\n| **직렬리액터 有** | 고조파 유입량 **정격전류 120% 이하**, 제5고조파 **35%** 이하, 전압왜형률 **3.5%** 이하 |\n| **허용 과전압** | 저압 110% · 고압 최고 115% · 특고압 110% (L=6%) |\n| **리액터 용량** | **6%**: 4고조파 공진(5차 이상 유도성) / **13%**: 3고조파 공진(3차 대책) |",
+    "keywords": ["I1=P/(√3V cosθ) 역률 반비례", "역률 90% 이상 선개선 후 THD 평가", "S'=√(P²+Q²+H²)", "cosθ'=cosθ/√(1+THD²)", "공진차수 h=√(Ps/Qc)", "4가지 패턴: 유도성·직렬·용량성·병렬공진", "콘덴서 135%/120% (리액터 無/有)", "직렬리액터 6%(4차 공진)·13%(3차)"],
+    "formulas": [
+      { "title": "고조파 전류에 의한 역률 저하", "latex": "\\cos\\theta'\\fallingdotseq\\frac{1}{\\sqrt{1+THD_i^2}}\\times\\cos\\theta,\\qquad S'=\\sqrt{P^2+Q^2+H^2}", "description": "비선형부하는 왜곡전력 H를 무효분으로 3차원 해석" },
+      { "title": "병렬공진 차수", "latex": "h_r=\\sqrt{\\frac{P_S}{Q_C}}=\\sqrt{\\frac{kVA_{sc}}{kVAR_c}},\\qquad kVA_{sc}=\\frac{kVA_T}{\\%Z_T}\\times100", "description": "계통 단락용량과 콘덴서 용량으로 공진차수 산정, 정수 차수 근처가 위험" },
+      { "title": "직렬리액터 공진차수", "latex": "h=\\sqrt{\\frac{1}{x_L}}\\ (x_L:\\text{리액터 \\%/100}),\\quad 6\\%\\to h=4.08,\\ 13\\%\\to h=2.77", "description": "직렬 LC 공진점 이상의 차수에서 유도성 → 5차 이상 확대 방지" }
+    ],
+    "mermaid": "flowchart TD\n    A[\"고조파 전류 + 콘덴서\"] --> B{\"nX_L - Xc/n\"}\n    B -- \"> 0\" --> C[\"유도성 : 안전\"]\n    B -- \"= 0\" --> D[\"직렬공진 : 콘덴서 과전류\"]\n    B -- \"< 0\" --> E[\"용량성 : 전원측 확대\"]\n    B -- \"X0+(...)≈0\" --> F[\"병렬공진 : 극단 확대\"]\n    D --> G[\"직렬리액터 6% / 13%\"]\n    F --> G"
+  },
+  "questions": [
+    {
+      "type": "10점 (1교시 단답형)",
+      "score": 10,
+      "question_number": "문 1",
+      "question_text": "고조파 왜형률(THD)에 대하여 1) 정의, 2) 전류고조파 왜형률과 역률의 상관관계를 설명하시오. ★ [132회, 103회, 98회, 89회]",
+      "blueprint": {
+        "target_pages": "1 Page 완결 (22줄)",
+        "flow": ["1. THD 정의·수식", "2. 기본파 전류-역률 반비례", "3. 역률저하식 및 3차원 벡터", "4. 결언"],
+        "must_draw": ["선형/비선형 부하 전력 벡터(S, S')"]
+      },
+      "instructor_comment": "역률이 낮으면 I1이 커서 THD가 작게 나온다 → 역률 90% 이상 개선 후 평가라는 결론으로 가야 합니다. 3차원 벡터(P, Q, H)는 반드시 도시.",
+      "exam_pages": [
+        {
+          "page_num": 1,
+          "rows": [
+            { "kind": "question", "c1": "[문 1]", "text": "THD의 정의 및 전류고조파 왜형률과 역률의 상관관계를 설명하시오. (10점)" },
+            { "kind": "line", "c1": "[답]", "c2": "1.", "text": "**THD의 정의**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "$THD_i=\\dfrac{\\sqrt{I_2^2+I_3^2+\\cdots+I_{50}^2}}{I_1}\\times100[\\%]$ → **기본파 실효치 대비 고조파 실효치의 비**" },
+            { "kind": "line", "c1": "", "c2": "2.", "text": "**전류 THD와 역률의 상관관계**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**기본파 전류**: $I_1=\\dfrac{P}{\\sqrt3V\\cos\\theta}$ → **역률에 반비례**" },
+            { "kind": "table", "indent": 2, "headers": ["구분", "기본파 전류 $I_1$", "전류 THD"], "rows": [["**역률 낮음**", "• 피상전류 $I_1$ 큼", "• 분모 커져 **THD 작게 나타남**"], ["**역률 높음**", "• $I_1$ 작음", "• **THD 크게 나타남**"]] },
+            { "kind": "line", "c1": "", "c2": "3.", "text": "**고조파에 의한 역률 저하**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**선형**: $pf=P/S=\\cos\\theta,\\ S=\\sqrt{P^2+Q^2}$ / **비선형**: $pf=P/S',\\ S'=\\sqrt{P^2+Q^2+H^2}$ ($H$: 왜곡전력)" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**저하식**: $\\cos\\theta'\\fallingdotseq\\dfrac{1}{\\sqrt{1+THD_i^2}}\\cos\\theta$ → 왜곡이 클수록 **총합역률 저하**" },
+            { "kind": "line", "c1": "", "c2": "4.", "text": "**결언**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "전류 THD 평가 시에는 **수용가 역률을 90% 이상 개선한 후** 평가하고, 역률개선 콘덴서 설치 시 **공진이 발생하지 않도록** 해야 함." },
+            { "kind": "end", "text": "- 끝 -", "grade": "A+" }
+          ]
+        }
+      ],
+      "model_answer_markdown": "시험지 양식(`exam_pages`) 기반 렌더링 적용"
+    },
+    {
+      "type": "25점 (2~4교시 서술형)",
+      "score": 25,
+      "question_number": "문 2",
+      "question_text": "13.8[kV]를 수전하는 변압기(2,000kVA, %X=6%, 1차 13.8kV, 2차 480V)의 2차측에 750[kVAR] 커패시터 뱅크가 연결되어 있다. 1) 고조파 공진 발생원리, 2) 가장 악영향을 미칠 수 있는 고조파 차수, 3) 콘덴서에 미치는 영향 및 대책을 설명하시오. ★ [97회, 110회, 121회]",
+      "blueprint": {
+        "target_pages": "3 Pages 완결 (66줄)",
+        "flow": ["1. 개요", "2. 병렬·직렬공진 원리 및 4패턴", "3. 공진차수 계산(h_r)", "4. 콘덴서 영향 및 대책(직렬리액터·허용치)", "5. 결언"],
+        "must_draw": ["계통-콘덴서 고조파 등가회로(nXL, Xc/n)"]
+      },
+      "instructor_comment": "공진차수는 kVAsc=2000/0.06=33,333kVA → h=√(33333/750)=6.67로, 인접 7차가 가장 위험입니다(5차는 상대적으로 낮음). 소수점 차수는 가까운 정수 차수로 판단하세요.",
+      "exam_pages": [
+        {
+          "page_num": 1,
+          "rows": [
+            { "kind": "question", "c1": "[문 2]", "text": "750kVAR 콘덴서 뱅크의 고조파 공진 원리, 최악 차수(2,000kVA·%X 6%), 콘덴서 영향·대책을 설명하시오. (25점)" },
+            { "kind": "line", "c1": "[답]", "c2": "1.", "text": "**개요**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "콘덴서는 **용량성 리액턴스**로 계통 유도성 리액턴스와 **LC 공진회로**를 형성 → 고조파가 확대되어 **과열·소손** 유발" },
+            { "kind": "line", "c1": "", "c2": "2.", "text": "**고조파 공진의 발생원리**", "bold": true },
+            { "kind": "visual", "indent": 2, "svg_id": "svg_h_resonance", "side_notes": ["① **등가회로**: 계통 $nX_0$, 변압기·직렬리액터 $nX_L$, 콘덴서 $-X_C/n$", "② **직렬공진**: $nX_L-X_C/n=0$ → 고조파가 **콘덴서 회로로 유입**(필터 원리)", "③ **병렬공진**: $nX_0+(nX_L-X_C/n)\\fallingdotseq0$ → 계통측·콘덴서측 **극단적 확대**"] },
+            { "kind": "table", "indent": 2, "headers": ["패턴", "조건", "결과"], "rows": [["**유도성**", "$nX_L-X_C/n>0$", "• 콘덴서 회로 유도성 → **확대 없음(바람직)**"], ["**직렬공진**", "$=0$", "• 전 고조파가 콘덴서 회로 유입, **콘덴서 과전류**"], ["**용량성**", "$<0$", "• 전원측 고조파 확대, 모선 왜곡 증대"], ["**병렬공진**", "$X_0+(\\cdots)\\fallingdotseq0$", "• 계통 전체 **전압왜곡 극단 확대**"]] }
+          ]
+        },
+        {
+          "page_num": 2,
+          "rows": [
+            { "kind": "line", "c1": "", "c2": "3.", "text": "**가장 악영향을 미치는 고조파 차수 계산**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**단락용량**: $kVA_{sc}=\\dfrac{2000}{0.06}\\fallingdotseq33{,}333\\text{kVA}$" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**공진차수**: $h_r=\\sqrt{\\dfrac{kVA_{sc}}{kVAR_c}}=\\sqrt{\\dfrac{33{,}333}{750}}\\fallingdotseq\\mathbf{6.67}$ → **인접 7차 고조파(420Hz)가 가장 악영향**, 5차 유입도 주의" },
+            { "kind": "line", "c1": "", "c2": "4.", "text": "**고조파가 콘덴서에 미치는 영향**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**임피던스 변화**: 5고조파 시 $X_C\\propto1/f\\to1/5$, $X_L\\propto f\\to5$배 → 콘덴서로 고조파 전류 집중, **실효전류 증가**" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**단자전압 상승**: $V=V_1\\left(1+\\sum_{n=2}^{50}\\dfrac1n\\dfrac{I_n}{I_1}\\right)$ → 내부 층간·대지 절연파괴 우려" },
+            { "kind": "line", "c1": "", "c2": "3)", "text": "**실효용량 증가**: $Q=Q_1\\left[1+\\sum\\dfrac1n\\left(\\dfrac{I_n}{I_1}\\right)^2\\right]$ → 유전체 손실 증가, **열화·수명단축·소손**" },
+            { "kind": "line", "c1": "", "c2": "5.", "text": "**대책**", "bold": true },
+            { "kind": "table", "indent": 2, "headers": ["구분", "대책 및 허용기준"], "rows": [["**직렬리액터 無**", "• **직렬리액터 부착(유도성화)** • 합성전류 실효값 **정격전류의 135% 이내**(저압 130%)"], ["**직렬리액터 有**", "• 고조파 유입 **120% 이하**, 5고조파 **35% 이하**, 전압왜형률 **3.5% 이하**"], ["**허용 과전압**", "• 저압 110%, 고압 **최고 115%**, 특고압 110% 이하(L=6%)"], ["**리액터 선정**", "• **6%**: 4고조파 공진 → 5차 이상 유도성 • **13%**: 3고조파 공진(3차 대책)"]] }
+          ]
+        },
+        {
+          "page_num": 3,
+          "rows": [
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**기타 대책**: 계통 단락용량 증대(공진차수 상승, $h_r\\propto\\sqrt{P_S}$), 콘덴서 **단계 분할·자동역률제어**, 필터(수동·능동) 설치" },
+            { "kind": "line", "c1": "", "c2": "6.", "text": "**결언**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "공진차수 $h_r\\fallingdotseq6.67$로 **7차 고조파 발생부하가 있는 경우 위험**하므로 **직렬리액터(6~13%)** 설치로 공진점을 부하 고조파 차수 이하로 이동시켜야 함." },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "아울러 **역률 90% 이상 유지 + 고조파 측정 후 콘덴서 용량 선정**, **과전류·과전압 보호(135%/120%, 110~115%)** 를 설계에 반영해야 함." },
+            { "kind": "end", "text": "- 끝 -", "grade": "A+" }
+          ]
+        }
+      ],
+      "model_answer_markdown": "시험지 양식(`exam_pages`) 기반 렌더링 적용"
+    }
+  ],
+  "video_refs": [
+    { "video_path": "G:/좋은씨앗/강의/25년 상반기 강의/(2품질 영상 미확인 - 파일 매칭 필요)", "timestamp": "1.2(2) 고조파와 역률 / 8. 콘덴서 영향 구간 (영상 확인 후 보완)", "instructor_tip": "공진차수 h=√(Ps/Qc) 계산과 4가지 공진 패턴 표(유도성·직렬·용량성·병렬)는 25점 문제의 핵심 가점." }
+  ],
+  "regulation_refs": [
+    { "code": "강의자료 p.94 (콘덴서 허용 과전류·과전압)", "title": "콘덴서 회로 허용 최대사용전류·과전압", "value": "리액터 無: 저압 130%, 고압·특고 135% / 리액터 有: 120% 이하·5고조파 35% 이하 / 과전압 저압 110%·고압 115%·특고 110%", "description": "직렬리액터 6% 기준, 전압왜형률 3.5% 이하 유지", "is_legacy_suspected": false },
+    { "code": "IEEE Std 519 (Power Factor 정의)", "title": "True/Displacement/Distortion PF", "value": "cosθ_TPF = cosθ_dispPF·cosθ_distPF, cosθ_distPF=1/(√(1+THDv²)·√(1+THDi²))", "description": "비선형부하 총합역률(왜곡역률) 산정", "is_legacy_suspected": false }
+  ]
+}

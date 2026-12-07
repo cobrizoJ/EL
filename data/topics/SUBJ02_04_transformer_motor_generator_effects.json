@@ -1,0 +1,113 @@
+{
+  "topic_id": "SUBJ02_04_transformer_motor_generator_effects",
+  "subject_code": "SUBJ02",
+  "subject_name": "고조파 및 전기품질",
+  "number": "04",
+  "slug": "transformer_motor_generator_effects",
+  "title": "고조파가 변압기·전동기·발전기에 미치는 영향과 대책 (K-Factor·THDF·HVF)",
+  "source_file": "G:/좋은씨앗/강의자료/25년 상반기 강의자료/2품질_01.고조파(기본이해 및 정리)rev8.pdf",
+  "source_pages": "pp. 10, 59, 69~78, 88~90, 95~104",
+  "study_plans": {
+    "light_60": { "total_minutes": 60, "learn_minutes": 25, "solve_minutes": 25, "review_minutes": 10, "focus": "변압기 영향 5가지(손실·과열·소음·THDF·자화), K-Factor 정의, HVF 3%/5%" },
+    "standard_90": { "total_minutes": 90, "learn_minutes": 35, "solve_minutes": 40, "review_minutes": 15, "focus": "THDF=√((1+Pec)/(1+K·Pec)) 계산, K-Factor 표 계산, 온도상승 Δθ0=Δθ1(Ie/I1)^1.6" },
+    "deep_120": { "total_minutes": 120, "learn_minutes": 45, "solve_minutes": 50, "review_minutes": 25, "focus": "100·94회 기출형(K=13·20) 변압기 용량산정과 전동기·발전기 종류별 영향/대책 25점 서술" }
+  },
+  "study_content": {
+    "summary_markdown": "### 1. 변압기에 미치는 영향 (5가지)\n\n| 영향 | 메커니즘 | 비고 |\n| :--- | :--- | :--- |\n| **손실 증가** | 표피효과로 동손↑, 히스테리시스($P_h=k_hfB_m^{1.6}$)·와전류($P_e=k_e(tfk_fB_m)^2$) 철손↑ | 와전류손은 **주파수² 비례** |\n| **권선 과열·이상소음** | 온도상승 $\\Delta\\theta_0=\\Delta\\theta_1\\left(\\dfrac{I_e}{I_1}\\right)^{1.6}$, 기자력에 의한 이상진동 | 800A/650A → ×1.394(**약 39% 증가**) |\n| **출력 감소(THDF)** | 고조파 와류손 증가 → 용량 감소계수 | 왜형파 시 40~60% 출력 저하 |\n| **자화현상** | 고조파 자속 → 철심 자화, 주파수 높을수록 손실↑ | 소음 10~20dB 증가 |\n| **대책** | 용량 증대(2~2.5배), **K-Factor TR**, 계통분리·전용 TR, **NCE**, 필터, 하이브리드(Zig-Zag) | |\n\n### 2. K-Factor와 THDF\n\n- **K-Factor**: $K=\\sum_{h} I_h^2[pu]\\cdot h^2$ (Ih: 정규화 고조파 전류) → 고조파에 대한 변압기 내구성(과열 없이 전원공급 능력) 지표\n- **3상 부하 THDF(IEEE C57.110)**: $THDF=\\sqrt{\\dfrac{1+P_{EC\\text{-}R}}{1+K\\cdot P_{EC\\text{-}R}}}$ ($P_{EC-R}$: 정격 와류손 pu)\n- **단상 부하**: $THDF=\\dfrac{\\sqrt2 I_{rms}}{I_{peak}}$\n- **K-Factor 표준치**: 7(50% 3상 비선형+선형) · 13(100% 3상 비선형) · 20(50% 단상+50% 3상 비선형) · 30(100% 단상 비선형)\n- **K-Factor TR 구조**: 권선 연속 연가, Delta 권선 굵게, Y 중성점 굵기 **상권선의 300%**, %Z 낮게\n- **와류손 예**: 건식·몰드 1MVA 이하 5.5%, 초과 14% / 유입 2.5MVA 이하 1%, 2.5~5MVA 2.5%, 5MVA 초과 12%\n\n### 3. 전동기·발전기 영향\n\n- **전동기**: 역상분 → **역상토크·맥동토크**, 손실·출력감소·진동·소음. **HVF**=$\\sqrt{\\sum_{n=5}^{50}V_n^2/n}$, 3% 이하 영향 없음, **5% 이하 관리**. (예: V5=0.1, V7=0.07 → HVF=0.0519 → 약 3% 출력 감소)\n- **발전기**: 댐퍼권선 온도상승·손실 증가, AVR 위상제어 불안정(**동작 불안정**), 출력 감소\n  - **대책**: 리액턴스 작은 대형 발전기 / 용량 = 기본부하 + **고조파 부하 × 2.5배** 이상 / 6펄스→12펄스 / 필터",
+    "keywords": ["동손·철손(히스테리시스·와전류) 증가", "Δθ0=Δθ1(Ie/I1)^1.6", "THDF=√((1+Pec)/(1+K·Pec))", "K-Factor 7·13·20·30", "K-TR: Y중성점 300%, Delta 굵게", "HVF 3% 무영향·5% 관리", "발전기 용량 = 기본+고조파×2.5배", "전동기 역상토크·맥동토크"],
+    "formulas": [
+      { "title": "변압기 THDF (3상 부하, IEEE C57.110)", "latex": "THDF=\\sqrt{\\frac{1+P_{EC\\text{-}R}[pu]}{1+K\\times P_{EC\\text{-}R}[pu]}}\\times100[\\%]", "description": "K=13, 와류손 14%: √(1.14/2.82)=63.58% → 1,000kVA 변압기 실효 635kVA" },
+      { "title": "K-Factor", "latex": "K=\\sum_h I_h^2[pu]\\cdot h^2", "description": "정규화 고조파 전류 제곱 × 차수 제곱의 합" },
+      { "title": "고조파 유입 변압기 온도상승", "latex": "\\Delta\\theta_0=\\Delta\\theta_1\\left(\\frac{I_e}{I_1}\\right)^{1.6}", "description": "I_e: 고조파 포함 등가전류, I1: 기본파 전류" },
+      { "title": "유도전동기 HVF", "latex": "HVF=\\sqrt{\\sum_{n=5}^{50}\\frac{V_n^2}{n}}", "description": "홀수 비영상분 고조파만 합산, 3% 초과 시 출력 감소" }
+    ],
+    "mermaid": "flowchart TD\n    A[\"고조파 전류\"] --> B[\"변압기\\n손실↑ 과열 소음 THDF\"]\n    A --> C[\"전동기\\n역상토크 HVF 출력↓\"]\n    A --> D[\"발전기\\n댐퍼 과열 AVR 불안정\"]\n    B --> E[\"K-Factor TR · 용량 증대 · 전용 TR\"]\n    C --> F[\"필터 · 용량 여유\"]\n    D --> G[\"용량 2.5배 · 12펄스 · 필터\"]"
+  },
+  "questions": [
+    {
+      "type": "10점 (1교시 단답형)",
+      "score": 10,
+      "question_number": "문 1",
+      "question_text": "K-Factor가 13인 비선형 부하에 3상 1,000kVA 몰드변압기로 전력을 공급하는 경우, 고조파 손실을 고려한 변압기 용량을 계산하시오. (단, 와류손의 비율은 변압기 손실의 14%이다.) ★ [100회, 107회, 116회]",
+      "blueprint": {
+        "target_pages": "1 Page 완결 (22줄)",
+        "flow": ["1. K-Factor·THDF 정의", "2. THDF 계산", "3. 실효용량 및 변압기 선정", "4. 결언"],
+        "must_draw": ["K-Factor 표준치 표(7/13/20/30)"]
+      },
+      "instructor_comment": "THDF=√((1+0.14)/(1+13×0.14))=0.6358이 핵심. 실효용량 635kVA이므로 필요 1,000kVA 공급 시 1,000/0.6358=1,572kVA → 표준 2,000kVA 선정, 또는 K-13 변압기로 선정이라는 두 갈래 결론을 쓰세요.",
+      "exam_pages": [
+        {
+          "page_num": 1,
+          "rows": [
+            { "kind": "question", "c1": "[문 1]", "text": "K-Factor 13 부하(1,000kVA 몰드변압기, 와류손 14%)의 변압기 용량을 계산하시오. (10점)" },
+            { "kind": "line", "c1": "[답]", "c2": "1.", "text": "**K-Factor 및 THDF 개념**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**K-Factor**: $K=\\sum I_h^2[pu]\\cdot h^2$ → 고조파에 대한 변압기 **과열 없이 공급 가능한 능력** 지표" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**THDF**: 고조파로 인한 변압기 **용량 감소계수**(IEEE C57.110)" },
+            { "kind": "table", "indent": 2, "headers": ["K-Factor", "부하 특성"], "rows": [["**7**", "50% 3상 비선형 + 선형부하"], ["**13**", "100% 3상 비선형부하"], ["**20**", "50% 단상 + 50% 3상 비선형"], ["**30**", "100% 단상 비선형부하"]] },
+            { "kind": "line", "c1": "", "c2": "2.", "text": "**THDF 및 변압기 용량 계산**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "$THDF=\\sqrt{\\dfrac{1+P_{EC\\text{-}R}}{1+K\\cdot P_{EC\\text{-}R}}}=\\sqrt{\\dfrac{1+0.14}{1+13\\times0.14}}=\\mathbf{0.6358}\\ (63.58\\%)$" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**실효용량**: $1{,}000\\times0.6358\\fallingdotseq\\mathbf{635\\text{kVA}}$ → 고조파로 **사용 가능 용량 제한**" },
+            { "kind": "line", "c1": "", "c2": "3)", "text": "**필요 용량**: $\\dfrac{1{,}000}{0.6358}=1{,}572\\text{kVA}$ → ① **표준 2,000kVA 선정** 또는 ② **K-13 변압기(1,000kVA)** 선정" },
+            { "kind": "line", "c1": "", "c2": "3.", "text": "**결언**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "고조파 부하 비중이 크면 **THDF를 반영한 용량 증대 또는 K-Factor 변압기**를 적용하고 **전용 변압기·필터**를 병행해야 함." },
+            { "kind": "end", "text": "- 끝 -", "grade": "A+" }
+          ]
+        }
+      ],
+      "model_answer_markdown": "시험지 양식(`exam_pages`) 기반 렌더링 적용"
+    },
+    {
+      "type": "25점 (2~4교시 서술형)",
+      "score": 25,
+      "question_number": "문 2",
+      "question_text": "고조파가 전력용 변압기와 회전기(전동기·발전기)에 미치는 영향과 대책을 설명하시오. ★ [130회, 117회, 113회, 101회]",
+      "blueprint": {
+        "target_pages": "3 Pages 완결 (66줄)",
+        "flow": ["1. 개요", "2. 변압기 영향·대책(손실·온도상승·THDF·K-Factor)", "3. 전동기 영향(HVF)·발전기 영향", "4. 대책 종합표", "5. 결언"],
+        "must_draw": ["영상분 고조파에 의한 변압기 권선·중성점 과열 개념", "HVF 감소 곡선 또는 K-TR 구조"]
+      },
+      "instructor_comment": "회전기 문제는 '전동기: 역상토크·HVF / 발전기: 댐퍼·AVR·용량 2.5배' 로 구분하여 쓰면 확실한 가점입니다. 변압기는 손실(동·철)→온도상승(1.6승)→THDF→K-Factor 순서를 지키세요.",
+      "exam_pages": [
+        {
+          "page_num": 1,
+          "rows": [
+            { "kind": "question", "c1": "[문 2]", "text": "고조파가 변압기와 회전기에 미치는 영향과 대책을 설명하시오. (25점)" },
+            { "kind": "line", "c1": "[답]", "c2": "1.", "text": "**개요**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "고조파 전류는 전력변환장치에서 발생하여 기본파에 중첩, **변압기 소음·발열 증가, 손실·출력에 영향**을 줌" },
+            { "kind": "line", "c1": "", "c2": "2.", "text": "**고조파가 변압기에 미치는 영향**", "bold": true },
+            { "kind": "table", "indent": 2, "headers": ["영향", "메커니즘 / 정량 지표"], "rows": [["**손실 증가**", "• 표피효과로 **동손↑** • 히스테리시스 $P_h=k_hfB_m^{1.6}$, 와전류 $P_e=k_e(tfk_fB_m)^2$ **철손↑**"], ["**권선 과열·이상소음**", "• $\\Delta\\theta_0=\\Delta\\theta_1(I_e/I_1)^{1.6}$ (800/650A → **1.394배, 39%↑**) • 기자력에 의한 이상진동"], ["**출력감소(THDF)**", "• 와류손 증가로 용량 감소, 왜형파 시 **40~60% 저하**"], ["**자화현상**", "• 고조파 자속 → 철심 자화, 소음 10~20dB 증가"]] },
+            { "kind": "line", "c1": "", "c2": "3.", "text": "**변압기 대책**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**K-Factor 변압기**: 권선 연속연가, Delta 권선 굵게, Y 중성점 **상권선 300%**, %Z 저감" }
+          ]
+        },
+        {
+          "page_num": 2,
+          "rows": [
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**THDF 적용 용량 산정**: $THDF=\\sqrt{(1+P_{EC})/(1+K\\cdot P_{EC})}$ (K=13, 14% → 63.58%) → **용량 증대(2~2.5배)**" },
+            { "kind": "line", "c1": "", "c2": "3)", "text": "**계통분리·전용 TR**, **NCE(영상전류제거)**, 2차측 **수동·능동필터**, 하이브리드(**Zig-Zag**) 변압기" },
+            { "kind": "line", "c1": "", "c2": "4.", "text": "**고조파가 회전기에 미치는 영향 및 대책**", "bold": true },
+            { "kind": "table", "indent": 2, "headers": ["구분", "영향", "대책"], "rows": [["**유도전동기**", "• 역상분 → **역상토크·맥동토크** • 손실↑·출력감소(**HVF**)·진동·소음", "• **HVF 5% 이하 관리**(3% 이하 무영향) • 필터·용량 여유"], ["**동기발전기**", "• **댐퍼권선 온도상승·손실↑** • **AVR 위상제어 동작 불안정** • 출력 감소", "• **리액턴스 작은 대형기** • 용량 = 기본부하 + 고조파부하×**2.5배** • **12펄스화·필터**"]] },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**HVF 예**: $HVF=\\sqrt{\\dfrac{0.1^2}{5}+\\dfrac{0.07^2}{7}}=0.0519$ → **약 3% 출력 감소**, 5% 초과 시 심각" }
+          ]
+        },
+        {
+          "page_num": 3,
+          "rows": [
+            { "kind": "line", "c1": "", "c2": "5.", "text": "**결언**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "변압기는 **손실·온도상승·THDF**, 회전기는 **역상토크·HVF·AVR 불안정**을 정량 평가하여 **K-Factor TR·용량 여유·필터**로 대응해야 함." },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "아울러 **계통분리(전용 TR)와 12펄스·능동필터** 등 발생원 저감을 병행하고 **IEEE C57.110 기준**을 적용해야 함." },
+            { "kind": "end", "text": "- 끝 -", "grade": "A+" }
+          ]
+        }
+      ],
+      "model_answer_markdown": "시험지 양식(`exam_pages`) 기반 렌더링 적용"
+    }
+  ],
+  "video_refs": [
+    { "video_path": "G:/좋은씨앗/강의/25년 상반기 강의/(2품질 영상 미확인 - 파일 매칭 필요)", "timestamp": "1.3 고조파의 전력기기 영향 / K-Factor 구간 (영상 확인 후 보완)", "instructor_tip": "★★★ 최빈출. 변압기는 손실→온도상승→THDF→K-Factor, 회전기는 전동기(HVF)/발전기(2.5배)로 구분. THDF 계산(63.58%→635kVA)은 숫자까지 암기." }
+  ],
+  "regulation_refs": [
+    { "code": "IEEE C57.110", "title": "비정현파 부하 변압기 용량 감소(THDF)", "value": "THDF=√((1+Pec)/(1+K·Pec)), K-Factor 7/13/20/30", "description": "와류손 비율(Pec-R): 건식·몰드 1MVA 이하 5.5%, 초과 14% / 유입 1~12%", "is_legacy_suspected": false },
+    { "code": "강의자료 p.49·90 (HVF)", "title": "유도전동기 고조파 전압계수 한계", "value": "HVF 3% 이하 영향 없음, 5% 이하 관리", "description": "예시값 V5=0.1, V7=0.07 → HVF=0.0519 (강의자료 지수 표기 0.1² 로 판독)", "is_legacy_suspected": false }
+  ]
+}

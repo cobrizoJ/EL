@@ -783,5 +783,1074 @@ window.EXAM_SVGS = {
       <line x1="256" y1="106" x2="294" y2="78" stroke="#ef4444" stroke-width="5.2"/>
       <text x="330" y="90" text-anchor="middle" font-size="8.2" font-weight="800" fill="#dc2626">수직(≥45°)</text>
       <text x="330" y="104" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e3a8a">접속부 전량</text>
+    </svg>`,
+
+  // 22. KEC 배선의 대표 공사방법 10가지 (A1~G) 요약 단면도 (Topic 6 Q1)
+  svg_kec_10_install_methods: `
+    <svg viewBox="4 2 432 118" xmlns="http://www.w3.org/2000/svg">
+      <text x="220" y="13" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1e293b">&lt;KEC(IEC 60364-5-52) 대표 배선공사방법 10가지(A1~G) 및 방열 특성&gt;</text>
+      <!-- 1. A1/A2 단열벽 -->
+      <rect x="6" y="20" width="82" height="94" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+      <text x="47" y="32" text-anchor="middle" font-size="8.4" font-weight="800" fill="#991b1b">A1 · A2 (단열벽)</text>
+      <rect x="18" y="38" width="58" height="42" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3,2"/>
+      <circle cx="35" cy="59" r="10" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <circle cx="32" cy="59" r="2.3" fill="#1e293b"/><circle cx="38" cy="59" r="2.3" fill="#1e293b"/>
+      <circle cx="59" cy="59" r="10" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <circle cx="59" cy="59" r="5.5" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+      <text x="47" y="92" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7f1d1d">단심(A1)·다심(A2)</text>
+      <text x="47" y="106" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">열방산 최악(IZ 최소)</text>
+
+      <!-- 2. B1/B2 벽면 전선관 -->
+      <rect x="93" y="20" width="82" height="94" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="134" y="32" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e293b">B1 · B2 (벽면관)</text>
+      <line x1="108" y1="38" x2="108" y2="80" stroke="#475569" stroke-width="3"/>
+      <circle cx="122" cy="50" r="9" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <circle cx="119" cy="50" r="2" fill="#1d4ed8"/><circle cx="125" cy="50" r="2" fill="#1d4ed8"/>
+      <circle cx="122" cy="70" r="9" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <circle cx="122" cy="70" r="5" fill="none" stroke="#1d4ed8" stroke-width="1.2"/>
+      <text x="152" y="53" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e3a8a">B1:단심</text>
+      <text x="152" y="73" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e3a8a">B2:다심</text>
+      <text x="134" y="92" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">조영재 벽면 배관</text>
+      <text x="134" y="106" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1e3a8a">기중 30℃ 기준</text>
+
+      <!-- 3. C 벽면 노출 케이블 -->
+      <rect x="180" y="20" width="76" height="94" rx="3" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+      <text x="218" y="32" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e3a8a">C (벽면노출)</text>
+      <line x1="198" y1="38" x2="198" y2="80" stroke="#475569" stroke-width="3"/>
+      <circle cx="207" cy="52" r="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+      <circle cx="207" cy="65" r="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+      <text x="230" y="60" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e3a8a">밀착</text>
+      <text x="218" y="92" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e293b">벽·천장 직접고정</text>
+      <text x="218" y="106" text-anchor="middle" font-size="7.5" font-weight="800" fill="#2563eb">단심·다심 노출</text>
+
+      <!-- 4. D1/D2 지중매설 -->
+      <rect x="261" y="20" width="82" height="94" rx="3" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+      <text x="302" y="32" text-anchor="middle" font-size="8.4" font-weight="800" fill="#92400e">D1 · D2 (지중)</text>
+      <line x1="270" y1="42" x2="334" y2="42" stroke="#92400e" stroke-width="2"/>
+      <circle cx="286" cy="62" r="10" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <circle cx="286" cy="62" r="4.5" fill="#d97706"/>
+      <circle cx="318" cy="62" r="5.5" fill="#d97706" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="286" y="80" text-anchor="middle" font-size="7.4" font-weight="800" fill="#92400e">D1(관로)</text>
+      <text x="318" y="80" text-anchor="middle" font-size="7.4" font-weight="800" fill="#92400e">D2(직매)</text>
+      <text x="302" y="93" text-anchor="middle" font-size="7.5" font-weight="700" fill="#78350f">지중 20℃ 기준</text>
+      <text x="302" y="106" text-anchor="middle" font-size="7.5" font-weight="800" fill="#b45309">열저항 2.5K·m/W</text>
+
+      <!-- 5. E/F/G 자유공기중 -->
+      <rect x="348" y="20" width="86" height="94" rx="3" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+      <text x="391" y="32" text-anchor="middle" font-size="8.4" font-weight="800" fill="#065f46">E · F · G (기중)</text>
+      <line x1="358" y1="54" x2="424" y2="54" stroke="#059669" stroke-width="1.8"/>
+      <circle cx="368" cy="48" r="4.8" fill="#10b981" stroke="#064e3b"/>
+      <circle cx="388" cy="49" r="3.5" fill="#059669"/><circle cx="395" cy="49" r="3.5" fill="#059669"/><circle cx="391.5" cy="43" r="3.5" fill="#059669"/>
+      <circle cx="410" cy="48" r="3.5" fill="#047857"/><circle cx="420" cy="48" r="3.5" fill="#047857"/>
+      <text x="368" y="67" text-anchor="middle" font-size="7.3" font-weight="800" fill="#065f46">E(다심)</text>
+      <text x="392" y="67" text-anchor="middle" font-size="7.3" font-weight="800" fill="#065f46">F(단심)</text>
+      <text x="416" y="67" text-anchor="middle" font-size="7.3" font-weight="800" fill="#065f46">G(이격)</text>
+      <text x="391" y="92" text-anchor="middle" font-size="7.5" font-weight="700" fill="#064e3b">천공트레이·래더</text>
+      <text x="391" y="106" text-anchor="middle" font-size="7.5" font-weight="800" fill="#059669">열방산 최우수(IZ 최대)</text>
+    </svg>`,
+
+  // 23. 전동기 기동특성 vs MCCB 동작특성 vs 전선 허용특성 보호협조 곡선 (Topic 6 Q2)
+  svg_motor_mcc_tcc_curve: `
+    <svg viewBox="6 2 418 134" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrTcc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+        </marker>
+      </defs>
+      <text x="215" y="13" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1e293b">&lt;기동부하(전동기) 시간-전류 특성 및 MCCB·케이블 보호협조 곡선&gt;</text>
+      <!-- Axes -->
+      <line x1="46" y1="114" x2="46" y2="20" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrTcc)"/>
+      <line x1="46" y1="114" x2="292" y2="114" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrTcc)"/>
+      <text x="24" y="30" font-size="8.2" font-weight="800" fill="#1e293b">시간(t)</text>
+      <text x="275" y="128" font-size="8.2" font-weight="800" fill="#1e293b">전류(I)</text>
+      <!-- TN / TS horizontal dashed -->
+      <line x1="46" y1="54" x2="148" y2="54" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <text x="28" y="57" font-size="8" font-weight="800" fill="#1d4ed8">TN</text>
+      <line x1="46" y1="68" x2="148" y2="68" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <text x="28" y="71" font-size="8" font-weight="800" fill="#b45309">TS</text>
+
+      <!-- Curve 1: Motor Starting Current (Amber/Orange) -->
+      <path d="M 78,24 L 78,56 Q 78,68 148,68 L 148,100 L 182,106 L 148,109" fill="none" stroke="#d97706" stroke-width="2.2"/>
+      <!-- Curve 2: MCCB Trip Curve (Blue) -->
+      <path d="M 102,24 Q 106,48 148,54 Q 178,58 198,64 L 198,104 L 266,107" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+      <!-- Curve 3: Cable Thermal Limit Curve (Green Dashed) -->
+      <path d="M 126,24 Q 156,58 268,94" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="5,3"/>
+
+      <!-- Vertical current guide lines -->
+      <line x1="78" y1="56" x2="78" y2="114" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="102" y1="24" x2="102" y2="114" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="126" y1="24" x2="126" y2="114" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="148" y1="68" x2="148" y2="114" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="182" y1="106" x2="182" y2="114" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+      <line x1="198" y1="104" x2="198" y2="114" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+
+      <text x="76" y="126" text-anchor="middle" font-size="7.8" font-weight="800" fill="#92400e">IB(Im)</text>
+      <text x="103" y="126" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">IN</text>
+      <text x="126" y="126" text-anchor="middle" font-size="7.8" font-weight="800" fill="#059669">IZ</text>
+      <text x="150" y="126" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">Ims</text>
+      <text x="180" y="126" text-anchor="middle" font-size="7.8" font-weight="700" fill="#dc2626">Imi</text>
+      <text x="202" y="126" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">It</text>
+
+      <!-- Right Legend & Key Conditions Box -->
+      <rect x="298" y="22" width="122" height="104" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+      <line x1="305" y1="35" x2="323" y2="35" stroke="#d97706" stroke-width="2.2"/>
+      <text x="327" y="38" font-size="7.8" font-weight="800" fill="#92400e">전동기 기동특성</text>
+      <line x1="305" y1="50" x2="323" y2="50" stroke="#2563eb" stroke-width="2.2"/>
+      <text x="327" y="53" font-size="7.8" font-weight="800" fill="#1e3a8a">MCCB 동작특성</text>
+      <line x1="305" y1="65" x2="323" y2="65" stroke="#059669" stroke-width="2.2" stroke-dasharray="4,2"/>
+      <text x="327" y="68" font-size="7.8" font-weight="800" fill="#065f46">전선 허용특성</text>
+      <line x1="304" y1="76" x2="414" y2="76" stroke="#cbd5e1"/>
+      <text x="306" y="89" font-size="7.6" font-weight="800" fill="#dc2626">① 기동시간: TS &lt; TN</text>
+      <text x="306" y="102" font-size="7.6" font-weight="800" fill="#dc2626">② 돌입전류: Imi &lt; It</text>
+      <text x="306" y="115" font-size="7.6" font-weight="800" fill="#1e3a8a">③ 과부하: IB ≤ IN ≤ IZ</text>
+    </svg>`,
+
+  // 24. 차단기(MCCB) 정격 선정 → 케이블(IZ) 굵기 선정 실무 연계 흐름도 (Topic 6 Q2)
+  svg_mcc_cable_dual_flow: `
+    <svg viewBox="4 2 432 126" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrDual" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+        </marker>
+      </defs>
+      <!-- Left Column: Step A - MCCB Sizing -->
+      <rect x="8" y="6" width="194" height="118" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <rect x="14" y="12" width="182" height="18" rx="3" fill="#1d4ed8"/>
+      <text x="105" y="24" text-anchor="middle" font-size="8.6" font-weight="800" fill="#ffffff">[1단계] MCCB 정격전류(IN) 선정</text>
+      <rect x="16" y="35" width="178" height="18" rx="2" fill="#fff" stroke="#93c5fd"/>
+      <text x="105" y="47" text-anchor="middle" font-size="7.9" font-weight="700" fill="#0f172a">① 상시 부하전류: IN ≥ IB</text>
+      <rect x="16" y="57" width="178" height="18" rx="2" fill="#fff" stroke="#93c5fd"/>
+      <text x="105" y="69" text-anchor="middle" font-size="7.9" font-weight="700" fill="#0f172a">② 기동전류-시간: IN ≥ (Im × β) / δ</text>
+      <rect x="16" y="79" width="178" height="18" rx="2" fill="#fff" stroke="#93c5fd"/>
+      <text x="105" y="91" text-anchor="middle" font-size="7.9" font-weight="700" fill="#0f172a">③ 기동돌입전류: IN ≥ (Ims·k / δ&quot;)·α</text>
+      <rect x="16" y="101" width="178" height="17" rx="2" fill="#dbeafe" stroke="#1d4ed8"/>
+      <text x="105" y="113" text-anchor="middle" font-size="8" font-weight="800" fill="#1e3a8a">⇒ ①·②·③ 최대값 이상 표준 IN 결정</text>
+
+      <!-- Connecting Arrow -->
+      <path d="M 202,109 L 220,109 L 220,44 L 234,44" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrDual)"/>
+
+      <!-- Right Column: Step B - Cable Sizing -->
+      <rect x="236" y="6" width="196" height="118" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+      <rect x="242" y="12" width="184" height="18" rx="3" fill="#059669"/>
+      <text x="334" y="24" text-anchor="middle" font-size="8.6" font-weight="800" fill="#ffffff">[2단계] 케이블 단면적(IZ) 선정</text>
+      <rect x="244" y="35" width="180" height="18" rx="2" fill="#fff" stroke="#6ee7b7"/>
+      <text x="334" y="47" text-anchor="middle" font-size="7.9" font-weight="700" fill="#0f172a">① 연속허용전류: IB ≤ IN ≤ IZ (보정 후)</text>
+      <rect x="244" y="57" width="180" height="18" rx="2" fill="#fff" stroke="#6ee7b7"/>
+      <text x="334" y="69" text-anchor="middle" font-size="7.9" font-weight="800" fill="#dc2626">② 규약동작 협조: I2 ≤ 1.45 IZ (실무 1.25IN≤IZ)</text>
+      <rect x="244" y="79" width="180" height="18" rx="2" fill="#fff" stroke="#6ee7b7"/>
+      <text x="334" y="91" text-anchor="middle" font-size="7.9" font-weight="700" fill="#0f172a">③ 허용 전압강하 &amp; ④ 열적·기계적 강도</text>
+      <rect x="244" y="101" width="180" height="17" rx="2" fill="#d1fae5" stroke="#059669"/>
+      <text x="334" y="113" text-anchor="middle" font-size="8" font-weight="800" fill="#065f46">⇒ ①~④ 모두 만족하는 최대 굵기 선정</text>
+    </svg>`,
+
+  // 25. 풀박스(Pull Box) 직선 관통 및 직각 굴곡 규격 산정 상세도 (Topic 7 Q1)
+  svg_pullbox_sizing: `
+    <svg viewBox="4 2 424 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left: Straight Pull (직선 관통) -->
+      <rect x="6" y="4" width="202" height="114" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="107" y="17" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1e3a8a">① 직선 관통 시 (A ≥ 8·d1)</text>
+      <!-- Conduits Top & Bottom -->
+      <rect x="58" y="23" width="14" height="14" fill="#dbeafe" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="88" y="23" width="10" height="14" fill="#dbeafe" stroke="#1e293b" stroke-width="1.3"/>
+      <text x="65" y="21" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">d1(최대)</text>
+      <text x="95" y="21" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">d2</text>
+      <rect x="44" y="37" width="72" height="54" fill="#fff" stroke="#1e293b" stroke-width="1.7"/>
+      <line x1="65" y1="37" x2="65" y2="91" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <line x1="93" y1="37" x2="93" y2="91" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <rect x="58" y="91" width="14" height="13" fill="#dbeafe" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="88" y="91" width="10" height="13" fill="#dbeafe" stroke="#1e293b" stroke-width="1.3"/>
+      <!-- Dimension A & B -->
+      <line x1="124" y1="37" x2="124" y2="91" stroke="#dc2626" stroke-width="1.4"/>
+      <text x="163" y="56" text-anchor="middle" font-size="8" font-weight="800" fill="#dc2626">길이 A ≥ 8·d1</text>
+      <text x="163" y="72" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e293b">폭 B = 25 +</text>
+      <text x="163" y="84" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e293b">Σ(di + 25)</text>
+      <text x="80" y="113" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a8a">폭 B (로크너트 여유 가산)</text>
+
+      <!-- Right: Angle Pull (직각 굴곡) -->
+      <rect x="216" y="4" width="208" height="114" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="320" y="17" text-anchor="middle" font-size="8.6" font-weight="800" fill="#065f46">② 직각 굴곡 시 (A ≥ 6·d1 + l2 + l3)</text>
+      <!-- Top conduits -->
+      <rect x="282" y="24" width="13" height="13" fill="#d1fae5" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="301" y="24" width="10" height="13" fill="#d1fae5" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="317" y="24" width="10" height="13" fill="#d1fae5" stroke="#1e293b" stroke-width="1.3"/>
+      <!-- Side conduits -->
+      <rect x="242" y="56" width="13" height="13" fill="#d1fae5" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="242" y="73" width="13" height="10" fill="#d1fae5" stroke="#1e293b" stroke-width="1.3"/>
+      <!-- Box -->
+      <rect x="255" y="37" width="84" height="58" fill="#fff" stroke="#1e293b" stroke-width="1.7"/>
+      <path d="M 288,37 Q 288,62 255,62" fill="none" stroke="#059669" stroke-width="2"/>
+      <line x1="255" y1="62" x2="288" y2="37" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="2,2"/>
+      <text x="268" y="49" font-size="7.6" font-weight="800" fill="#dc2626">L≥6d1</text>
+      <text x="381" y="55" text-anchor="middle" font-size="7.8" font-weight="800" fill="#065f46">A = 6·d1 + Σli</text>
+      <text x="381" y="70" text-anchor="middle" font-size="7.6" font-weight="800" fill="#dc2626">간격 L ≥ 6·d1</text>
+      <text x="381" y="85" text-anchor="middle" font-size="7.4" font-weight="700" fill="#475569">높이 C: 폭 B 동일</text>
+      <text x="320" y="112" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e293b">* 설치위치: 직선 30m 이상 또는 굴곡 3개소 이상</text>
+    </svg>`,
+
+  // 26. 전기 샤프트(EPS·TPS) 평면 치수 산정 및 면적 비율(0.15%) 도식 (Topic 7 Q2)
+  svg_eps_area_layout: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left: EPS Layout Formula -->
+      <rect x="6" y="4" width="246" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="129" y="17" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1e3a8a">&lt;EPS실 내부 기기배치 치수 산정 평면도&gt;</text>
+      <!-- EPS Room Wall -->
+      <rect x="22" y="25" width="212" height="60" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <!-- Equipment along top wall -->
+      <rect x="28" y="28" width="38" height="16" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+      <text x="47" y="39" text-anchor="middle" font-size="7.5" font-weight="800" fill="#065f46">MC(통신)</text>
+      <rect x="72" y="28" width="34" height="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+      <text x="89" y="39" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1e3a8a">C(단자반)</text>
+      <rect x="112" y="28" width="44" height="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="134" y="39" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1e3a8a">L(분전반)</text>
+      <rect x="162" y="28" width="44" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+      <text x="184" y="39" text-anchor="middle" font-size="7.5" font-weight="800" fill="#92400e">ML(간선)</text>
+      <!-- Maintenance Clearance -->
+      <line x1="134" y1="45" x2="134" y2="83" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <text x="134" y="68" text-anchor="middle" font-size="7.8" font-weight="800" fill="#dc2626">점검공간 ≥ 600~1,200mm (문턱 ≥100mm)</text>
+      <!-- Width Formula -->
+      <text x="129" y="100" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">일렬배치 폭 = L + C + ML + MC + 1,000 [mm]</text>
+      <text x="129" y="112" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">대면배치 폭 = [(ML+L) 또는 (MC+C)] + 600 [mm]</text>
+
+      <!-- Right: Statistical Area Curve (0.15%) -->
+      <rect x="258" y="4" width="170" height="112" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+      <text x="343" y="17" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e3a8a">&lt;통계적 EPS 계획 면적&gt;</text>
+      <line x1="282" y1="90" x2="282" y2="28" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="282" y1="90" x2="416" y2="90" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="286" y1="86" x2="408" y2="34" stroke="#dc2626" stroke-width="2.2"/>
+      <circle cx="315" cy="74" r="2.5" fill="#1e3a8a"/><circle cx="348" cy="59" r="2.5" fill="#1e3a8a"/><circle cx="384" cy="44" r="2.5" fill="#1e3a8a"/>
+      <text x="352" y="46" text-anchor="middle" font-size="8" font-weight="800" fill="#dc2626">바닥면적 × 0.15%</text>
+      <text x="270" y="58" text-anchor="middle" font-size="7.3" font-weight="700" fill="#475569">EPS</text>
+      <text x="270" y="68" text-anchor="middle" font-size="7.3" font-weight="700" fill="#475569">면적</text>
+      <text x="350" y="103" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e293b">건축물 층 바닥면적 [m²]</text>
+      <text x="343" y="113" text-anchor="middle" font-size="7.3" font-weight="800" fill="#1d4ed8">* 보·기둥 제외 유효면적 기준</text>
+    </svg>`,
+
+  // 27. 분전반 공급범위(반경 20~30m) 및 취부높이(상단 1.8m) 기준도 (Topic 7 Q2)
+  svg_panelboard_placement: `
+    <svg viewBox="4 2 424 112" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left: Supply Radius -->
+      <rect x="6" y="4" width="194" height="106" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="103" y="17" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b">&lt;분전반 1면 적정 공급범위&gt;</text>
+      <rect x="24" y="34" width="158" height="52" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+      <circle cx="68" cy="60" r="34" fill="rgba(59,130,246,0.12)" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <circle cx="136" cy="60" r="34" fill="rgba(59,130,246,0.12)" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <rect x="62" y="54" width="12" height="12" fill="#1d4ed8"/>
+      <rect x="130" y="54" width="12" height="12" fill="#1d4ed8"/>
+      <line x1="68" y1="60" x2="98" y2="44" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="86" y="43" font-size="7.6" font-weight="800" fill="#dc2626">R=20~30m</text>
+      <text x="103" y="103" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1e3a8a">약 1,000m² 이하 (초고층 600m²)</text>
+
+      <!-- Right: Mounting Heights (1.8m / 1.4m / 1.0m) -->
+      <rect x="206" y="4" width="218" height="106" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="315" y="17" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b">&lt;분전반 취부높이 3방식 및 이격거리&gt;</text>
+      <line x1="216" y1="92" x2="414" y2="92" stroke="#1e293b" stroke-width="1.8"/>
+      <!-- (a) Top 1.8m -->
+      <line x1="224" y1="32" x2="282" y2="32" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <rect x="228" y="32" width="18" height="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+      <rect x="252" y="32" width="14" height="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+      <text x="249" y="29" text-anchor="middle" font-size="7.3" font-weight="800" fill="#dc2626">간격≥60mm</text>
+      <text x="275" y="66" font-size="7.6" font-weight="800" fill="#dc2626">1.8m</text>
+      <text x="250" y="104" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a8a">(a) 상단기준(일반)</text>
+      <!-- (b) Center 1.4m -->
+      <line x1="296" y1="50" x2="346" y2="50" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <rect x="300" y="36" width="16" height="28" fill="#fff" stroke="#475569" stroke-width="1.4"/>
+      <rect x="320" y="41" width="13" height="18" fill="#fff" stroke="#475569" stroke-width="1.4"/>
+      <text x="342" y="74" font-size="7.5" font-weight="700" fill="#1e3a8a">1.4m</text>
+      <text x="320" y="104" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">(b) 중앙기준</text>
+      <!-- (c) Bottom 1.0m -->
+      <line x1="362" y1="64" x2="412" y2="64" stroke="#059669" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <rect x="366" y="38" width="16" height="26" fill="#fff" stroke="#475569" stroke-width="1.4"/>
+      <rect x="386" y="46" width="13" height="18" fill="#fff" stroke="#475569" stroke-width="1.4"/>
+      <text x="406" y="81" font-size="7.5" font-weight="700" fill="#065f46">1.0m</text>
+      <text x="386" y="104" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">(c) 하단기준</text>
+    </svg>`,
+
+  // 28. 단락전자력(평행도체) · 3심 케이블 단락기계력(T, Q) · 와류손 개념도 (Topic 8 Q1)
+  svg_short_circuit_force_3core: `
+    <svg viewBox="4 2 428 116" xmlns="http://www.w3.org/2000/svg">
+      <!-- 1. Parallel Conductor Electromagnetic Force -->
+      <rect x="6" y="4" width="138" height="110" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+      <text x="75" y="17" text-anchor="middle" font-size="8.3" font-weight="800" fill="#991b1b">① 평행도체 단락전자력(F)</text>
+      <circle cx="46" cy="48" r="11" fill="#fff" stroke="#dc2626" stroke-width="1.6"/>
+      <circle cx="46" cy="48" r="2.5" fill="#dc2626"/>
+      <circle cx="104" cy="48" r="11" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+      <line x1="100" y1="44" x2="108" y2="52" stroke="#1d4ed8" stroke-width="1.6"/>
+      <line x1="108" y1="44" x2="100" y2="52" stroke="#1d4ed8" stroke-width="1.6"/>
+      <line x1="34" y1="48" x2="18" y2="48" stroke="#dc2626" stroke-width="2"/>
+      <line x1="116" y1="48" x2="132" y2="48" stroke="#dc2626" stroke-width="2"/>
+      <line x1="46" y1="66" x2="104" y2="66" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="75" y="76" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e293b">중심간격 D [m]</text>
+      <text x="75" y="92" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7f1d1d">반대방향 전류 → 반발력</text>
+      <text x="75" y="106" text-anchor="middle" font-size="7.6" font-weight="800" fill="#dc2626">F = K·2.04×10⁻⁸·Im²/D</text>
+
+      <!-- 2. 3-Core Triplex Mechanical Force -->
+      <rect x="150" y="4" width="138" height="110" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+      <text x="219" y="17" text-anchor="middle" font-size="8.3" font-weight="800" fill="#1e3a8a">② 3심 케이블 단락기계력</text>
+      <circle cx="204" cy="52" r="20" fill="#fff" stroke="#1e293b" stroke-width="1.6"/>
+      <circle cx="204" cy="41" r="6.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+      <circle cx="195" cy="57" r="6.5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3"/>
+      <circle cx="213" cy="57" r="6.5" fill="#d1fae5" stroke="#059669" stroke-width="1.3"/>
+      <path d="M 230,40 A 16,16 0 0 1 230,66" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="258" y="48" text-anchor="middle" font-size="7.6" font-weight="800" fill="#dc2626">비틀림 Q</text>
+      <text x="258" y="64" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1d4ed8">축장력 T</text>
+      <text x="219" y="92" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e293b">트리플렉스 꼬임 피치(P)</text>
+      <text x="219" y="106" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1e3a8a">반경 r · 전자력 F 작용</text>
+
+      <!-- 3. Eddy Current Heating near Steel -->
+      <rect x="294" y="4" width="136" height="110" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+      <text x="362" y="17" text-anchor="middle" font-size="8.3" font-weight="800" fill="#92400e">③ 자성체(철) 와류손 발열</text>
+      <rect x="312" y="64" width="100" height="12" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+      <circle cx="362" cy="40" r="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+      <ellipse cx="362" cy="40" rx="22" ry="13" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <ellipse cx="362" cy="70" rx="18" ry="4" fill="none" stroke="#1d4ed8" stroke-width="1.4"/>
+      <text x="362" y="92" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">단심케이블 철재 ≥100mm 이격</text>
+      <text x="362" y="106" text-anchor="middle" font-size="7.4" font-weight="700" fill="#92400e">바닥밀폐형 트레이 사용금지</text>
+    </svg>`,
+
+  // 29. 케이블(스네이크·조가선) vs 버스덕트(Expansion Joint·스프링행거) 신축·진동 대책도 (Topic 8 Q2)
+  svg_expansion_spring_hanger: `
+    <svg viewBox="4 2 428 116" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left: Cable Snake Laying & Vertical Cleat -->
+      <rect x="6" y="4" width="206" height="110" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+      <text x="109" y="17" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e3a8a">&lt;케이블 열신축 · 자중 · 공진 대책&gt;</text>
+      <!-- Snake Laying -->
+      <path d="M 18,44 Q 44,28 70,44 T 122,44 T 174,44" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="96" y="62" text-anchor="middle" font-size="7.7" font-weight="800" fill="#1e3a8a">수평: 스네이크(Snake) 포설 → 열신축 흡수</text>
+      <line x1="16" y1="70" x2="202" y2="70" stroke="#cbd5e1"/>
+      <text x="109" y="86" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">• 수직: 클리트 다점 지지 / 초고층 인류클램프·Al도체</text>
+      <text x="109" y="102" text-anchor="middle" font-size="7.6" font-weight="800" fill="#dc2626">• 진동: 건물 주기 T1=(0.06~0.10)H 비공진 간격 고정</text>
+
+      <!-- Right: Bus-Duct Expansion Joint & Spring Hanger -->
+      <rect x="220" y="4" width="210" height="110" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+      <text x="325" y="17" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065f46">&lt;버스덕트 Expansion Joint · 스프링행거&gt;</text>
+      <!-- Horizontal Expansion Joint -->
+      <rect x="232" y="28" width="44" height="16" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="276" y="25" width="24" height="22" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+      <line x1="282" y1="27" x2="282" y2="45" stroke="#d97706" stroke-width="1.2"/>
+      <line x1="288" y1="27" x2="288" y2="45" stroke="#d97706" stroke-width="1.2"/>
+      <line x1="294" y1="27" x2="294" y2="45" stroke="#d97706" stroke-width="1.2"/>
+      <rect x="300" y="28" width="44" height="16" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="288" y="58" text-anchor="middle" font-size="7.5" font-weight="800" fill="#92400e">Expansion Joint(신축흡수)</text>
+      <!-- Vertical Spring Hanger -->
+      <rect x="378" y="24" width="18" height="68" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="358" y1="74" x2="418" y2="74" stroke="#475569" stroke-width="2.5"/>
+      <rect x="366" y="54" width="8" height="18" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+      <rect x="400" y="54" width="8" height="18" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+      <text x="387" y="103" text-anchor="middle" font-size="7.5" font-weight="800" fill="#065f46">Spring Hanger</text>
+      <text x="288" y="84" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">층 관통부 스프링지지대</text>
+      <text x="288" y="98" text-anchor="middle" font-size="7.5" font-weight="800" fill="#059669">자중 분산 + 수직진동 감쇠</text>
+    </svg>`,
+
+  // 30. 단거리 배전선로 등가회로 및 전압강하 벡터도 (Topic 9 Q1)
+  svg_vdrop_equiv_phasor: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrVd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+        </marker>
+        <marker id="arrVdRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+        </marker>
+      </defs>
+      <!-- Left: Equivalent Circuit -->
+      <rect x="6" y="4" width="168" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="90" y="17" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e293b">&lt;단거리 선로 등가회로&gt;</text>
+      <line x1="22" y1="40" x2="50" y2="40" stroke="#1e293b" stroke-width="1.6"/>
+      <polyline points="50,40 54,35 60,45 66,35 72,45 76,40" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="63" y="31" text-anchor="middle" font-size="8" font-weight="800" fill="#dc2626">R</text>
+      <line x1="76" y1="40" x2="90" y2="40" stroke="#1e293b" stroke-width="1.6"/>
+      <path d="M 90,40 Q 95,30 100,40 Q 105,30 110,40 Q 115,30 120,40" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="105" y="31" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">jX</text>
+      <line x1="120" y1="40" x2="152" y2="40" stroke="#1e293b" stroke-width="1.6"/>
+      <rect x="142" y="52" width="22" height="26" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+      <text x="153" y="68" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a8a">부하</text>
+      <line x1="152" y1="40" x2="152" y2="52" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="152" y1="78" x2="152" y2="90" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="22" y1="90" x2="152" y2="90" stroke="#1e293b" stroke-width="1.6"/>
+      <text x="28" y="68" font-size="8.4" font-weight="800" fill="#dc2626">Es</text>
+      <text x="128" y="68" font-size="8.4" font-weight="800" fill="#1d4ed8">Er</text>
+      <text x="90" y="108" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">전류 I = I(cosθr - j sinθr)</text>
+
+      <!-- Right: Phasor Diagram -->
+      <rect x="180" y="4" width="248" height="112" rx="4" fill="#fff" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="304" y="17" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e3a8a">&lt;전압강하 벡터도 (수전단 Er 기준)&gt;</text>
+      <!-- Origin O -->
+      <text x="190" y="77" font-size="8" font-weight="800" fill="#1e293b">O</text>
+      <!-- Er horizontal -->
+      <line x1="200" y1="74" x2="306" y2="74" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrVd)"/>
+      <text x="252" y="69" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">Er (기준)</text>
+      <!-- Current I lagging by theta_r -->
+      <line x1="200" y1="74" x2="262" y2="104" stroke="#059669" stroke-width="1.7" marker-end="url(#arrVd)"/>
+      <text x="269" y="108" font-size="8.2" font-weight="800" fill="#059669">I</text>
+      <text x="226" y="85" font-size="7.6" font-weight="700" fill="#065f46">θr</text>
+      <!-- IR parallel to I -->
+      <line x1="306" y1="74" x2="346" y2="93" stroke="#d97706" stroke-width="1.7"/>
+      <text x="322" y="94" font-size="7.6" font-weight="800" fill="#b45309">IR</text>
+      <!-- jIX perpendicular to I -->
+      <line x1="346" y1="93" x2="378" y2="30" stroke="#7c3aed" stroke-width="1.7"/>
+      <text x="372" y="64" font-size="7.6" font-weight="800" fill="#6d28d9">jIX</text>
+      <!-- Es from O to tip -->
+      <line x1="200" y1="74" x2="376" y2="31" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrVdRed)"/>
+      <text x="282" y="46" font-size="8.4" font-weight="800" fill="#dc2626">Es (상차각 δ)</text>
+      <!-- Projection on Er axis -->
+      <line x1="306" y1="74" x2="378" y2="74" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <line x1="378" y1="30" x2="378" y2="74" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2,2"/>
+      <text x="352" y="85" text-anchor="middle" font-size="7.4" font-weight="800" fill="#dc2626">IRcosθr + IXsinθr</text>
+      <text x="401" y="54" text-anchor="middle" font-size="7.1" font-weight="700" fill="#475569">IXcosθr</text>
+      <text x="401" y="64" text-anchor="middle" font-size="7.1" font-weight="700" fill="#475569">-IRsinθr</text>
+    </svg>`,
+
+  // 31. 초고층 건축물(50층·200m↑) 분산 변전실 및 수직간선 계통도 (Topic 9 Q2)
+  svg_highrise_substation_riser: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="420" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="216" y="17" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1e293b">&lt;초고층 건축물(50층·200m 이상) 변전실 분산배치 및 수직간선 구성도&gt;</text>
+      <!-- High-rise Tower Silhouette (Horizontal Schematic for Wide Fit) -->
+      <rect x="18" y="26" width="86" height="80" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+      <text x="61" y="42" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e3a8a">지하 주변전실</text>
+      <text x="61" y="56" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">• 22.9kV 특고압 수전</text>
+      <text x="61" y="69" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">• 저층부 저압공급</text>
+      <text x="61" y="82" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">• 침수방지/차수판</text>
+      <text x="61" y="96" text-anchor="middle" font-size="7.4" fill="#475569">(B1~15F 담당)</text>
+
+      <!-- High Voltage Riser & Busduct Arrow -->
+      <line x1="104" y1="48" x2="162" y2="48" stroke="#dc2626" stroke-width="2.6"/>
+      <line x1="104" y1="78" x2="162" y2="78" stroke="#059669" stroke-width="2.6"/>
+      <text x="133" y="42" text-anchor="middle" font-size="7.4" font-weight="800" fill="#dc2626">특고압 Al케이블</text>
+      <text x="133" y="92" text-anchor="middle" font-size="7.4" font-weight="800" fill="#065f46">저압 버스덕트</text>
+
+      <!-- Mid-level Substation -->
+      <rect x="162" y="26" width="96" height="80" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+      <text x="210" y="42" text-anchor="middle" font-size="8.2" font-weight="800" fill="#065f46">중간층 변전실(피난·기계층)</text>
+      <text x="210" y="56" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">• 30층 초과 시 분산배치</text>
+      <text x="210" y="69" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">• 몰드 TR + 플러그인 BD</text>
+      <text x="210" y="82" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1d4ed8">• 전압강하·손실 대폭저감</text>
+      <text x="210" y="96" text-anchor="middle" font-size="7.4" fill="#475569">(16F~35F 담당)</text>
+
+      <!-- Riser to Upper Substation -->
+      <line x1="258" y1="48" x2="314" y2="48" stroke="#dc2626" stroke-width="2.6"/>
+      <text x="286" y="42" text-anchor="middle" font-size="7.4" font-weight="800" fill="#dc2626">스프링지지·클리트</text>
+      <text x="286" y="64" text-anchor="middle" font-size="7.3" font-weight="700" fill="#475569">자중·층간변위</text>
+      <text x="286" y="75" text-anchor="middle" font-size="7.3" font-weight="700" fill="#475569">흡수 대책</text>
+
+      <!-- Upper Substation -->
+      <rect x="314" y="26" width="102" height="80" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+      <text x="365" y="42" text-anchor="middle" font-size="8.2" font-weight="800" fill="#92400e">상부층 변전실·비상전원</text>
+      <text x="365" y="56" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">• 고층 공조·승강기 동력</text>
+      <text x="365" y="69" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">• 최상층 I빔 현수지지</text>
+      <text x="365" y="82" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">• 내진 스토퍼·방화구획</text>
+      <text x="365" y="96" text-anchor="middle" font-size="7.4" fill="#475569">(36F~50F↑ 담당)</text>
+    </svg>`,
+
+  // 32. 초고층 수직간선 신뢰성(이중화) 3방식 결선 비교도 (Topic 9 Q2)
+  svg_feeder_redundancy_3types: `
+    <svg viewBox="4 2 428 114" xmlns="http://www.w3.org/2000/svg">
+      <!-- 1. Loop Type -->
+      <rect x="6" y="4" width="136" height="106" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+      <text x="74" y="17" text-anchor="middle" font-size="8.3" font-weight="800" fill="#1e3a8a">① Loop 방식 (By-pass)</text>
+      <polyline points="42,92 42,30 64,30" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+      <polyline points="106,92 106,30 84,30" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+      <circle cx="66" cy="30" r="2.5" fill="#fff" stroke="#dc2626" stroke-width="1.4"/>
+      <circle cx="82" cy="30" r="2.5" fill="#fff" stroke="#dc2626" stroke-width="1.4"/>
+      <line x1="67" y1="28" x2="80" y2="23" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="74" y="22" text-anchor="middle" font-size="7" font-weight="800" fill="#dc2626">평시 OFF</text>
+      <rect x="52" y="44" width="14" height="9" fill="#dbeafe" stroke="#1e293b"/>
+      <rect x="82" y="44" width="14" height="9" fill="#dbeafe" stroke="#1e293b"/>
+      <rect x="52" y="62" width="14" height="9" fill="#dbeafe" stroke="#1e293b"/>
+      <rect x="82" y="62" width="14" height="9" fill="#dbeafe" stroke="#1e293b"/>
+      <text x="74" y="88" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f172a">사고 시 상단 S/W 투입</text>
+      <text x="74" y="102" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1d4ed8">간선·차단기 2배 용량</text>
+
+      <!-- 2. Back-up Type -->
+      <rect x="148" y="4" width="138" height="106" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+      <text x="217" y="17" text-anchor="middle" font-size="8.3" font-weight="800" fill="#065f46">② Back-up 방식 (경제적)</text>
+      <line x1="182" y1="90" x2="182" y2="28" stroke="#059669" stroke-width="2"/>
+      <line x1="252" y1="90" x2="252" y2="28" stroke="#059669" stroke-width="2"/>
+      <rect x="205" y="32" width="24" height="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+      <line x1="182" y1="38" x2="205" y2="38" stroke="#d97706" stroke-width="1.5"/>
+      <line x1="229" y1="38" x2="252" y2="38" stroke="#d97706" stroke-width="1.5"/>
+      <text x="217" y="41" text-anchor="middle" font-size="6.8" font-weight="800" fill="#92400e">절체SW</text>
+      <rect x="190" y="58" width="14" height="9" fill="#fff" stroke="#1e293b"/>
+      <rect x="230" y="58" width="14" height="9" fill="#fff" stroke="#1e293b"/>
+      <text x="217" y="88" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f172a">중요부하만 양측 절체접속</text>
+      <text x="217" y="102" text-anchor="middle" font-size="7.5" font-weight="800" fill="#059669">가장 경제적 이중화</text>
+
+      <!-- 3. Main + Reserve Line Type -->
+      <rect x="292" y="4" width="136" height="106" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+      <text x="360" y="17" text-anchor="middle" font-size="8.3" font-weight="800" fill="#991b1b">③ 본선·예비선 방식 (최고)</text>
+      <line x1="316" y1="90" x2="316" y2="28" stroke="#dc2626" stroke-width="2"/>
+      <line x1="328" y1="90" x2="328" y2="28" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,2"/>
+      <line x1="392" y1="90" x2="392" y2="28" stroke="#dc2626" stroke-width="2"/>
+      <line x1="404" y1="90" x2="404" y2="28" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,2"/>
+      <rect x="342" y="38" width="16" height="10" fill="#fee2e2" stroke="#991b1b"/>
+      <line x1="316" y1="41" x2="342" y2="41" stroke="#dc2626" stroke-width="1.3"/>
+      <line x1="328" y1="45" x2="342" y2="45" stroke="#2563eb" stroke-width="1.3"/>
+      <rect x="364" y="58" width="16" height="10" fill="#fee2e2" stroke="#991b1b"/>
+      <line x1="392" y1="61" x2="380" y2="61" stroke="#dc2626" stroke-width="1.3"/>
+      <line x1="404" y1="65" x2="380" y2="65" stroke="#2563eb" stroke-width="1.3"/>
+      <text x="360" y="88" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f172a">전 부하 본선+예비선 2회선</text>
+      <text x="360" y="102" text-anchor="middle" font-size="7.5" font-weight="800" fill="#dc2626">신뢰도 최고 / 별도 샤프트</text>
+    </svg>`,
+
+  // ===================== SUBJ02. 전력품질 (고조파 · 전력품질) =====================
+
+  // 33. 고조파 발생원리 파형 및 차수별 크기 (SUBJ02 T1 Q1)
+  svg_harmonic_gen_waveform: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="140" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="76" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e293b">(a) 사인파 전원 · 방형파 부하</text>
+      <line x1="14" y1="62" x2="138" y2="62" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="30" y="36" width="36" height="26" fill="rgba(220,38,38,0.15)" stroke="#dc2626" stroke-width="1.4"/>
+      <rect x="86" y="62" width="36" height="26" fill="rgba(220,38,38,0.15)" stroke="#dc2626" stroke-width="1.4"/>
+      <path d="M18,62 C31,14 65,14 76,62 C87,110 121,110 134,62" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="76" y="102" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">① 사인파(전원)</text>
+      <text x="76" y="112" text-anchor="middle" font-size="7.6" font-weight="700" fill="#dc2626">② 방형파(부하, 사이리스터)</text>
+
+      <rect x="150" y="4" width="132" height="112" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="216" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#991b1b">(b) 고조파 전류 (①-②)</text>
+      <line x1="158" y1="62" x2="276" y2="62" stroke="#94a3b8" stroke-width="1"/>
+      <path d="M160,62 C166,40 170,36 176,48 L180,62 L184,48 C190,36 194,40 200,62 C206,84 210,88 216,76 L220,62 L224,76 C230,88 234,84 240,62" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <path d="M240,62 C246,40 250,36 256,48 L260,62 L264,48 C268,40 272,44 274,62" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <text x="216" y="102" text-anchor="middle" font-size="7.6" font-weight="800" fill="#991b1b">전원 정현파에 중첩되는 왜형분</text>
+      <text x="216" y="112" text-anchor="middle" font-size="7.6" font-weight="700" fill="#7f1d1d">= 기본파 정수배 주파수 성분</text>
+
+      <rect x="286" y="4" width="144" height="112" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="358" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e3a8a">(c) 차수별 크기 In = Kn·I1/n</text>
+      <line x1="300" y1="92" x2="420" y2="92" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="306" y="32" width="18" height="60" fill="#2563eb"/>
+      <rect x="334" y="72" width="18" height="20" fill="#60a5fa"/>
+      <rect x="362" y="80" width="18" height="12" fill="#93c5fd"/>
+      <rect x="390" y="83" width="18" height="9" fill="#bfdbfe" stroke="#93c5fd"/>
+      <text x="315" y="28" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a8a">1</text>
+      <text x="343" y="68" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a8a">1/3</text>
+      <text x="371" y="76" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a8a">1/5</text>
+      <text x="399" y="79" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a8a">1/7</text>
+      <text x="315" y="102" text-anchor="middle" font-size="7.4" font-weight="700">n=1</text>
+      <text x="343" y="102" text-anchor="middle" font-size="7.4" font-weight="700">n=3</text>
+      <text x="371" y="102" text-anchor="middle" font-size="7.4" font-weight="700">n=5</text>
+      <text x="399" y="102" text-anchor="middle" font-size="7.4" font-weight="700">n=7</text>
+      <text x="358" y="112" text-anchor="middle" font-size="7.4" font-weight="800" fill="#dc2626">발생차수 n = mP ± 1 (6P: 5,7,11,13)</text>
+    </svg>`,
+
+  // 34. 수동필터(단일동조) vs 능동필터 구성도 (SUBJ02 T1 Q2)
+  svg_passive_active_filter: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="200" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="106" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e293b">① 수동필터 (단일동조 + 고차수)</text>
+      <line x1="14" y1="28" x2="198" y2="28" stroke="#1e293b" stroke-width="2"/>
+      <text x="16" y="25" font-size="7.4" font-weight="700" fill="#475569">모선</text>
+      <g stroke="#1e293b" stroke-width="1.4" fill="none">
+        <line x1="40" y1="28" x2="40" y2="38"/><line x1="32" y1="38" x2="48" y2="38"/><line x1="32" y1="42" x2="48" y2="42"/>
+        <line x1="40" y1="42" x2="40" y2="48"/><path d="M40,48 q6,3 0,6 q6,3 0,6 q6,3 0,6"/>
+        <polyline points="40,66 40,70 36,72 44,76 36,80 44,84 40,86 40,92"/>
+        <line x1="34" y1="92" x2="46" y2="92"/>
+        <line x1="74" y1="28" x2="74" y2="38"/><line x1="66" y1="38" x2="82" y2="38"/><line x1="66" y1="42" x2="82" y2="42"/>
+        <line x1="74" y1="42" x2="74" y2="48"/><path d="M74,48 q6,3 0,6 q6,3 0,6 q6,3 0,6"/>
+        <line x1="74" y1="66" x2="74" y2="92"/><line x1="68" y1="92" x2="80" y2="92"/>
+      </g>
+      <text x="40" y="104" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1d4ed8">5차 BPF</text>
+      <text x="74" y="104" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1d4ed8">7차</text>
+      <text x="57" y="113" text-anchor="middle" font-size="7.2" font-weight="700" fill="#475569">C - L - R 직렬</text>
+      <line x1="104" y1="96" x2="198" y2="96" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="104" y1="96" x2="104" y2="36" stroke="#1e293b" stroke-width="1.2"/>
+      <path d="M110,40 Q140,92 150,92 Q160,92 190,40" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <line x1="150" y1="92" x2="150" y2="96" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2"/>
+      <text x="150" y="88" text-anchor="middle" font-size="7.2" font-weight="800" fill="#dc2626">Zn = Rn (fn)</text>
+      <text x="118" y="106" font-size="7.2" font-weight="700" fill="#475569">용량성</text>
+      <text x="176" y="106" font-size="7.2" font-weight="700" fill="#475569">유도성</text>
+      <text x="150" y="50" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1e3a8a">|Z| 특성</text>
+
+      <rect x="212" y="4" width="218" height="112" rx="4" fill="#ecfdf5" stroke="#6ee7b7"/>
+      <text x="321" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#065f46">② 능동필터 (역위상 전류 주입)</text>
+      <rect x="220" y="30" width="38" height="22" rx="2" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="239" y="44" text-anchor="middle" font-size="7.6" font-weight="800">전원 TR</text>
+      <line x1="258" y1="41" x2="376" y2="41" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="350" cy="41" r="5" fill="none" stroke="#7c3aed" stroke-width="1.4"/>
+      <text x="350" y="32" text-anchor="middle" font-size="7.2" font-weight="800" fill="#6d28d9">CT</text>
+      <rect x="376" y="30" width="46" height="22" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+      <text x="399" y="44" text-anchor="middle" font-size="7.6" font-weight="800" fill="#92400e">비선형부하</text>
+      <text x="282" y="36" font-size="7.4" font-weight="800" fill="#1d4ed8">Ic(정현파)</text>
+      <text x="362" y="62" font-size="7.4" font-weight="800" fill="#b45309">IL = I1 + IH</text>
+      <line x1="300" y1="41" x2="300" y2="70" stroke="#059669" stroke-width="1.8"/>
+      <rect x="252" y="70" width="112" height="34" rx="3" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+      <text x="308" y="83" text-anchor="middle" font-size="7.6" font-weight="800" fill="#065f46">검출부 + PWM 인버터 + C</text>
+      <text x="308" y="96" text-anchor="middle" font-size="7.4" font-weight="800" fill="#dc2626">Ie = -IH (역위상) 주입</text>
+      <line x1="350" y1="46" x2="350" y2="70" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="321" y="112" text-anchor="middle" font-size="7.3" font-weight="700" fill="#064e3b">25차 이하 동시 억제 · 역률제어 · 손실 5~10%</text>
+    </svg>`,
+
+  // 35. 선형 2D 전력삼각형 vs 비선형 3D 전력벡터 (SUBJ02 T2)
+  svg_power_vector_3d: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="150" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="81" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e293b">선형부하 (2D 전력삼각형)</text>
+      <line x1="24" y1="92" x2="124" y2="92" stroke="#1d4ed8" stroke-width="2.2"/>
+      <line x1="124" y1="92" x2="124" y2="38" stroke="#d97706" stroke-width="2.2"/>
+      <line x1="24" y1="92" x2="124" y2="38" stroke="#dc2626" stroke-width="2.2"/>
+      <text x="74" y="104" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">P [kW]</text>
+      <text x="132" y="68" font-size="7.8" font-weight="800" fill="#b45309">Q</text>
+      <text x="62" y="60" font-size="7.8" font-weight="800" fill="#dc2626">S</text>
+      <text x="44" y="88" font-size="7.4" font-weight="700">θ</text>
+      <text x="81" y="113" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0f172a">pf = P/S = cosθ</text>
+
+      <rect x="162" y="4" width="268" height="112" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="296" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e3a8a">비선형부하 (3D 전력벡터, IEEE 519)</text>
+      <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" fill="none">
+        <polyline points="290,92 290,48 182,48"/><polyline points="290,48 330,24 222,24 182,48"/>
+        <line x1="330" y1="24" x2="330" y2="68"/><polyline points="290,92 330,68 222,68"/><line x1="222" y1="68" x2="222" y2="24"/>
+      </g>
+      <line x1="182" y1="92" x2="290" y2="92" stroke="#1d4ed8" stroke-width="2.2"/>
+      <line x1="182" y1="92" x2="182" y2="48" stroke="#d97706" stroke-width="2.2"/>
+      <line x1="182" y1="92" x2="222" y2="68" stroke="#7c3aed" stroke-width="2.2"/>
+      <line x1="182" y1="92" x2="330" y2="24" stroke="#dc2626" stroke-width="2.4"/>
+      <text x="236" y="104" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1d4ed8">P (유효)</text>
+      <text x="168" y="64" font-size="7.6" font-weight="800" fill="#b45309">Q</text>
+      <text x="208" y="80" font-size="7.6" font-weight="800" fill="#6d28d9">H(D)</text>
+      <text x="290" y="34" font-size="7.6" font-weight="800" fill="#dc2626">S'</text>
+      <text x="380" y="44" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0f172a">S' = √(P²+Q²+H²)</text>
+      <text x="380" y="60" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1e3a8a">TPF = DPF × DistPF</text>
+      <text x="380" y="76" text-anchor="middle" font-size="7.2" font-weight="700" fill="#dc2626">cosθ' ≅ cosθ/√(1+THDi²)</text>
+      <text x="296" y="113" text-anchor="middle" font-size="7.3" font-weight="700" fill="#475569">H: 고조파 왜곡무효전력 → 진상콘덴서로 보상 불가</text>
+    </svg>`,
+
+  // 36. 유도전동기 HVF 출력감소 곡선 (SUBJ02 T2)
+  svg_hvf_derating_curve: `
+    <svg viewBox="4 2 428 116" xmlns="http://www.w3.org/2000/svg">
+      <text x="160" y="13" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1e293b">&lt;유도전동기 HVF - Derating Factor (NEMA MG1)&gt;</text>
+      <line x1="40" y1="100" x2="40" y2="18" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="40" y1="100" x2="304" y2="100" stroke="#1e293b" stroke-width="1.5"/>
+      <g font-size="7.2" font-weight="700" fill="#475569">
+        <text x="16" y="23">1.0</text><text x="16" y="43">0.9</text><text x="16" y="63">0.8</text><text x="16" y="83">0.7</text>
+        <text x="36" y="110">0</text><text x="99" y="110">0.03</text><text x="142" y="110">0.05</text><text x="207" y="110">0.08</text><text x="251" y="110">0.10</text><text x="294" y="110">0.12</text>
+      </g>
+      <path d="M40,20 L105,20 Q150,24 213,40 Q240,48 257,56 Q280,66 300,80" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+      <line x1="105" y1="20" x2="105" y2="100" stroke="#059669" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="148" y1="26" x2="148" y2="100" stroke="#d97706" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="72" y="34" font-size="7.4" font-weight="800" fill="#059669">≤3% 영향없음</text>
+      <text x="152" y="22" font-size="7.4" font-weight="800" fill="#b45309">5%: 0.97</text>
+      <rect x="312" y="20" width="114" height="80" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="369" y="34" text-anchor="middle" font-size="7.8" font-weight="800" fill="#92400e">HVF = √Σ(Vn²/n)</text>
+      <text x="369" y="48" text-anchor="middle" font-size="7.2" font-weight="700">n = 5,7,11,13… (3n 제외)</text>
+      <text x="369" y="62" text-anchor="middle" font-size="7.2" font-weight="700">역상분 → 맥동토크</text>
+      <text x="369" y="76" text-anchor="middle" font-size="7.2" font-weight="800" fill="#dc2626">3% 초과 시 출력감소</text>
+      <text x="369" y="90" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1d4ed8">관리목표 5% 이하</text>
+    </svg>`,
+
+  // 37. 대칭분 고조파(정상·역상·영상) 상회전 (SUBJ02 T3)
+  svg_harmonic_sequence_3types: `
+    <svg viewBox="4 2 428 116" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="arrSeq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1e293b"/></marker></defs>
+      <rect x="6" y="4" width="138" height="110" rx="4" fill="#ecfdf5" stroke="#6ee7b7"/>
+      <text x="75" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#065f46">정상분 3n+1 (4·7·10·13)</text>
+      <g stroke="#059669" stroke-width="2" marker-end="url(#arrSeq)"><line x1="75" y1="56" x2="75" y2="28"/><line x1="75" y1="56" x2="99" y2="70"/><line x1="75" y1="56" x2="51" y2="70"/></g>
+      <text x="80" y="30" font-size="7.4" font-weight="800">a</text><text x="100" y="78" font-size="7.4" font-weight="800">c</text><text x="44" y="78" font-size="7.4" font-weight="800">b</text>
+      <text x="75" y="92" text-anchor="middle" font-size="7.2" font-weight="700">기본파와 동일 상회전</text>
+      <text x="75" y="106" text-anchor="middle" font-size="7.2" font-weight="800" fill="#065f46">실효치↑ → 발열·손실</text>
+
+      <rect x="148" y="4" width="138" height="110" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="217" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e3a8a">역상분 3n-1 (2·5·8·11)</text>
+      <g stroke="#2563eb" stroke-width="2" marker-end="url(#arrSeq)"><line x1="217" y1="56" x2="217" y2="28"/><line x1="217" y1="56" x2="241" y2="70"/><line x1="217" y1="56" x2="193" y2="70"/></g>
+      <text x="222" y="30" font-size="7.4" font-weight="800">a</text><text x="242" y="78" font-size="7.4" font-weight="800">b</text><text x="186" y="78" font-size="7.4" font-weight="800">c</text>
+      <text x="217" y="92" text-anchor="middle" font-size="7.2" font-weight="700">기본파와 반대 상회전</text>
+      <text x="217" y="106" text-anchor="middle" font-size="7.2" font-weight="800" fill="#dc2626">역상토크 → 진동·출력저하</text>
+
+      <rect x="290" y="4" width="140" height="110" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="360" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#991b1b">영상분 3n (3·6·9·12)</text>
+      <g stroke="#dc2626" stroke-width="2" marker-end="url(#arrSeq)"><line x1="352" y1="62" x2="352" y2="28"/><line x1="360" y1="62" x2="360" y2="28"/><line x1="368" y1="62" x2="368" y2="28"/></g>
+      <text x="360" y="74" text-anchor="middle" font-size="7.4" font-weight="800">a = b = c (동상)</text>
+      <text x="360" y="92" text-anchor="middle" font-size="7.2" font-weight="700">3×120° = 360° → 상쇄 불가</text>
+      <text x="360" y="106" text-anchor="middle" font-size="7.2" font-weight="800" fill="#991b1b">중성선 3배 · Δ권선 순환</text>
+    </svg>`,
+
+  // 38. 변압기 영상고조파 순환 및 THDF 출력저감 (SUBJ02 T3)
+  svg_kfactor_transformer: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="arrKf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#dc2626"/></marker></defs>
+      <rect x="6" y="4" width="216" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="114" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e293b">Δ-Y 변압기 영상고조파 거동</text>
+      <polygon points="50,34 26,76 74,76" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+      <path d="M50,44 L38,68 L62,68 Z" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrKf)"/>
+      <text x="50" y="90" text-anchor="middle" font-size="7.4" font-weight="800" fill="#dc2626">1차 Δ 순환 → 과열</text>
+      <g stroke="#1e293b" stroke-width="1.8"><line x1="130" y1="56" x2="130" y2="32"/><line x1="130" y1="56" x2="110" y2="70"/><line x1="130" y1="56" x2="150" y2="70"/><line x1="130" y1="56" x2="130" y2="80"/></g>
+      <line x1="124" y1="80" x2="136" y2="80" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="138" y="78" font-size="7.2" font-weight="700">N</text>
+      <line x1="150" y1="40" x2="208" y2="40" stroke="#475569" stroke-width="1.4"/>
+      <rect x="180" y="46" width="34" height="26" rx="2" fill="#fef3c7" stroke="#d97706"/>
+      <text x="197" y="62" text-anchor="middle" font-size="7.2" font-weight="800" fill="#92400e">비선형</text>
+      <path d="M197,72 L197,92 L130,92 L130,84" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrKf)"/>
+      <text x="166" y="104" text-anchor="middle" font-size="7.3" font-weight="800" fill="#dc2626">3I₀ 중성점 유입 → 중성점 과열</text>
+      <text x="80" y="112" font-size="7.2" font-weight="700" fill="#475569">와류손 ∝ h² · 히스테리시스 ∝ f</text>
+
+      <rect x="228" y="4" width="202" height="112" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="329" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#92400e">THDF 출력저감 (K=13, PEC-R=0.14)</text>
+      <line x1="246" y1="96" x2="420" y2="96" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="262" y="30" width="44" height="66" fill="#93c5fd" stroke="#1d4ed8"/>
+      <rect x="340" y="54" width="44" height="42" fill="#fca5a5" stroke="#dc2626"/>
+      <text x="284" y="26" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e3a8a">1,000 kVA</text>
+      <text x="362" y="50" text-anchor="middle" font-size="7.6" font-weight="800" fill="#dc2626">636 kVA</text>
+      <text x="284" y="106" text-anchor="middle" font-size="7.2" font-weight="700">정격</text>
+      <text x="362" y="106" text-anchor="middle" font-size="7.2" font-weight="700">실효출력(63.6%)</text>
+      <text x="398" y="40" text-anchor="middle" font-size="7" font-weight="800" fill="#0f172a">THDF=</text>
+      <text x="398" y="50" text-anchor="middle" font-size="7" font-weight="800" fill="#0f172a">√(1.14/2.82)</text>
+    </svg>`,
+
+  // 39. 3상4선식 중성선 제3고조파 중첩 (SUBJ02 T4)
+  svg_neutral_third_harmonic: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="160" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="86" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e293b">기본파(120° 위상차)</text>
+      <path d="M16,46 C26,26 40,26 48,46 C56,66 70,66 80,46" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+      <path d="M26,46 C36,26 50,26 58,46 C66,66 80,66 90,46" fill="none" stroke="#059669" stroke-width="1.6"/>
+      <path d="M36,46 C46,26 60,26 68,46 C76,66 90,66 100,46" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="126" y="44" font-size="7.4" font-weight="800">R·S·T</text>
+      <line x1="16" y1="90" x2="100" y2="90" stroke="#0f172a" stroke-width="2"/>
+      <text x="126" y="93" font-size="7.6" font-weight="800">N = 0</text>
+      <text x="86" y="110" text-anchor="middle" font-size="7.3" font-weight="700" fill="#475569">벡터합 상쇄 (평형부하)</text>
+
+      <rect x="170" y="4" width="260" height="112" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="300" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#991b1b">제3고조파(동상) → 중성선 스칼라합 300%</text>
+      <g fill="none" stroke-width="1.5">
+        <path d="M182,32 c5,-8 10,-8 15,0 c5,8 10,8 15,0 c5,-8 10,-8 15,0 c5,8 10,8 15,0" stroke="#dc2626"/>
+        <path d="M182,48 c5,-8 10,-8 15,0 c5,8 10,8 15,0 c5,-8 10,-8 15,0 c5,8 10,8 15,0" stroke="#059669"/>
+        <path d="M182,64 c5,-8 10,-8 15,0 c5,8 10,8 15,0 c5,-8 10,-8 15,0 c5,8 10,8 15,0" stroke="#2563eb"/>
+      </g>
+      <text x="248" y="35" font-size="7.2" font-weight="800" fill="#dc2626">IR3 = 1A</text>
+      <text x="248" y="51" font-size="7.2" font-weight="800" fill="#059669">IS3 = 1A</text>
+      <text x="248" y="67" font-size="7.2" font-weight="800" fill="#2563eb">IT3 = 1A</text>
+      <path d="M182,94 c5,-22 10,-22 15,0 c5,22 10,22 15,0 c5,-22 10,-22 15,0 c5,22 10,22 15,0" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+      <text x="248" y="97" font-size="7.6" font-weight="800" fill="#0f172a">IN = 3A</text>
+      <rect x="300" y="26" width="124" height="78" rx="3" fill="#fff" stroke="#fca5a5"/>
+      <text x="362" y="40" text-anchor="middle" font-size="7.4" font-weight="800" fill="#991b1b">sin3(ωt-120°) = sin3ωt</text>
+      <text x="362" y="56" text-anchor="middle" font-size="7.2" font-weight="700">① 중성선 과열·CB 오트립</text>
+      <text x="362" y="70" text-anchor="middle" font-size="7.2" font-weight="700">② VN-G = IN(R+j3XL) 상승</text>
+      <text x="362" y="84" text-anchor="middle" font-size="7.2" font-weight="700">③ 통신선 전자유도</text>
+      <text x="362" y="98" text-anchor="middle" font-size="7.2" font-weight="700">④ 왜곡무효전력 역률저하</text>
+    </svg>`,
+
+  // 40. NCE(영상전류제거장치) 및 Zig-Zag 결선 (SUBJ02 T4)
+  svg_nce_zigzag: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="arrNce" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#dc2626"/></marker></defs>
+      <rect x="6" y="4" width="270" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="141" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e293b">NCE 설치 계통도 (부하측 말단 병렬)</text>
+      <rect x="14" y="30" width="40" height="44" rx="2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+      <text x="34" y="50" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1e3a8a">Δ-Y</text>
+      <text x="34" y="62" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1e3a8a">TR</text>
+      <g stroke="#1e293b" stroke-width="1.4"><line x1="54" y1="36" x2="200" y2="36"/><line x1="54" y1="46" x2="200" y2="46"/><line x1="54" y1="56" x2="200" y2="56"/></g>
+      <line x1="54" y1="66" x2="200" y2="66" stroke="#0f172a" stroke-width="2"/>
+      <text x="100" y="31" font-size="7.2" font-weight="700" fill="#475569">간선 A·B·C</text>
+      <text x="96" y="76" font-size="7.4" font-weight="800" fill="#059669">간선 N: 3I₀ ≈ 0</text>
+      <rect x="200" y="28" width="30" height="46" rx="2" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="215" y="54" text-anchor="middle" font-size="7.2" font-weight="800">Panel</text>
+      <rect x="240" y="30" width="30" height="42" rx="2" fill="#fef3c7" stroke="#d97706"/>
+      <text x="255" y="49" text-anchor="middle" font-size="6.8" font-weight="800" fill="#92400e">단상</text>
+      <text x="255" y="59" text-anchor="middle" font-size="6.8" font-weight="800" fill="#92400e">SMPS</text>
+      <line x1="230" y1="51" x2="240" y2="51" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="194" y="86" width="42" height="22" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="215" y="100" text-anchor="middle" font-size="7.6" font-weight="800" fill="#991b1b">NCE</text>
+      <line x1="215" y1="74" x2="215" y2="86" stroke="#dc2626" stroke-width="1.6"/>
+      <path d="M248,72 L248,96 L238,96" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrNce)"/>
+      <text x="100" y="96" font-size="7.2" font-weight="800" fill="#dc2626">영상분 NCE로 By-pass</text>
+      <text x="100" y="108" font-size="7" font-weight="700" fill="#475569">용량 IN×2 · 3P 고속 MCCB</text>
+
+      <rect x="282" y="4" width="148" height="112" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="356" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e3a8a">Zig-Zag 권선 원리</text>
+      <g fill="#cbd5e1" stroke="#475569"><rect x="298" y="26" width="10" height="66"/><rect x="351" y="26" width="10" height="66"/><rect x="404" y="26" width="10" height="66"/></g>
+      <g fill="none" stroke-width="1.6">
+        <path d="M296,34 h14 M296,40 h14 M296,46 h14" stroke="#dc2626"/><path d="M296,70 h14 M296,76 h14 M296,82 h14" stroke="#2563eb"/>
+        <path d="M349,34 h14 M349,40 h14 M349,46 h14" stroke="#059669"/><path d="M349,70 h14 M349,76 h14 M349,82 h14" stroke="#dc2626"/>
+        <path d="M402,34 h14 M402,40 h14 M402,46 h14" stroke="#2563eb"/><path d="M402,70 h14 M402,76 h14 M402,82 h14" stroke="#059669"/>
+      </g>
+      <text x="356" y="58" text-anchor="middle" font-size="7.2" font-weight="800" fill="#0f172a">각 다리 2권선 역방향</text>
+      <text x="356" y="104" text-anchor="middle" font-size="7.2" font-weight="800" fill="#dc2626">영상 기자력 상쇄 (Z₀ 극소)</text>
+      <text x="356" y="113" text-anchor="middle" font-size="7" font-weight="700" fill="#1e3a8a">정상·역상분은 통과</text>
+    </svg>`,
+
+  // 41. 고조파 전류 분류 등가회로 및 콘덴서 4가지 패턴 (SUBJ02 T4)
+  svg_cap_resonance_patterns: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="140" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="76" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e293b">고조파 분류 등가회로</text>
+      <line x1="20" y1="30" x2="132" y2="30" stroke="#1e293b" stroke-width="1.6"/>
+      <line x1="20" y1="96" x2="132" y2="96" stroke="#1e293b" stroke-width="1.6"/>
+      <circle cx="30" cy="63" r="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+      <text x="30" y="66" text-anchor="middle" font-size="7.4" font-weight="800" fill="#92400e">In</text>
+      <line x1="30" y1="30" x2="30" y2="54" stroke="#1e293b" stroke-width="1.4"/><line x1="30" y1="72" x2="30" y2="96" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="64" y="48" width="18" height="30" fill="#dbeafe" stroke="#1d4ed8"/>
+      <line x1="73" y1="30" x2="73" y2="48" stroke="#1e293b" stroke-width="1.4"/><line x1="73" y1="78" x2="73" y2="96" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="73" y="44" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1d4ed8">nX₀</text>
+      <rect x="104" y="48" width="18" height="30" fill="#fee2e2" stroke="#dc2626"/>
+      <line x1="113" y1="30" x2="113" y2="48" stroke="#1e293b" stroke-width="1.4"/><line x1="113" y1="78" x2="113" y2="96" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="113" y="44" text-anchor="middle" font-size="6.6" font-weight="800" fill="#dc2626">nXL-Xc/n</text>
+      <text x="73" y="90" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1d4ed8">Ino</text>
+      <text x="113" y="90" text-anchor="middle" font-size="7.2" font-weight="800" fill="#dc2626">Inc</text>
+      <text x="76" y="110" text-anchor="middle" font-size="7.2" font-weight="700" fill="#475569">임피던스 역비례 분담</text>
+
+      <rect x="150" y="4" width="68" height="112" rx="4" fill="#ecfdf5" stroke="#6ee7b7"/>
+      <text x="184" y="18" text-anchor="middle" font-size="7.8" font-weight="800" fill="#065f46">① 유도성</text>
+      <text x="184" y="40" text-anchor="middle" font-size="7" font-weight="800">nXL &gt; Xc/n</text>
+      <text x="184" y="62" text-anchor="middle" font-size="7" font-weight="700">고조파 확대 없음</text>
+      <text x="184" y="80" text-anchor="middle" font-size="7" font-weight="700">6% SR → 5차↑</text>
+      <text x="184" y="104" text-anchor="middle" font-size="7.4" font-weight="800" fill="#059669">권장</text>
+
+      <rect x="222" y="4" width="68" height="112" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="256" y="18" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1e3a8a">② 직렬공진</text>
+      <text x="256" y="40" text-anchor="middle" font-size="7" font-weight="800">nXL = Xc/n</text>
+      <text x="256" y="62" text-anchor="middle" font-size="7" font-weight="700">Ino ≈ 0</text>
+      <text x="256" y="80" text-anchor="middle" font-size="7" font-weight="700">전량 콘덴서 흡수</text>
+      <text x="256" y="104" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1d4ed8">필터 원리</text>
+
+      <rect x="294" y="4" width="66" height="112" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="327" y="18" text-anchor="middle" font-size="7.8" font-weight="800" fill="#92400e">③ 용량성</text>
+      <text x="327" y="40" text-anchor="middle" font-size="7" font-weight="800">nXL &lt; Xc/n</text>
+      <text x="327" y="62" text-anchor="middle" font-size="7" font-weight="700">|Ino| &gt; In</text>
+      <text x="327" y="80" text-anchor="middle" font-size="7" font-weight="700">전원측 확대</text>
+      <text x="327" y="104" text-anchor="middle" font-size="7.4" font-weight="800" fill="#d97706">주의</text>
+
+      <rect x="364" y="4" width="66" height="112" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="397" y="18" text-anchor="middle" font-size="7.8" font-weight="800" fill="#991b1b">④ 병렬공진</text>
+      <text x="397" y="36" text-anchor="middle" font-size="6.8" font-weight="800">nX₀ ≈</text>
+      <text x="397" y="46" text-anchor="middle" font-size="6.8" font-weight="800">|nXL-Xc/n|</text>
+      <text x="397" y="66" text-anchor="middle" font-size="7" font-weight="700">양측 극단 확대</text>
+      <text x="397" y="80" text-anchor="middle" font-size="7" font-weight="700">fr = f√(Ps/Qc)</text>
+      <text x="397" y="104" text-anchor="middle" font-size="7.4" font-weight="800" fill="#dc2626">절대 회피</text>
+    </svg>`,
+
+  // 42. ITI(CBEMA) 곡선 (SUBJ02 T5)
+  svg_itic_curve: `
+    <svg viewBox="4 2 428 120" xmlns="http://www.w3.org/2000/svg">
+      <text x="220" y="12" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1e293b">&lt;ITI Curve (구 CBEMA) - 전자기기 전압 내량 포락선&gt;</text>
+      <rect x="40" y="16" width="366" height="98" fill="#fff" stroke="#cbd5e1"/>
+      <polygon points="40,16 40,18 80,44 110,62 110,70 240,70 240,74 406,74 406,16" fill="rgba(220,38,38,0.10)"/>
+      <polygon points="40,112 150,112 150,90 240,90 240,86 320,86 320,82 406,82 406,114 40,114" fill="rgba(217,119,6,0.12)"/>
+      <polyline points="40,18 80,44 110,62 110,70 240,70 240,74 406,74" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+      <polyline points="40,112 150,112 150,90 240,90 240,86 320,86 320,82 406,82" fill="none" stroke="#d97706" stroke-width="2.2"/>
+      <line x1="40" y1="78" x2="406" y2="78" stroke="#059669" stroke-width="1" stroke-dasharray="4,2"/>
+      <g font-size="6.8" font-weight="700" fill="#475569">
+        <text x="14" y="21">500%</text><text x="14" y="47">200%</text><text x="14" y="65">140%</text><text x="14" y="73">120%</text><text x="14" y="81">100%</text><text x="18" y="93">70%</text><text x="22" y="114">0%</text>
+        <text x="72" y="121">1ms</text><text x="102" y="121">3ms</text><text x="136" y="121">20ms(1c)</text><text x="230" y="121">0.5s</text><text x="312" y="121">10s</text><text x="380" y="121">정상상태</text>
+      </g>
+      <text x="290" y="40" text-anchor="middle" font-size="7.8" font-weight="800" fill="#991b1b">금지구역 (절연파괴·소손)</text>
+      <text x="290" y="58" text-anchor="middle" font-size="7.2" font-weight="700" fill="#991b1b">Swell 120% · 정상 110%</text>
+      <text x="290" y="81" text-anchor="middle" font-size="7.4" font-weight="800" fill="#065f46">정상기능 구역</text>
+      <text x="300" y="104" text-anchor="middle" font-size="7.8" font-weight="800" fill="#92400e">기능정지 구역 (소손 없음)</text>
+      <text x="96" y="104" text-anchor="middle" font-size="7.2" font-weight="800" fill="#b45309">20ms 정전 허용</text>
+      <text x="196" y="99" text-anchor="middle" font-size="7.2" font-weight="800" fill="#b45309">Sag 70%</text>
+    </svg>`,
+
+  // 43. 고신뢰 수변전 단선결선도 (SUBJ02 T5)
+  svg_reliable_power_sld: `
+    <svg viewBox="4 2 428 120" xmlns="http://www.w3.org/2000/svg">
+      <text x="220" y="12" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1e293b">&lt;무정전 고신뢰 수변전 구성 (H/W 이중화)&gt;</text>
+      <g stroke="#1e293b" stroke-width="1.6"><line x1="40" y1="18" x2="40" y2="34"/><line x1="100" y1="18" x2="100" y2="34"/></g>
+      <text x="40" y="24" text-anchor="end" font-size="6.8" font-weight="700" fill="#475569">상용 </text>
+      <text x="104" y="24" font-size="6.8" font-weight="700" fill="#475569">예비</text>
+      <rect x="32" y="34" width="16" height="10" fill="#fff" stroke="#1e293b"/><rect x="92" y="34" width="16" height="10" fill="#fff" stroke="#1e293b"/>
+      <text x="70" y="42" text-anchor="middle" font-size="6.6" font-weight="800" fill="#dc2626">인터록</text>
+      <line x1="40" y1="44" x2="40" y2="52" stroke="#1e293b" stroke-width="1.6"/><line x1="100" y1="44" x2="100" y2="52" stroke="#1e293b" stroke-width="1.6"/>
+      <line x1="20" y1="52" x2="200" y2="52" stroke="#1d4ed8" stroke-width="2.6"/>
+      <text x="150" y="48" font-size="6.8" font-weight="800" fill="#1d4ed8">22.9kV 모선 (2MOF)</text>
+      <g fill="#fff" stroke="#1e293b" stroke-width="1.3"><circle cx="50" cy="64" r="6"/><circle cx="50" cy="72" r="6"/><circle cx="150" cy="64" r="6"/><circle cx="150" cy="72" r="6"/></g>
+      <line x1="50" y1="52" x2="50" y2="58" stroke="#1e293b" stroke-width="1.4"/><line x1="150" y1="52" x2="150" y2="58" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="64" y="70" font-size="6.8" font-weight="800">TR1 (몰드)</text><text x="164" y="70" font-size="6.8" font-weight="800">TR2</text>
+      <line x1="50" y1="78" x2="50" y2="86" stroke="#1e293b" stroke-width="1.4"/><line x1="150" y1="78" x2="150" y2="86" stroke="#1e293b" stroke-width="1.4"/>
+      <line x1="20" y1="86" x2="88" y2="86" stroke="#059669" stroke-width="2.6"/><line x1="112" y1="86" x2="200" y2="86" stroke="#059669" stroke-width="2.6"/>
+      <rect x="92" y="81" width="16" height="10" fill="#fef3c7" stroke="#d97706"/>
+      <text x="100" y="100" text-anchor="middle" font-size="6.8" font-weight="800" fill="#b45309">Tie ACB (N.O)</text>
+      <text x="40" y="112" font-size="6.8" font-weight="800" fill="#065f46">이중모선 · 분할 운전</text>
+      <circle cx="232" cy="50" r="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+      <text x="232" y="53" text-anchor="middle" font-size="8" font-weight="800" fill="#92400e">G</text>
+      <rect x="222" y="74" width="20" height="12" fill="#fff" stroke="#1e293b"/>
+      <text x="232" y="83" text-anchor="middle" font-size="6.4" font-weight="800">ATS</text>
+      <line x1="232" y1="60" x2="232" y2="74" stroke="#b45309" stroke-width="1.5"/>
+      <line x1="200" y1="86" x2="222" y2="80" stroke="#1e293b" stroke-width="1.3"/>
+      <line x1="242" y1="80" x2="262" y2="80" stroke="#1e293b" stroke-width="1.5"/>
+      <rect x="262" y="70" width="34" height="20" rx="2" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+      <text x="279" y="83" text-anchor="middle" font-size="7.2" font-weight="800" fill="#065f46">UPS</text>
+      <line x1="296" y1="80" x2="312" y2="80" stroke="#1e293b" stroke-width="1.5"/>
+      <rect x="312" y="70" width="40" height="20" rx="2" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="332" y="83" text-anchor="middle" font-size="6.8" font-weight="800" fill="#991b1b">서버·감시</text>
+      <rect x="360" y="20" width="68" height="96" rx="3" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="394" y="32" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1e3a8a">S/W 측면</text>
+      <text x="394" y="48" text-anchor="middle" font-size="6.8" font-weight="700">디지털 계측·보호</text>
+      <text x="394" y="62" text-anchor="middle" font-size="6.8" font-weight="700">중앙 원격감시</text>
+      <text x="394" y="76" text-anchor="middle" font-size="6.8" font-weight="700">분산제어</text>
+      <text x="394" y="90" text-anchor="middle" font-size="6.8" font-weight="700">On-Line 진단</text>
+      <text x="394" y="104" text-anchor="middle" font-size="6.8" font-weight="700">(절연·PD 감시)</text>
+      <text x="290" y="108" text-anchor="middle" font-size="7" font-weight="800" fill="#dc2626">순간정전 불허 부하</text>
+    </svg>`,
+
+  // 44. 전압변동 보상기기 DVR · SVC(FC-TCR) · SVG(STATCOM) (SUBJ02 T6)
+  svg_var_compensators: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="140" height="112" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="76" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e3a8a">① DVR (직렬 전압보상)</text>
+      <line x1="14" y1="36" x2="56" y2="36" stroke="#1e293b" stroke-width="1.8"/><line x1="96" y1="36" x2="138" y2="36" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="68" cy="36" r="9" fill="none" stroke="#1d4ed8" stroke-width="1.5"/><circle cx="84" cy="36" r="9" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+      <text x="18" y="30" font-size="7" font-weight="800">Vs</text><text x="124" y="30" font-size="7" font-weight="800">Vo</text>
+      <text x="76" y="56" text-anchor="middle" font-size="7" font-weight="800" fill="#1d4ed8">직렬TR (Vc 주입)</text>
+      <rect x="44" y="64" width="64" height="20" rx="2" fill="#fff" stroke="#1d4ed8"/>
+      <text x="76" y="77" text-anchor="middle" font-size="7.2" font-weight="800">인버터 + LC필터</text>
+      <rect x="56" y="90" width="40" height="12" rx="2" fill="#fef3c7" stroke="#d97706"/>
+      <text x="76" y="99" text-anchor="middle" font-size="6.8" font-weight="800" fill="#92400e">DC 저장</text>
+      <text x="76" y="112" text-anchor="middle" font-size="7" font-weight="800" fill="#dc2626">Vo = Vs + Vc (Sag 보상)</text>
+
+      <rect x="150" y="4" width="140" height="112" rx="4" fill="#ecfdf5" stroke="#6ee7b7"/>
+      <text x="220" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#065f46">② SVC (FC-TCR)</text>
+      <line x1="158" y1="28" x2="282" y2="28" stroke="#1e293b" stroke-width="1.8"/>
+      <g stroke="#1e293b" stroke-width="1.4" fill="none">
+        <line x1="180" y1="28" x2="180" y2="50"/><line x1="172" y1="50" x2="188" y2="50"/><line x1="172" y1="54" x2="188" y2="54"/><line x1="180" y1="54" x2="180" y2="80"/>
+        <line x1="220" y1="28" x2="220" y2="40"/><polygon points="214,40 226,40 220,48" fill="#1e293b"/><polygon points="214,56 226,56 220,48" fill="none"/><line x1="220" y1="56" x2="220" y2="60"/>
+        <path d="M220,60 q6,3 0,6 q6,3 0,6 q6,3 0,6"/><line x1="220" y1="78" x2="220" y2="80"/>
+        <line x1="262" y1="28" x2="262" y2="44"/><rect x="254" y="44" width="16" height="24" fill="#fef3c7"/><line x1="262" y1="68" x2="262" y2="80"/>
+      </g>
+      <line x1="170" y1="80" x2="272" y2="80" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="180" y="92" text-anchor="middle" font-size="7" font-weight="800" fill="#1d4ed8">FC(진상)</text>
+      <text x="220" y="92" text-anchor="middle" font-size="7" font-weight="800" fill="#059669">TCR(위상제어)</text>
+      <text x="262" y="92" text-anchor="middle" font-size="7" font-weight="800" fill="#b45309">변동부하</text>
+      <text x="220" y="108" text-anchor="middle" font-size="7" font-weight="800" fill="#dc2626">QL + QR = 일정 → Qs ≈ 0</text>
+
+      <rect x="294" y="4" width="136" height="112" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="362" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#991b1b">③ SVG (=STATCOM)</text>
+      <line x1="302" y1="28" x2="422" y2="28" stroke="#1e293b" stroke-width="1.8"/>
+      <line x1="362" y1="28" x2="362" y2="38" stroke="#1e293b" stroke-width="1.4"/>
+      <circle cx="362" cy="44" r="6" fill="none" stroke="#1e293b" stroke-width="1.3"/><circle cx="362" cy="52" r="6" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+      <rect x="334" y="62" width="56" height="22" rx="2" fill="#fff" stroke="#dc2626" stroke-width="1.4"/>
+      <text x="362" y="76" text-anchor="middle" font-size="7" font-weight="800">자려식 인버터</text>
+      <g stroke="#1e293b" stroke-width="1.4"><line x1="354" y1="84" x2="354" y2="92"/><line x1="346" y1="92" x2="362" y2="92"/><line x1="346" y1="96" x2="362" y2="96"/></g>
+      <text x="380" y="96" font-size="7" font-weight="800">C</text>
+      <text x="362" y="108" text-anchor="middle" font-size="7" font-weight="800" fill="#991b1b">Er≷Es → 진상·지상 연속</text>
+    </svg>`,
+
+  // 45. 순시전압강하 기기 내성 및 플리커 시감도 곡선 (SUBJ02 T7)
+  svg_sag_flicker_visibility: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="210" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="111" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e293b">기기별 Sag 민감도 (저하율·지속시간)</text>
+      <g font-size="7" font-weight="800">
+        <text x="12" y="34">VVVF</text><rect x="62" y="27" width="30" height="9" fill="#dc2626"/><text x="96" y="34" fill="#991b1b">15% · 10ms</text>
+        <text x="12" y="50">HID 램프</text><rect x="62" y="43" width="30" height="9" fill="#d97706"/><text x="96" y="50" fill="#92400e">15% · 50ms (재점등 6~10분)</text>
+        <text x="12" y="66">PC·OA</text><rect x="62" y="59" width="60" height="9" fill="#2563eb"/><text x="126" y="66" fill="#1e3a8a">30% · 50ms</text>
+        <text x="12" y="82">계전기</text><rect x="62" y="75" width="60" height="9" fill="#7c3aed"/><text x="126" y="82" fill="#6d28d9">30% · 20ms</text>
+        <text x="12" y="98">전자접촉기</text><rect x="62" y="91" width="100" height="9" fill="#059669"/><text x="166" y="98" fill="#065f46">50% · 10ms</text>
+      </g>
+      <text x="111" y="112" text-anchor="middle" font-size="7" font-weight="700" fill="#475569">반도체 장비다운 1위: EMO·MC 47% (리비히 법칙)</text>
+
+      <rect x="222" y="4" width="208" height="112" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="326" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#92400e">플리커 시감도계수 aₓ (10Hz 최대)</text>
+      <line x1="244" y1="96" x2="420" y2="96" stroke="#1e293b" stroke-width="1.4"/>
+      <line x1="244" y1="96" x2="244" y2="24" stroke="#1e293b" stroke-width="1.4"/>
+      <path d="M248,92 Q300,88 330,60 Q352,28 372,28 Q392,28 404,60 Q412,80 418,90" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+      <line x1="372" y1="28" x2="372" y2="96" stroke="#dc2626" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="372" y="24" text-anchor="middle" font-size="7.2" font-weight="800" fill="#dc2626">1.0</text>
+      <g font-size="6.8" font-weight="700" fill="#475569"><text x="246" y="106">0.1</text><text x="300" y="106">1</text><text x="366" y="106">10</text><text x="404" y="106">20Hz</text></g>
+      <text x="290" y="44" text-anchor="middle" font-size="7" font-weight="800" fill="#1e3a8a">ΔV10 = √Σ(aₓ·ΔVn)²</text>
+      <text x="290" y="58" text-anchor="middle" font-size="7" font-weight="700">실측 ≤ 0.45%V(1h 평균)</text>
+      <text x="290" y="70" text-anchor="middle" font-size="7" font-weight="700">예측 ≤ 2.5%</text>
+      <text x="326" y="114" text-anchor="middle" font-size="6.8" font-weight="700" fill="#b45309">※ 현행 IEC 61000-4-15: Pst·Plt 병기</text>
+    </svg>`,
+
+  // 46. 뇌임펄스 표준파형 및 154kV 절연협조 (SUBJ02 T7)
+  svg_impulse_bil_coord: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="200" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="106" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e293b">표준 충격전압 1.2×50μs</text>
+      <line x1="24" y1="96" x2="198" y2="96" stroke="#1e293b" stroke-width="1.4"/><line x1="24" y1="96" x2="24" y2="22" stroke="#1e293b" stroke-width="1.4"/>
+      <path d="M28,96 Q40,30 50,28 Q80,34 110,62 Q150,84 196,90" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+      <line x1="24" y1="28" x2="50" y2="28" stroke="#94a3b8" stroke-dasharray="2,2"/>
+      <line x1="24" y1="62" x2="110" y2="62" stroke="#94a3b8" stroke-dasharray="2,2"/>
+      <line x1="110" y1="62" x2="110" y2="96" stroke="#94a3b8" stroke-dasharray="2,2"/>
+      <text x="14" y="31" font-size="6.8" font-weight="700">100</text><text x="14" y="65" font-size="6.8" font-weight="700">50</text>
+      <text x="44" y="108" font-size="7" font-weight="800" fill="#1d4ed8">T1=1.2μs±30%</text>
+      <text x="112" y="108" font-size="7" font-weight="800" fill="#1d4ed8">T2=50μs±20%</text>
+      <text x="140" y="44" text-anchor="middle" font-size="7" font-weight="700" fill="#475569">전류: 8×20μs</text>
+      <text x="140" y="56" text-anchor="middle" font-size="6.8" font-weight="700" fill="#475569">(T1=1.67T, 30~90%)</text>
+
+      <rect x="212" y="4" width="218" height="112" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="321" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e3a8a">154kV 절연협조 (BIL 서열)</text>
+      <line x1="226" y1="100" x2="424" y2="100" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="232" y="76" width="28" height="24" fill="#059669"/><rect x="270" y="52" width="28" height="48" fill="#2563eb"/>
+      <rect x="308" y="47" width="28" height="53" fill="#60a5fa"/><rect x="346" y="43" width="28" height="57" fill="#93c5fd"/><rect x="384" y="41" width="28" height="59" fill="#bfdbfe" stroke="#93c5fd"/>
+      <line x1="226" y1="52" x2="424" y2="52" stroke="#dc2626" stroke-dasharray="3,2"/>
+      <g font-size="7" font-weight="800" text-anchor="middle">
+        <text x="246" y="72">375</text><text x="284" y="48">750</text><text x="322" y="43">825</text><text x="360" y="39">900</text><text x="398" y="37">920</text>
+      </g>
+      <g font-size="6.6" font-weight="700" text-anchor="middle" fill="#0f172a">
+        <text x="246" y="109">피뢰기</text><text x="284" y="109">변압기</text><text x="322" y="109">부싱</text><text x="360" y="109">결합C</text><text x="398" y="109">애자</text>
+      </g>
+      <text x="321" y="30" text-anchor="middle" font-size="7" font-weight="800" fill="#dc2626">LA 제한전압 ≤ BIL×0.8 / 기타 ≥ BIL×1.1</text>
+    </svg>`,
+
+  // 47. 통신선 유도장해 (정전·전자유도) 및 차폐선 효과 (SUBJ02 T8)
+  svg_induction_shield_model: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="4" width="136" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="74" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e293b">① 정전유도</text>
+      <g fill="#fff" stroke="#1e293b" stroke-width="1.4"><circle cx="30" cy="34" r="6"/><circle cx="56" cy="34" r="6"/><circle cx="82" cy="34" r="6"/></g>
+      <text x="30" y="37" text-anchor="middle" font-size="6.6" font-weight="800">a</text><text x="56" y="37" text-anchor="middle" font-size="6.6" font-weight="800">b</text><text x="82" y="37" text-anchor="middle" font-size="6.6" font-weight="800">c</text>
+      <g stroke="#2563eb" stroke-width="1.1" stroke-dasharray="2,2"><line x1="30" y1="40" x2="110" y2="66"/><line x1="56" y1="40" x2="110" y2="66"/><line x1="82" y1="40" x2="110" y2="66"/></g>
+      <circle cx="114" cy="68" r="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+      <line x1="114" y1="73" x2="114" y2="88" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="2,2"/>
+      <line x1="106" y1="88" x2="122" y2="88" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="56" y="62" font-size="6.8" font-weight="800" fill="#1d4ed8">Ca Cb Cc</text><text x="120" y="84" font-size="6.8" font-weight="800">Cs</text>
+      <text x="74" y="100" text-anchor="middle" font-size="6.8" font-weight="800" fill="#dc2626">C 불평형 · 상시 · f,l 무관</text>
+      <text x="74" y="111" text-anchor="middle" font-size="6.8" font-weight="700">대책: 연가·차폐(편단)·이격</text>
+
+      <rect x="146" y="4" width="136" height="112" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="214" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#92400e">② 전자유도</text>
+      <line x1="156" y1="34" x2="274" y2="34" stroke="#1e293b" stroke-width="2"/>
+      <text x="214" y="29" text-anchor="middle" font-size="6.8" font-weight="800" fill="#dc2626">지락 시 3I₀ (대지귀로)</text>
+      <ellipse cx="214" cy="50" rx="44" ry="10" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="268" y="54" font-size="7" font-weight="800" fill="#b45309">M</text>
+      <line x1="156" y1="66" x2="274" y2="66" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="214" y="78" text-anchor="middle" font-size="7" font-weight="800" fill="#1d4ed8">통신선 Em = -jωMl(3I₀)</text>
+      <text x="214" y="96" text-anchor="middle" font-size="6.8" font-weight="800" fill="#dc2626">ω · l · M · 3I₀ 비례</text>
+      <text x="214" y="108" text-anchor="middle" font-size="6.8" font-weight="700">직접접지 &gt; 저항 &gt; 비접지 &gt; 소호L</text>
+
+      <rect x="286" y="4" width="144" height="112" rx="4" fill="#ecfdf5" stroke="#6ee7b7"/>
+      <text x="358" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#065f46">③ 차폐선 (양단접지)</text>
+      <line x1="296" y1="32" x2="420" y2="32" stroke="#1e293b" stroke-width="2"/><text x="300" y="28" font-size="6.8" font-weight="800">①전력선 3I₀</text>
+      <line x1="296" y1="50" x2="420" y2="50" stroke="#059669" stroke-width="1.8"/><text x="300" y="46" font-size="6.8" font-weight="800" fill="#065f46">Ⓢ차폐선 Is</text>
+      <line x1="296" y1="50" x2="296" y2="58" stroke="#059669" stroke-width="1.3"/><line x1="420" y1="50" x2="420" y2="58" stroke="#059669" stroke-width="1.3"/>
+      <line x1="296" y1="68" x2="420" y2="68" stroke="#2563eb" stroke-width="1.8"/><text x="300" y="64" font-size="6.8" font-weight="800" fill="#1d4ed8">②통신선 V₂</text>
+      <text x="358" y="84" text-anchor="middle" font-size="7" font-weight="800" fill="#0f172a">λ = |1 - Z1S·Z2S / (ZS·Z12)|</text>
+      <text x="358" y="98" text-anchor="middle" font-size="6.8" font-weight="700">전력선 근접 · 저저항 선 유리</text>
+      <text x="358" y="110" text-anchor="middle" font-size="6.8" font-weight="800" fill="#059669">유도전압 최대 40% 경감</text>
+    </svg>`,
+
+  // 48. EMC 체계 및 Normal / Common Mode 노이즈 (SUBJ02 T8)
+  svg_emc_noise_modes: `
+    <svg viewBox="4 2 428 118" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="arrEmc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#dc2626"/></marker></defs>
+      <rect x="6" y="4" width="132" height="112" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="72" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e3a8a">EMC = EMI + EMS</text>
+      <rect x="44" y="24" width="56" height="18" rx="3" fill="#1d4ed8"/><text x="72" y="36" text-anchor="middle" font-size="7.6" font-weight="800" fill="#fff">EMC 적합성</text>
+      <line x1="72" y1="42" x2="38" y2="56" stroke="#1e293b"/><line x1="72" y1="42" x2="106" y2="56" stroke="#1e293b"/>
+      <rect x="12" y="56" width="54" height="18" rx="3" fill="#fee2e2" stroke="#dc2626"/><text x="39" y="68" text-anchor="middle" font-size="7.2" font-weight="800" fill="#991b1b">EMI 방출</text>
+      <rect x="78" y="56" width="54" height="18" rx="3" fill="#dcfce7" stroke="#059669"/><text x="105" y="68" text-anchor="middle" font-size="7.2" font-weight="800" fill="#065f46">EMS 내성</text>
+      <text x="39" y="86" text-anchor="middle" font-size="6.6" font-weight="700">방사·전도</text><text x="39" y="96" text-anchor="middle" font-size="6.6" font-weight="700">유도·용량성</text>
+      <text x="105" y="86" text-anchor="middle" font-size="6.6" font-weight="700">접지·차폐</text><text x="105" y="96" text-anchor="middle" font-size="6.6" font-weight="700">필터·NCT</text>
+      <text x="72" y="111" text-anchor="middle" font-size="6.6" font-weight="800" fill="#dc2626">침입: 입력37·전원32·출력25%</text>
+
+      <rect x="142" y="4" width="140" height="112" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="212" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1e293b">Normal Mode (선간)</text>
+      <rect x="152" y="40" width="26" height="40" rx="2" fill="#fef3c7" stroke="#d97706"/><text x="165" y="63" text-anchor="middle" font-size="6.6" font-weight="800">노이즈</text>
+      <rect x="246" y="40" width="26" height="40" rx="2" fill="#dbeafe" stroke="#1d4ed8"/><text x="259" y="63" text-anchor="middle" font-size="6.6" font-weight="800">기기</text>
+      <line x1="178" y1="46" x2="246" y2="46" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrEmc)"/>
+      <line x1="246" y1="74" x2="178" y2="74" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrEmc)"/>
+      <text x="212" y="92" text-anchor="middle" font-size="6.8" font-weight="800" fill="#991b1b">2선 역위상 · 10~30kHz</text>
+      <text x="212" y="106" text-anchor="middle" font-size="6.8" font-weight="700">대책: Twist Pair · 차동 C</text>
+
+      <rect x="286" y="4" width="144" height="112" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="358" y="16" text-anchor="middle" font-size="8.2" font-weight="800" fill="#991b1b">Common Mode (대지)</text>
+      <rect x="296" y="30" width="26" height="36" rx="2" fill="#fef3c7" stroke="#d97706"/>
+      <rect x="392" y="30" width="26" height="36" rx="2" fill="#dbeafe" stroke="#1d4ed8"/>
+      <line x1="322" y1="38" x2="392" y2="38" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrEmc)"/>
+      <line x1="322" y1="58" x2="392" y2="58" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrEmc)"/>
+      <line x1="296" y1="80" x2="418" y2="80" stroke="#475569" stroke-width="2"/><text x="358" y="78" text-anchor="middle" font-size="6.6" font-weight="700">GND</text>
+      <path d="M405,66 L405,80 M309,80 L309,66" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="2,2"/>
+      <text x="358" y="92" text-anchor="middle" font-size="6.8" font-weight="800" fill="#991b1b">동위상 · 기생C 대지귀환</text>
+      <text x="358" y="104" text-anchor="middle" font-size="6.8" font-weight="700">30kHz~10MHz</text>
+      <text x="358" y="113" text-anchor="middle" font-size="6.6" font-weight="700">대책: CM초크 · NCT · 1점접지</text>
     </svg>`
 };

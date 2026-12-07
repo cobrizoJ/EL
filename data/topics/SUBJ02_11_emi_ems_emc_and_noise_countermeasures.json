@@ -1,0 +1,108 @@
+{
+  "topic_id": "SUBJ02_11_emi_ems_emc_and_noise_countermeasures",
+  "subject_code": "SUBJ02",
+  "subject_name": "고조파 및 전기품질",
+  "number": "11",
+  "slug": "emi_ems_emc_and_noise_countermeasures",
+  "title": "전자파 장해(EMI·EMS·EMC), 노이즈 침입모드(Normal/Common), NCT 및 EMC 시험",
+  "source_file": "G:/좋은씨앗/강의자료/25년 상반기 강의자료/2품질_02전력품질(기본이해 및 정리)rev8.pdf",
+  "source_pages": "pp. 123~154",
+  "study_plans": {
+    "light_60": { "total_minutes": 60, "learn_minutes": 25, "solve_minutes": 25, "review_minutes": 10, "focus": "EMI/EMS/EMC 정의, 침입비율(입력선37·전원32·출력25·공중5%), Normal vs Common Mode, 기술기준 17조(3.5kV/m·83.3μT)" },
+    "standard_90": { "total_minutes": 90, "learn_minutes": 35, "solve_minutes": 40, "review_minutes": 15, "focus": "주파수 대역별 노이즈 대책(10k~30k~10M~30MHz), 정전차폐 vs 전자차폐, Noise Cut Transformer 비교표" },
+    "deep_120": { "total_minutes": 120, "learn_minutes": 45, "solve_minutes": 50, "review_minutes": 25, "focus": "130·129·128·107회 기출형 EMC 종합대책(EMI+EMS), 노이즈 침입모드별 보호대책, EMC 6대 시험·A~D등급 서술" }
+  },
+  "study_content": {
+    "summary_markdown": "### 1. 전자파 체계 (EMI · EMS · EMC)\n\n- **EMI (전자파 장해)**: 부수적 발생 전자파가 타 기기(또는 자체) 동작에 영향을 주는 장해 (전도성·방사성 Noise). *침입비율: 입력선 37%, 전원선 32%, 출력선 25%, 공중파 5%*.\n- **EMS (전자파 내성)**: 일정 수준의 전자파 장해에도 정상 작동하는 기기 내성.\n- **EMC (전자파 적합성/양립성)**: EMI와 EMS를 모두 포함해 전자환경에서 만족하게 기능하는 능력 ($\\text{EMC}=\\text{EMI}+\\text{EMS}$).\n\n### 2. 노이즈 분류 및 침입 모드 (Normal vs Common Mode)\n\n| 구분 | Normal Mode Noise (선간·차동·대칭) | Common Mode Noise (대지간·공통·비대칭) |\n| :--- | :--- | :--- |\n| **경로** | 선간 서로 다른 위상(전원전류와 동일 경로) | 두 선과 **대지(GND)** 사이에 **동일 위상**(기생C 귀환) |\n| **주파수** | **$10\\text{ kHz}\\sim30\\text{ kHz}$** 대역 주류 | **$30\\text{ kHz}\\sim10\\text{ MHz}$** 대역 주류 ($10\\sim30\\text{MHz}$: 어스인덕터 주의) |\n| **대책** | **Twist Pair선**, 차동모드 필터($C_L$), NCT | **코먼모드 초크(CM필터, $L_C+C_E$)**, **1점 접지**, **NCT** |\n\n### 3. 전자파 방지 대책 (EMI 발생·침입 억제 + EMS 내력 강화)\n\n- **발생 억제(EMI)**: 저노이즈 기기(전력변환), 정전기 방지(도전성 바닥·습도·접지), 뇌서지 방지(피뢰침·SPD·독립/등전위 접지).\n- **침입 억제**: ① **Twist Pair** (선로 평형도↑ → Normal Mode 억제) ② **제어케이블 분리포설** ③ **Shield 접지**(정전: 편단 / 전자: 양단) ④ **보호기기 1점 접지** (복수 접지 시 외부 노이즈 유입 방지) ⑤ **차폐**: **정전차폐**(도전성 금속외함+접지) / **전자차폐**(고투자율 자성재료) ⑥ **라인필터(LPF)** · 제너다이오드.\n- **Noise Cut Transformer(NCT)**: 일반/1차차폐 변압기와 달리 **다중 정전차폐판 + 코일 분리** 구조로 1·2차 전도·정전·전자결합 차단 → **Common/Normal Mode 모두 제거**.\n\n### 4. 인체·환경 기준 및 EMC 시험\n\n- **전기설비기술기준 제17조(유도장해 방지)**: 교류 특고압 지표상 1m 전계 **$3.5\\text{ kV/m}$ 이하**, 자계 **$83.3\\,\\mu\\text{T}$ 이하** / 직류 지표면 전계 **$25\\text{ kV/m}$ 이하**, 자계 1m **$400{,}000\\,\\mu\\text{T}$ 이하** (ICNIRP 가이드라인 기반, SAR: 국제 $2\\text{ W/kg}$, 국내 $1.6\\text{ W/kg}$).\n- **EMC 시험(A~D등급)**: A(시험중·후 정상), B(시험중 일시저하 후 회복: ESD·과도현상·서지), C(일시손실 후 자체복구), D(위험·손상). 방사성 RF($80\\sim1000\\text{MHz}$, A등급), 전도성($0.15\\sim80\\text{MHz}$, A등급).",
+    "keywords": ["EMC = EMI(장해) + EMS(내성)", "침입비율: 입력37%·전원32%·출력25%·공중5%", "Normal Mode(선간,10~30kHz) vs Common Mode(대지간,30kHz~10MHz)", "1점 접지 · Twist Pair · 분리포설", "정전차폐(도전성 금속) vs 전자차폐(고투자율 자성체)", "NCT(다중차폐판 → Common+Normal 제거)", "기술기준 17조: 교류 3.5kV/m · 83.3μT", "EMC 시험: A(RF·전도)·B(ESD·과도·서지)·C·D"],
+    "formulas": [
+      { "title": "스위칭 노이즈 역기전력 및 주파수 대역별 노이즈 구분", "latex": "V_L = -L\\frac{di}{dt}, \\qquad 10\\sim30\\text{ kHz (Normal)} \\;\\rightarrow\\; 30\\text{ kHz}\\sim10\\text{ MHz (Common)}", "description": "전원 On/Off 스위칭 시 급격한 전류변화로 전원선 노이즈 전파" }
+    ],
+    "mermaid": "flowchart TD\n    A[\"EMC (전자파 적합성)\"] --> B[\"EMI (장해 억제)\\n저노이즈 · SPD · 분리포설\"]\n    A --> C[\"EMS (내성 강화)\\n접지 · 차폐 · 필터 · NCT\"]\n    C --> D[\"Normal Mode (10~30kHz)\\nTwist Pair · 차동필터\"]\n    C --> E[\"Common Mode (30k~10MHz)\\nCM초크 · 1점접지 · NCT\"]"
+  },
+  "questions": [
+    {
+      "type": "10점 (1교시 단답형)",
+      "score": 10,
+      "question_number": "문 1",
+      "question_text": "디지털 보호계전기의 노이즈 침입 모드(Normal Mode와 Common Mode)를 비교 설명하고, 노이즈 보호대책(1점 접지·라인필터·NCT 등)을 기술하시오. ★ [107회, 100회, 90회]",
+      "blueprint": {
+        "target_pages": "1 Page 완결 (22줄)",
+        "flow": ["1. 개요(노이즈 침입경로)", "2. Normal vs Common Mode 비교표·도식", "3. 주파수 대역별 및 보호대책", "4. 결언"],
+        "must_draw": ["Normal Mode / Common Mode 및 NCT 구조도"]
+      },
+      "instructor_comment": "107회·100회 기출 문제입니다. Normal(선간, 10~30kHz)과 Common(대지간, 30kHz~10MHz, 기생C 귀환)의 차이, 복수접지 금지(1점접지), NCT의 다중차폐 구조를 간결하게 쓰세요.",
+      "exam_pages": [
+        {
+          "page_num": 1,
+          "rows": [
+            { "kind": "question", "c1": "[문 1]", "text": "디지털 보호계전기의 노이즈 침입 모드(Normal·Common) 및 보호대책을 설명하시오. (10점)" },
+            { "kind": "line", "c1": "[답]", "c2": "1.", "text": "**개요**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "노이즈 침입은 **입력선(37%)·전원선(32%)·출력선(25%)** 등 유선 전도성이 주류 → 전파 위상에 따라 **선간·대지간 모드**로 구분" },
+            { "kind": "visual", "indent": 2, "svg_id": "svg_pq_noise_nct", "side_notes": ["① **Normal**: 선간 반대위상($10\\sim30\\text{ kHz}$)", "② **Common**: 대지간 동일위상($30\\text{ kHz}\\sim10\\text{ MHz}$), 기생C 귀환"] },
+            { "kind": "line", "c1": "", "c2": "2.", "text": "**노이즈 침입 모드 비교 및 대책**", "bold": true },
+            { "kind": "table", "indent": 2, "headers": ["구분", "Normal Mode (선간·차동)", "Common Mode (대지간·공통)"], "rows": [["**전달 위상**", "• 두 선에 **서로 다른 위상**", "• 두 선과 GND 사이 **동일 위상**"], ["**주 대역**", "• $10\\text{ kHz}\\sim30\\text{ kHz}$", "• $30\\text{ kHz}\\sim10\\text{ MHz}$"], ["**보호 대책**", "• **Twist Pair** • 차동모드 필터($C_L$) • **NCT**", "• **CM초크 필터($L_C,C_E$)** • **1점 접지** • **NCT**"]] },
+            { "kind": "line", "c1": "", "c2": "3.", "text": "**디지털 계전기 추가 보호대책 및 결언**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**1점 접지**(복수접지 시 외부노이즈 유입 방지), 제어케이블 분리포설·**Shield 접지**, 금속외함 **정전·전자차폐**, **SPD** 설치로 오동작을 예방해야 함." },
+            { "kind": "end", "text": "- 끝 -", "grade": "A+" }
+          ]
+        }
+      ],
+      "model_answer_markdown": "시험지 양식(`exam_pages`) 기반 렌더링 적용"
+    },
+    {
+      "type": "25점 (2~4교시 서술형)",
+      "score": 25,
+      "question_number": "문 2",
+      "question_text": "건축물 및 수변전설비의 전자파 환경에 대하여 1) EMI·EMS·EMC의 정의 및 상호관계, 2) 전자파 침입경로 및 노이즈 침입모드, 3) 건축물 EMC 대책(접지·차폐·필터·Noise Cut Transformer), 4) EMC 시험 종류 및 판정기준을 설명하시오. ★ [130회, 129회, 128회, 118회, 107회]",
+      "blueprint": {
+        "target_pages": "3 Pages 완결 (66줄)",
+        "flow": ["1. 개요(EMI·EMS·EMC)", "2. 침입경로·전도/방사 및 노이즈 모드", "3. EMS·EMC 대책(접지·차폐·필터·NCT 비교표)", "4. EMC 시험 및 전기설비기술기준 제17조", "5. 결언"],
+        "must_draw": ["EMC=EMI+EMS 체계도 및 Normal/Common·NCT 구조"]
+      },
+      "instructor_comment": "2023년(130·129회)·2022년(128회) 연속 출제된 핵심 주제입니다. 일반변압기·1차차폐·NCT 3종 비교표와 EMC 시험 A~D등급(80~1000MHz 방사 / 0.15~80MHz 전도), 기술기준 17조(3.5kV/m, 83.3μT)까지 수록하면 만점 답안입니다.",
+      "exam_pages": [
+        {
+          "page_num": 1,
+          "rows": [
+            { "kind": "question", "c1": "[문 2]", "text": "EMI·EMS·EMC 상호관계, 노이즈 침입모드, 건축물 EMC 대책(접지·차폐·필터·NCT) 및 EMC 시험을 설명하시오. (25점)" },
+            { "kind": "line", "c1": "[답]", "c2": "1.", "text": "**개요 (EMI · EMS · EMC 체계 및 상호관계)**", "bold": true },
+            { "kind": "table", "indent": 2, "headers": ["용어", "정의 및 상호관계"], "rows": [["**EMI (전자파 장해)**", "• 기기에서 방출되는 전자파가 **자체·타 기기에 방해를 주는 정도** (전도성·방사성 Noise)"], ["**EMS (전자파 내성)**", "• 외부 전자파 장해에 대해 기기가 **정상 작동할 수 있는 내성(민감도)**"], ["**EMC (전자파 적합성)**", "• **EMI + EMS 양자를 통합**해 전자환경에서 만족하게 기능하는 능력 ($\\text{EMC}=\\text{EMI}+\\text{EMS}$)"]] },
+            { "kind": "line", "c1": "", "c2": "2.", "text": "**전자파 침입경로 및 노이즈 침입모드**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**침입경로**: 입력선($37\\%$)·전원선($32\\%$)·출력선($25\\%$)·공중파($5\\%$) → **전도성**과 **방사성** Noise 동시 대책 필수" },
+            { "kind": "visual", "indent": 2, "svg_id": "svg_pq_noise_nct", "side_notes": ["① **Normal Mode**($10\\sim30\\text{ kHz}$): 선간 반대위상 → Twist Pair·차동필터", "② **Common Mode**($30\\text{ kHz}\\sim10\\text{ MHz}$): 대지간 동일위상 → CM초크·1점접지·**NCT**"] }
+          ]
+        },
+        {
+          "page_num": 2,
+          "rows": [
+            { "kind": "line", "c1": "", "c2": "3.", "text": "**건축물 EMC(EMI 억제 + EMS 내력 강화) 대책**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**접지·분리**: 접지임피던스·저항 최소화, **보호대상 기기 1점 접지**, 전력/제어 분리포설, **Twist Pair**, Shield(정전: 편단 / 전자: 양단)" },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "**차폐·필터**: **정전차폐**(도전성 금속외함+접지), **전자차폐**(고투자율 자성재료), 전원 **라인필터(LPF)**·제너다이오드·SPD" },
+            { "kind": "table", "indent": 2, "headers": ["구분", "절연변압기(일반)", "1차 차폐 변압기", "노이즈 컷 변압기(NCT)"], "rows": [["**구조**", "1·2차 절연만 존재", "1·2차 간 1차 정전차폐판", "**다중 정전차폐판 + 코일 분리**"], ["**노이즈 차단**", "• Normal/Common 모두 통과", "• Normal 통과, Common 고주파 통과", "• **Common·Normal 모두 차단**"], ["**EMC 적합성**", "부적합", "엄밀히 부적합", "**최적의 EMC 대책용**"]] },
+            { "kind": "line", "c1": "", "c2": "4.", "text": "**전자파 적합성(EMC) 시험 및 전자계 인체 기준**", "bold": true },
+            { "kind": "table", "indent": 2, "headers": ["성능평가 등급", "판정 기준", "해당 시험 종류"], "rows": [["**A등급**", "시험 중·종료 후 **정상동작 유지**", "• **방사성 RF 내성**($80\\sim1000\\text{MHz}$), **전도성 내성**($0.15\\sim80\\text{MHz}$)"], ["**B등급**", "시험 중 일시저하 용인, **종료 후 회복**", "• **정전기 방전(ESD)**, **순시 과도현상**, **서지 내성**"], ["**C / D등급**", "C: 일시손실 후 자체복구 / D: 손상·위험", "• 전압강하·순간정전 내성 시험 등"]] }
+          ]
+        },
+        {
+          "page_num": 3,
+          "rows": [
+            { "kind": "line", "c1": "", "c2": "1)", "text": "**전기설비기술기준 제17조(유도장해 방지)**: 교류 특고압 지표상 1m 전계 **$3.5\\text{ kV/m}$↓**, 자계 **$83.3\\,\\mu\\text{T}$↓** / 직류 $25\\text{ kV/m}$↓, $400{,}000\\,\\mu\\text{T}$↓" },
+            { "kind": "line", "c1": "", "c2": "5.", "text": "**결언**", "bold": true },
+            { "kind": "line", "c1": "", "c2": "1)", "text": "건축물 EMC는 **EMI 발생·침입 억제(전력/제어 분리·차폐)** 와 **EMS 내력 강화(1점접지·라인필터·NCT)** 를 통합 적용해야 함." },
+            { "kind": "line", "c1": "", "c2": "2)", "text": "아울러 **EMC 시험(A/B등급)** 과 **전기설비기술기준 제17조(3.5kV/m·83.3μT)** 준수로 설비 신뢰성과 인체 안전을 동시 확보해야 함." },
+            { "kind": "end", "text": "- 끝 -", "grade": "A+" }
+          ]
+        }
+      ],
+      "model_answer_markdown": "시험지 양식(`exam_pages`) 기반 렌더링 적용"
+    }
+  ],
+  "video_refs": [
+    { "video_path": "G:/좋은씨앗/강의/25년 상반기 강의/(2품질 영상 미확인 - 파일 매칭 필요)", "timestamp": "2.7 전자파(전자기파) 장해 구간 (영상 확인 후 보완)", "instructor_tip": "EMI/EMS/EMC 관계, Normal vs Common Mode 노이즈, NCT 3종 비교표, EMC 시험 A~D등급은 최근 매년 출제되는 핵심 영역입니다." }
+  ],
+  "regulation_refs": [
+    { "code": "전기설비기술기준 제17조 (유도장해 방지) / ICNIRP", "title": "극저주파 전자계 인체·유도장해 제한 기준", "value": "교류 특고압 지표상 1m: 전계 3.5 kV/m 이하, 자계 83.3 μT 이하 / 직류: 전계 25 kV/m 이하, 자계 400,000 μT 이하", "description": "ICNIRP 가이드라인(교류 1988년 83.3μT, 직류 2009년 400,000μT; 국내 직류기준 2020년 도입). SAR 국내기준 1.6 W/kg(국제 2 W/kg)", "is_legacy_suspected": false },
+    { "code": "EMC 내성 시험 기준 (강의자료 p.148~150)", "title": "전자파 적합성(EMC) 시험 및 성능평가 등급", "value": "A등급(방사성 RF 80~1000MHz, 전도성 0.15~80MHz) / B등급(ESD·과도현상·서지)", "description": "IEC 61000-4 시리즈 기반 산업용 기기 내성 시험 체계", "is_legacy_suspected": false }
+  ]
+}
