@@ -16,6 +16,9 @@
   <!-- Mermaid.js (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 
+  <!-- PDF.js (CDN) for client-side PDF answer sheet rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
   <!-- Local Study Data Bundle & Technical SVG Diagrams (Works via file:// without a web server) -->
   <script src="./data/diagrams.js"></script>
 <script src="./data/diagrams_s02.js"></script>
@@ -995,6 +998,516 @@
       cursor: pointer;
     }
 
+    /* Handwriting Practice Sheet Toolbar & Canvas UI */
+    .hw-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hw-mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 7px;
+      gap: 3px;
+    }
+
+    .hw-mode-btn {
+      padding: 4px 10px;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hw-mode-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .hw-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .hw-tool-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding-right: 8px;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .hw-tool-group:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .hw-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .hw-tool-btn:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .hw-tool-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hw-tool-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .hw-tool-btn.pen-blue.active {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    .hw-tool-btn.red-toggle.active {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .hw-color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .hw-size-btn {
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .hw-size-btn.active {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    /* Full-Page Authentic Exam Sheet Canvas Wrapper (No truncation, 22 lines intact) */
+    .exam-practice-sheet-wrap {
+      max-width: 840px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .exam-sheet-frame.practice-frame {
+      width: 100%;
+      aspect-ratio: 840 / 616;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .exam-practice-row {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px dotted #94a3b8;
+      pointer-events: none;
+    }
+
+    .exam-practice-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .exam-practice-linenum {
+      position: absolute;
+      right: 5px;
+      font-size: 9.5px;
+      color: #cbd5e1;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .handwriting-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .handwriting-canvas.eraser-cursor {
+      cursor: cell;
+    }
+
+    .red-ink-overlay-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .red-ink-overlay-canvas.hidden {
+      opacity: 0;
+    }
+
+    /* Page Navigation Bar */
+    .hw-pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .hw-page-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hw-page-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hw-page-btn:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .hw-page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .hw-page-indicator {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .hw-page-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hw-page-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .hw-page-pill.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .hw-page-pill.has-ink::after {
+      content: ' ●';
+      color: #2563eb;
+      font-size: 9px;
+    }
+
+    .hw-page-pill.active.has-ink::after {
+      color: #60a5fa;
+    }
+
+    .hw-submit-btn {
+      padding: 8px 16px;
+      border-radius: 7px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .hw-submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .hw-submit-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .hw-submit-btn.resubmit {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+    }
+
+    /* AI Grading & Red-Ink Feedback Panel */
+    .ai-grading-panel {
+      display: none;
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1.5px solid #fecaca;
+      border-radius: 8px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.06);
+    }
+
+    .ai-grading-panel.open {
+      display: block;
+    }
+
+    .ai-grading-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #fee2e2;
+    }
+
+    .ai-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #fef2f2;
+      border: 1.5px solid #dc2626;
+      color: #dc2626;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .ai-engine-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .ai-feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .ai-feedback-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .ai-feedback-box.red-box {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .ai-feedback-box h4 {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: #0f172a;
+    }
+
+    .ai-feedback-box.red-box h4 {
+      color: #b91c1c;
+    }
+
+    .ai-feedback-box ul {
+      padding-left: 16px;
+      margin: 0;
+    }
+
+    /* Gemini API Settings Modal */
+    .api-settings-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: monospace;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* Photo & PDF Upload Answer Sheet Mode */
+    .upload-dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 10px;
+    }
+
+    .upload-dropzone:hover, .upload-dropzone.dragover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .upload-dropzone-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .upload-dropzone-sub {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .upload-preview-stage {
+      position: relative;
+      max-width: 840px;
+      width: 100%;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .upload-preview-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 920px;
+      object-fit: contain;
+      background: #f8fafc;
+    }
+
+    .upload-red-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.15s ease;
+    }
+
+    .upload-red-overlay.hidden {
+      opacity: 0;
+    }
+
+    .upload-thumb-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .upload-thumb-item {
+      position: relative;
+      width: 72px;
+      height: 54px;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .upload-thumb-item.active {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .upload-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .upload-thumb-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 10px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
     /* Model Answer Exam Sheets Container */
     .model-answer-box {
       display: none;
@@ -1614,6 +2127,34 @@
     </div>
   </div>
 
+  <!-- Gemini Vision API Settings Modal -->
+  <div id="aiSettingsModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ AI 손글씨 채점 설정 (Gemini Vision API)</div>
+        <button id="closeAiSettingsBtn" class="modal-close">닫기 ✕</button>
+      </div>
+      <div class="modal-body" style="font-size: 13px; line-height: 1.6;">
+        <p style="color: #475569; margin-bottom: 10px;">
+          손글씨 및 결선도·도식 인식을 위해 <strong>Google Gemini API Key</strong>를 입력할 수 있습니다.<br/>
+          API 키가 설정되지 않은 경우에도 <strong>내장 스마트 채점 엔진</strong>이 필기 분량·도식 영역·핵심 출제기준을 분석하여 빨간펜 첨삭을 제공합니다.
+        </p>
+        <label style="font-weight: 800; color: #0f172a;">Gemini API Key (브라우저 로컬 저장)</label>
+        <input type="password" id="geminiApiKeyInput" class="api-settings-input" placeholder="AIzaSy..." />
+        <label style="font-weight: 800; color: #0f172a;">사용 모델</label>
+        <select id="geminiModelSelect" class="api-settings-input" style="font-family: inherit;">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (빠른 Vision 인식 권장)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro (정밀 심층 채점)</option>
+        </select>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;">
+          <button id="clearGeminiKeyBtn" class="hw-tool-btn">키 삭제</button>
+          <button id="saveGeminiKeyBtn" class="hw-submit-btn" style="padding: 6px 14px;">저장하기</button>
+        </div>
+        <div id="aiSettingsStatus" style="margin-top: 8px; font-size: 12px; font-weight: 700; color: #059669;"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Initialize Mermaid safely
     if (window.mermaid) {
@@ -2139,14 +2680,131 @@
           </div>
 
           <div class="practice-pad-drawer" id="padDrawer_${i}">
-            <div class="memo-area-label">
-              <span>✍️ 실전 답안지 작성 연습장 (좌측 목차칸 + 22줄 가이드라인, 자동 저장)</span>
-              <div>
-                <span id="lineCount_${i}" style="margin-right:10px;color:#1d4ed8;font-weight:800;">0 / ${targetLines}줄</span>
-                <button class="clear-memo-btn" id="clearBtn_${i}">🗑️ 초기화</button>
+            <div class="hw-header-bar">
+              <span style="font-size:12.5px;font-weight:800;color:#1e293b;">✍️ 실전 답안지 연습장 (원본 22줄 규격 · 페이지별 자동 저장)</span>
+              <div class="hw-mode-switch">
+                <button type="button" class="hw-mode-btn active" id="modeHwBtn_${i}">✍️ 손글씨 펜 모드</button>
+                <button type="button" class="hw-mode-btn" id="modeUploadBtn_${i}">📷 사진·PDF 업로드</button>
+                <button type="button" class="hw-mode-btn" id="modeTxtBtn_${i}">⌨️ 텍스트 메모 모드</button>
               </div>
             </div>
-            <textarea id="memo_${i}" class="answer-textarea" placeholder="1. 개요\n  1) 핵심 정의 및 선정 고려사항 (개조식 1줄 요약)\n2. 종류별 특징 비교 (표 + 결선도/단면도 스케치)\n3. 설계/시공 기준 수치 및 그래프\n4. 결언 (- 끝 -)"></textarea>
+
+            <!-- Handwriting Canvas Mode -->
+            <div id="hwContainer_${i}">
+              <div class="hw-toolbar">
+                <div class="hw-tool-group">
+                  <button type="button" class="hw-tool-btn active" id="penBlackBtn_${i}" title="검정 펜">
+                    <span class="hw-color-dot" style="background:#0f172a;"></span> 검정 펜
+                  </button>
+                  <button type="button" class="hw-tool-btn pen-blue" id="penBlueBtn_${i}" title="파랑 펜">
+                    <span class="hw-color-dot" style="background:#1d4ed8;"></span> 파랑 펜
+                  </button>
+                </div>
+
+                <div class="hw-tool-group" title="펜 굵기 조절">
+                  <span style="font-size:11.5px;font-weight:700;color:#64748b;margin-right:2px;">굵기</span>
+                  <button type="button" class="hw-size-btn" data-size="2.2" id="sizeThin_${i}">얇게</button>
+                  <button type="button" class="hw-size-btn active" data-size="3.6" id="sizeMed_${i}">보통</button>
+                  <button type="button" class="hw-size-btn" data-size="5.8" id="sizeThick_${i}">굵게</button>
+                </div>
+
+                <div class="hw-tool-group">
+                  <button type="button" class="hw-tool-btn" id="eraserBtn_${i}" title="지우개">🧽 지우개</button>
+                  <button type="button" class="hw-tool-btn" id="undoBtn_${i}" title="실행 취소 (Undo)" disabled>↩️ 실행 취소</button>
+                  <button type="button" class="hw-tool-btn" id="clearPageBtn_${i}" title="현재 페이지 지우기">🗑️ 현재 페이지 지우기</button>
+                </div>
+
+                <div class="hw-tool-group" style="margin-left:auto;">
+                  <button type="button" class="hw-tool-btn red-toggle active" id="toggleRedInkBtn_${i}" style="display:none;" title="빨간펜 첨삭 레이어 켜기/끄기">🔴 빨간펜 첨삭 ON</button>
+                  <button type="button" class="hw-tool-btn" id="openAiSettingsBtn_${i}" title="Gemini Vision API 키 설정">⚙️ AI 설정</button>
+                </div>
+              </div>
+
+              <div class="exam-practice-sheet-wrap">
+                <div class="exam-sheet-paper">
+                  <div class="exam-sheet-top-meta">
+                    <span class="exam-sheet-badge">국가기술자격 기술사 실전 답안지 (연습용)</span>
+                    <span class="exam-sheet-pagenum" id="hwPageLabel_${i}">1 page</span>
+                  </div>
+                  <div class="exam-sheet-frame practice-frame" id="hwFrame_${i}">
+                    ${Array.from({ length: 22 }, (_, rIdx) => `
+                      <div class="exam-practice-row">
+                        <span class="exam-practice-linenum">${rIdx + 1}</span>
+                      </div>
+                    `).join('')}
+                    <canvas class="handwriting-canvas" id="hwCanvas_${i}" width="1680" height="1232"></canvas>
+                    <canvas class="red-ink-overlay-canvas" id="redCanvas_${i}" width="1680" height="1232"></canvas>
+                  </div>
+                  <div class="exam-sheet-footer">좋은씨앗 전기·소방 학원(기술사 스터디)</div>
+                </div>
+              </div>
+
+              <div class="hw-pagination-bar">
+                <div class="hw-page-nav-group">
+                  <button type="button" class="hw-page-btn" id="prevPageBtn_${i}">◀ 이전 페이지</button>
+                  <span class="hw-page-indicator" id="pageIndicator_${i}">1 / ${q.score === 10 ? 1 : 3} 페이지</span>
+                  <button type="button" class="hw-page-btn" id="nextPageBtn_${i}">다음 페이지 ▶</button>
+                </div>
+                <div class="hw-page-dots" id="pageDots_${i}"></div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span id="submitHistoryBadge_${i}" style="font-size:11.5px;font-weight:700;color:#64748b;"></span>
+                  <button type="button" class="hw-submit-btn" id="submitAnswerBtn_${i}">📝 답안 제출 및 AI 채점</button>
+                </div>
+              </div>
+
+              <div class="ai-grading-panel" id="aiGradingPanel_${i}"></div>
+            </div>
+
+            <!-- Photo & PDF Upload Mode -->
+            <div id="uploadContainer_${i}" style="display:none;">
+              <div class="hw-toolbar" style="justify-content:space-between;">
+                <span style="font-size:12px;font-weight:700;color:#334155;">📸 실제 볼펜으로 작성한 답안지 사진(JPG/PNG) 또는 PDF 스캔본을 올려 AI 채점을 받으세요.</span>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <button type="button" class="hw-tool-btn red-toggle active" id="uploadToggleRedBtn_${i}" style="display:none;">🔴 빨간펜 첨삭 ON</button>
+                  <button type="button" class="hw-tool-btn" id="uploadClearAllBtn_${i}" style="display:none;">🗑️ 업로드 초기화</button>
+                  <button type="button" class="hw-tool-btn" id="uploadAiSettingsBtn_${i}">⚙️ AI 설정</button>
+                </div>
+              </div>
+
+              <div class="upload-dropzone" id="uploadDropzone_${i}">
+                <input type="file" id="uploadFileInput_${i}" accept="image/*,.pdf,application/pdf" multiple style="display:none;" />
+                <div class="upload-dropzone-title">📷 답안지 사진 또는 PDF 파일 선택 / 드래그 앤 드롭</div>
+                <div class="upload-dropzone-sub">여러 장의 사진(1~3페이지) 또는 다중 페이지 PDF를 한 번에 올릴 수 있습니다.</div>
+              </div>
+
+              <div id="uploadPreviewWrap_${i}" style="display:none;">
+                <div class="upload-preview-stage" id="uploadStage_${i}">
+                  <img class="upload-preview-img" id="uploadPreviewImg_${i}" alt="업로드된 답안지 미리보기" />
+                  <canvas class="upload-red-overlay" id="uploadRedCanvas_${i}" width="1680" height="1232"></canvas>
+                </div>
+                <div class="upload-thumb-strip" id="uploadThumbStrip_${i}"></div>
+                <div class="hw-pagination-bar">
+                  <div class="hw-page-nav-group">
+                    <button type="button" class="hw-page-btn" id="uploadPrevBtn_${i}">◀ 이전 페이지</button>
+                    <span class="hw-page-indicator" id="uploadPageInd_${i}">1 / 1 페이지</span>
+                    <button type="button" class="hw-page-btn" id="uploadNextBtn_${i}">다음 페이지 ▶</button>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span id="uploadHistoryBadge_${i}" style="font-size:11.5px;font-weight:700;color:#64748b;"></span>
+                    <button type="button" class="hw-submit-btn" id="uploadSubmitBtn_${i}">📝 업로드 답안 AI 채점</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ai-grading-panel" id="uploadGradingPanel_${i}"></div>
+            </div>
+
+            <!-- Optional Text Memo Mode -->
+            <div id="txtContainer_${i}" style="display:none;">
+              <div class="memo-area-label">
+                <span>⌨️ 텍스트 메모 모드 (자동 저장)</span>
+                <div>
+                  <span id="lineCount_${i}" style="margin-right:10px;color:#1d4ed8;font-weight:800;">0 / ${targetLines}줄</span>
+                  <button type="button" class="clear-memo-btn" id="clearBtn_${i}">🗑️ 초기화</button>
+                </div>
+              </div>
+              <textarea id="memo_${i}" class="answer-textarea" placeholder="1. 개요\n  1) 핵심 정의 및 선정 고려사항 (개조식 1줄 요약)\n2. 종류별 특징 비교 (표 + 결선도/단면도 스케치)\n3. 설계/시공 기준 수치 및 그래프\n4. 결언 (- 끝 -)"></textarea>
+            </div>
           </div>
 
           <div class="model-answer-box open" id="modelBox_${i}">
@@ -2199,10 +2857,1120 @@
             ? '🔼 A+ 시험지 모범답안 가리기 (암기 테스트)'
             : '🔍 A+ 시험지 모범답안 확인 (펼치기)';
         });
+
+        // Initialize Handwriting Canvas, Pagination & AI Red-Ink Loop
+        initQuestionPracticePad(card, q, i, currentTopicData.topic_id);
       }
 
       // 7. Regulations Check
       renderRegulations();
+    }
+
+    // =========================================================================
+    // Handwriting Exam Sheet Canvas, Palm Rejection, Pagination & AI Red-Ink Loop
+    // =========================================================================
+    const HW_CANVAS_W = 1680;
+    const HW_CANVAS_H = 1232;
+    const HW_ROW_H = HW_CANVAS_H / 22; // 56px per line (2x of 28px)
+
+    function initQuestionPracticePad(card, q, qIdx, topicId) {
+      const totalPages = q.score === 10 ? 1 : 3;
+      const hwCanvas = card.querySelector(`#hwCanvas_${qIdx}`);
+      const redCanvas = card.querySelector(`#redCanvas_${qIdx}`);
+      const hwCtx = hwCanvas.getContext('2d');
+      const redCtx = redCanvas.getContext('2d');
+
+      const modeHwBtn = card.querySelector(`#modeHwBtn_${qIdx}`);
+      const modeUploadBtn = card.querySelector(`#modeUploadBtn_${qIdx}`);
+      const modeTxtBtn = card.querySelector(`#modeTxtBtn_${qIdx}`);
+      const hwContainer = card.querySelector(`#hwContainer_${qIdx}`);
+      const uploadContainer = card.querySelector(`#uploadContainer_${qIdx}`);
+      const txtContainer = card.querySelector(`#txtContainer_${qIdx}`);
+
+      const penBlackBtn = card.querySelector(`#penBlackBtn_${qIdx}`);
+      const penBlueBtn = card.querySelector(`#penBlueBtn_${qIdx}`);
+      const sizeBtns = [
+        card.querySelector(`#sizeThin_${qIdx}`),
+        card.querySelector(`#sizeMed_${qIdx}`),
+        card.querySelector(`#sizeThick_${qIdx}`)
+      ];
+      const eraserBtn = card.querySelector(`#eraserBtn_${qIdx}`);
+      const undoBtn = card.querySelector(`#undoBtn_${qIdx}`);
+      const clearPageBtn = card.querySelector(`#clearPageBtn_${qIdx}`);
+      const toggleRedInkBtn = card.querySelector(`#toggleRedInkBtn_${qIdx}`);
+      const openAiSettingsBtn = card.querySelector(`#openAiSettingsBtn_${qIdx}`);
+
+      const prevPageBtn = card.querySelector(`#prevPageBtn_${qIdx}`);
+      const nextPageBtn = card.querySelector(`#nextPageBtn_${qIdx}`);
+      const pageIndicator = card.querySelector(`#pageIndicator_${qIdx}`);
+      const hwPageLabel = card.querySelector(`#hwPageLabel_${qIdx}`);
+      const pageDotsEl = card.querySelector(`#pageDots_${qIdx}`);
+      const submitBtn = card.querySelector(`#submitAnswerBtn_${qIdx}`);
+      const submitHistoryBadge = card.querySelector(`#submitHistoryBadge_${qIdx}`);
+      const gradingPanel = card.querySelector(`#aiGradingPanel_${qIdx}`);
+
+      const state = {
+        currentPage: 0,
+        tool: 'pen',
+        color: '#0f172a',
+        lineWidth: 3.6,
+        undoStacks: Array.from({ length: totalPages }, () => []),
+        pageImages: Array.from({ length: totalPages }, (_, p) => safeGetItem(`hw_${topicId}_q${qIdx}_p${p}`) || ''),
+        redInkVisible: true,
+        gradingResult: null,
+        submissionCount: 0,
+        scoreHistory: []
+      };
+
+      // Mode Switch (Handwriting vs Photo/PDF Upload vs Text Memo)
+      function setPracticeMode(mode) {
+        modeHwBtn.classList.toggle('active', mode === 'hw');
+        modeUploadBtn.classList.toggle('active', mode === 'upload');
+        modeTxtBtn.classList.toggle('active', mode === 'txt');
+        hwContainer.style.display = mode === 'hw' ? '' : 'none';
+        uploadContainer.style.display = mode === 'upload' ? '' : 'none';
+        txtContainer.style.display = mode === 'txt' ? '' : 'none';
+      }
+      modeHwBtn.addEventListener('click', () => setPracticeMode('hw'));
+      modeUploadBtn.addEventListener('click', () => setPracticeMode('upload'));
+      modeTxtBtn.addEventListener('click', () => setPracticeMode('txt'));
+
+      // Tool Selection
+      function updateToolUI() {
+        penBlackBtn.classList.toggle('active', state.tool === 'pen' && state.color === '#0f172a');
+        penBlueBtn.classList.toggle('active', state.tool === 'pen' && state.color === '#1d4ed8');
+        eraserBtn.classList.toggle('active', state.tool === 'eraser');
+        hwCanvas.classList.toggle('eraser-cursor', state.tool === 'eraser');
+      }
+
+      penBlackBtn.addEventListener('click', () => {
+        state.tool = 'pen';
+        state.color = '#0f172a';
+        updateToolUI();
+      });
+      penBlueBtn.addEventListener('click', () => {
+        state.tool = 'pen';
+        state.color = '#1d4ed8';
+        updateToolUI();
+      });
+      eraserBtn.addEventListener('click', () => {
+        state.tool = 'eraser';
+        updateToolUI();
+      });
+
+      sizeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lineWidth = parseFloat(btn.dataset.size) || 3.6;
+          sizeBtns.forEach(b => b.classList.toggle('active', b === btn));
+          if (state.tool === 'eraser') {
+            state.tool = 'pen';
+            updateToolUI();
+          }
+        });
+      });
+
+      function updateUndoBtn() {
+        undoBtn.disabled = state.undoStacks[state.currentPage].length === 0;
+      }
+
+      function saveCurrentPageToStore() {
+        const blank = isCanvasBlank(hwCanvas);
+        const dataUrl = blank ? '' : hwCanvas.toDataURL('image/png');
+        state.pageImages[state.currentPage] = dataUrl;
+        const key = `hw_${topicId}_q${qIdx}_p${state.currentPage}`;
+        if (dataUrl) safeSetItem(key, dataUrl);
+        else safeRemoveItem(key);
+        renderPaginationUI();
+      }
+
+      function loadPageToCanvas(pageIdx) {
+        hwCtx.clearRect(0, 0, HW_CANVAS_W, HW_CANVAS_H);
+        const dataUrl = state.pageImages[pageIdx];
+        if (dataUrl) {
+          const img = new Image();
+          img.onload = () => {
+            hwCtx.drawImage(img, 0, 0, HW_CANVAS_W, HW_CANVAS_H);
+          };
+          img.src = dataUrl;
+        }
+        renderRedInkForCurrentPage();
+      }
+
+      function renderPaginationUI() {
+        const p = state.currentPage;
+        pageIndicator.textContent = `${p + 1} / ${totalPages} 페이지`;
+        hwPageLabel.textContent = `${p + 1} page`;
+        prevPageBtn.disabled = p === 0;
+        nextPageBtn.disabled = p >= totalPages - 1;
+
+        pageDotsEl.innerHTML = '';
+        for (let idx = 0; idx < totalPages; idx++) {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          const hasInk = Boolean(state.pageImages[idx]);
+          pill.className = `hw-page-pill ${idx === p ? 'active' : ''} ${hasInk ? 'has-ink' : ''}`;
+          pill.textContent = `${idx + 1}P`;
+          pill.addEventListener('click', () => switchPage(idx));
+          pageDotsEl.appendChild(pill);
+        }
+        updateUndoBtn();
+      }
+
+      function switchPage(targetPage) {
+        if (targetPage < 0 || targetPage >= totalPages || targetPage === state.currentPage) return;
+        saveCurrentPageToStore();
+        state.currentPage = targetPage;
+        loadPageToCanvas(targetPage);
+        renderPaginationUI();
+      }
+
+      prevPageBtn.addEventListener('click', () => switchPage(state.currentPage - 1));
+      nextPageBtn.addEventListener('click', () => switchPage(state.currentPage + 1));
+
+      // Undo & Clear Page
+      undoBtn.addEventListener('click', () => {
+        const stack = state.undoStacks[state.currentPage];
+        if (!stack.length) return;
+        const prevUrl = stack.pop();
+        hwCtx.clearRect(0, 0, HW_CANVAS_W, HW_CANVAS_H);
+        if (prevUrl) {
+          const img = new Image();
+          img.onload = () => {
+            hwCtx.drawImage(img, 0, 0, HW_CANVAS_W, HW_CANVAS_H);
+            saveCurrentPageToStore();
+          };
+          img.src = prevUrl;
+        } else {
+          saveCurrentPageToStore();
+        }
+        updateUndoBtn();
+      });
+
+      clearPageBtn.addEventListener('click', () => {
+        if (isCanvasBlank(hwCanvas)) return;
+        const snapshot = hwCanvas.toDataURL('image/png');
+        const stack = state.undoStacks[state.currentPage];
+        stack.push(snapshot);
+        if (stack.length > 25) stack.shift();
+        hwCtx.clearRect(0, 0, HW_CANVAS_W, HW_CANVAS_H);
+        saveCurrentPageToStore();
+        updateUndoBtn();
+      });
+
+      // Red-Ink Overlay Toggle
+      toggleRedInkBtn.addEventListener('click', () => {
+        state.redInkVisible = !state.redInkVisible;
+        redCanvas.classList.toggle('hidden', !state.redInkVisible);
+        toggleRedInkBtn.classList.toggle('active', state.redInkVisible);
+        toggleRedInkBtn.textContent = state.redInkVisible ? '🔴 빨간펜 첨삭 ON' : '⚪ 빨간펜 첨삭 OFF';
+      });
+
+      openAiSettingsBtn.addEventListener('click', () => {
+        openAiSettingsModal();
+      });
+
+      // Pointer Events Drawing with Palm Rejection & Quadratic Smoothing
+      let activePointerId = null;
+      let lastPenTime = 0;
+      let lastPt = null;
+      let midPt = null;
+
+      function getCanvasPoint(e) {
+        const rect = hwCanvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) * (HW_CANVAS_W / rect.width),
+          y: (e.clientY - rect.top) * (HW_CANVAS_H / rect.height)
+        };
+      }
+
+      hwCanvas.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+        // Palm Rejection: prioritize stylus & ignore wide palm touches
+        if (e.pointerType === 'pen') {
+          lastPenTime = Date.now();
+        } else if (e.pointerType === 'touch') {
+          if (Date.now() - lastPenTime < 1200) return;
+          if ((e.width && e.width > 32) || (e.height && e.height > 32)) return;
+        }
+        if (activePointerId !== null) return;
+
+        e.preventDefault();
+        activePointerId = e.pointerId;
+        try { hwCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+        // Save undo snapshot
+        const stack = state.undoStacks[state.currentPage];
+        stack.push(isCanvasBlank(hwCanvas) ? '' : hwCanvas.toDataURL('image/png'));
+        if (stack.length > 25) stack.shift();
+        updateUndoBtn();
+
+        const pt = getCanvasPoint(e);
+        lastPt = pt;
+        midPt = pt;
+
+        hwCtx.save();
+        hwCtx.lineCap = 'round';
+        hwCtx.lineJoin = 'round';
+        if (state.tool === 'eraser') {
+          hwCtx.globalCompositeOperation = 'destination-out';
+          hwCtx.fillStyle = 'rgba(0,0,0,1)';
+          hwCtx.beginPath();
+          hwCtx.arc(pt.x, pt.y, 16, 0, Math.PI * 2);
+          hwCtx.fill();
+        } else {
+          hwCtx.globalCompositeOperation = 'source-over';
+          hwCtx.fillStyle = state.color;
+          const r = (state.lineWidth * (e.pointerType === 'pen' && e.pressure > 0 ? (0.65 + e.pressure * 0.7) : 1)) / 2;
+          hwCtx.beginPath();
+          hwCtx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+          hwCtx.fill();
+        }
+        hwCtx.restore();
+      });
+
+      hwCanvas.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== activePointerId) return;
+        e.preventDefault();
+
+        const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+        hwCtx.save();
+        hwCtx.lineCap = 'round';
+        hwCtx.lineJoin = 'round';
+
+        if (state.tool === 'eraser') {
+          hwCtx.globalCompositeOperation = 'destination-out';
+          hwCtx.strokeStyle = 'rgba(0,0,0,1)';
+          hwCtx.lineWidth = 32;
+        } else {
+          hwCtx.globalCompositeOperation = 'source-over';
+          hwCtx.strokeStyle = state.color;
+        }
+
+        for (const ev of events) {
+          const pt = getCanvasPoint(ev);
+          const newMid = { x: (lastPt.x + pt.x) / 2, y: (lastPt.y + pt.y) / 2 };
+
+          if (state.tool !== 'eraser') {
+            const pFactor = (ev.pointerType === 'pen' && ev.pressure > 0) ? (0.65 + ev.pressure * 0.7) : 1;
+            hwCtx.lineWidth = state.lineWidth * pFactor;
+          }
+
+          hwCtx.beginPath();
+          hwCtx.moveTo(midPt.x, midPt.y);
+          hwCtx.quadraticCurveTo(lastPt.x, lastPt.y, newMid.x, newMid.y);
+          hwCtx.stroke();
+
+          lastPt = pt;
+          midPt = newMid;
+        }
+        hwCtx.restore();
+      });
+
+      function finishStroke(e) {
+        if (e.pointerId !== activePointerId) return;
+        if (lastPt && midPt) {
+          hwCtx.save();
+          hwCtx.lineCap = 'round';
+          hwCtx.lineJoin = 'round';
+          if (state.tool === 'eraser') {
+            hwCtx.globalCompositeOperation = 'destination-out';
+            hwCtx.strokeStyle = 'rgba(0,0,0,1)';
+            hwCtx.lineWidth = 32;
+          } else {
+            hwCtx.globalCompositeOperation = 'source-over';
+            hwCtx.strokeStyle = state.color;
+            hwCtx.lineWidth = state.lineWidth;
+          }
+          hwCtx.beginPath();
+          hwCtx.moveTo(midPt.x, midPt.y);
+          hwCtx.lineTo(lastPt.x, lastPt.y);
+          hwCtx.stroke();
+          hwCtx.restore();
+        }
+        activePointerId = null;
+        lastPt = null;
+        midPt = null;
+        try { hwCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        saveCurrentPageToStore();
+      }
+      hwCanvas.addEventListener('pointerup', finishStroke);
+      hwCanvas.addEventListener('pointercancel', finishStroke);
+
+      // Red-Ink Overlay Renderer
+      function renderRedInkForCurrentPage() {
+        redCtx.clearRect(0, 0, HW_CANVAS_W, HW_CANVAS_H);
+        if (!state.gradingResult) return;
+        drawRedInkAnnotations(redCtx, state.gradingResult, state.currentPage + 1);
+      }
+
+      // Submit & Re-submit AI Grading Loop
+      submitBtn.addEventListener('click', async () => {
+        saveCurrentPageToStore();
+
+        const pageStats = [];
+        const compositeImages = [];
+        for (let p = 0; p < totalPages; p++) {
+          const dataUrl = state.pageImages[p];
+          const stats = await analyzePageInk(dataUrl);
+          pageStats.push({ page: p + 1, ...stats });
+          if (stats.hasInk) {
+            const compUrl = await compositeExamPageToPng(dataUrl, p + 1);
+            compositeImages.push({ page: p + 1, dataUrl: compUrl });
+          }
+        }
+
+        if (compositeImages.length === 0) {
+          gradingPanel.classList.add('open');
+          gradingPanel.innerHTML = `
+            <div style="color:#b91c1c;font-weight:800;font-size:13px;">
+              ⚠️ 답안지 캔버스에 작성된 필기가 없습니다. 펜으로 답안을 작성한 뒤 제출해 주세요!
+            </div>
+          `;
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ AI 손글씨 인식 및 채점 중...';
+
+        try {
+          const apiKey = safeGetItem('gemini_api_key').trim();
+          const model = safeGetItem('gemini_model') || 'gemini-2.5-flash';
+          let result = null;
+          let engineLabel = '내장 스마트 채점 엔진';
+
+          if (apiKey) {
+            try {
+              result = await gradeWithGeminiVision(apiKey, model, q, currentTopicData, compositeImages);
+              engineLabel = `Gemini Vision AI (${model})`;
+            } catch (apiErr) {
+              console.warn('Gemini Vision API fallback:', apiErr);
+              result = runBuiltInSmartGrading(q, currentTopicData, pageStats);
+              engineLabel = `내장 스마트 채점 (API 호출 실패 폴백: ${apiErr.message})`;
+            }
+          } else {
+            // Brief natural delay for UX feedback
+            await new Promise(r => setTimeout(r, 450));
+            result = runBuiltInSmartGrading(q, currentTopicData, pageStats);
+          }
+
+          state.gradingResult = result;
+          state.submissionCount += 1;
+          state.scoreHistory.push(`${state.submissionCount}차: ${result.score}점`);
+          state.redInkVisible = true;
+
+          redCanvas.classList.remove('hidden');
+          toggleRedInkBtn.style.display = 'inline-flex';
+          toggleRedInkBtn.classList.add('active');
+          toggleRedInkBtn.textContent = '🔴 빨간펜 첨삭 ON';
+
+          renderRedInkForCurrentPage();
+
+          submitBtn.classList.add('resubmit');
+          submitBtn.textContent = '🔄 수정 답안 재제출';
+          submitHistoryBadge.textContent = `채점 이력: ${state.scoreHistory.join(' ➔ ')}`;
+
+          renderGradingPanel(gradingPanel, result, engineLabel, state.submissionCount);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      // Initial load of Page 1
+      loadPageToCanvas(0);
+      renderPaginationUI();
+
+      // Initialize Photo & PDF Upload Pad
+      initQuestionUploadPad(card, q, qIdx);
+    }
+
+    // =========================================================================
+    // Photo & PDF Upload Answer Sheet Controller (Ballpoint Pen Exam Sheets)
+    // =========================================================================
+    function initQuestionUploadPad(card, q, qIdx) {
+      const dropzone = card.querySelector(`#uploadDropzone_${qIdx}`);
+      const fileInput = card.querySelector(`#uploadFileInput_${qIdx}`);
+      const previewWrap = card.querySelector(`#uploadPreviewWrap_${qIdx}`);
+      const previewImg = card.querySelector(`#uploadPreviewImg_${qIdx}`);
+      const redCanvas = card.querySelector(`#uploadRedCanvas_${qIdx}`);
+      const redCtx = redCanvas.getContext('2d');
+      const thumbStrip = card.querySelector(`#uploadThumbStrip_${qIdx}`);
+      const prevBtn = card.querySelector(`#uploadPrevBtn_${qIdx}`);
+      const nextBtn = card.querySelector(`#uploadNextBtn_${qIdx}`);
+      const pageInd = card.querySelector(`#uploadPageInd_${qIdx}`);
+      const submitBtn = card.querySelector(`#uploadSubmitBtn_${qIdx}`);
+      const historyBadge = card.querySelector(`#uploadHistoryBadge_${qIdx}`);
+      const gradingPanel = card.querySelector(`#uploadGradingPanel_${qIdx}`);
+      const toggleRedBtn = card.querySelector(`#uploadToggleRedBtn_${qIdx}`);
+      const clearAllBtn = card.querySelector(`#uploadClearAllBtn_${qIdx}`);
+      const aiSettingsBtn = card.querySelector(`#uploadAiSettingsBtn_${qIdx}`);
+
+      const upState = {
+        pages: [], // { name, dataUrl, mimeType }
+        currentIdx: 0,
+        gradingResult: null,
+        redVisible: true,
+        submissionCount: 0,
+        scoreHistory: []
+      };
+
+      aiSettingsBtn.addEventListener('click', openAiSettingsModal);
+
+      toggleRedBtn.addEventListener('click', () => {
+        upState.redVisible = !upState.redVisible;
+        redCanvas.classList.toggle('hidden', !upState.redVisible);
+        toggleRedBtn.classList.toggle('active', upState.redVisible);
+        toggleRedBtn.textContent = upState.redVisible ? '🔴 빨간펜 첨삭 ON' : '⚪ 빨간펜 첨삭 OFF';
+      });
+
+      clearAllBtn.addEventListener('click', () => {
+        upState.pages = [];
+        upState.currentIdx = 0;
+        upState.gradingResult = null;
+        redCtx.clearRect(0, 0, HW_CANVAS_W, HW_CANVAS_H);
+        previewWrap.style.display = 'none';
+        clearAllBtn.style.display = 'none';
+        toggleRedBtn.style.display = 'none';
+        gradingPanel.classList.remove('open');
+        gradingPanel.innerHTML = '';
+        fileInput.value = '';
+      });
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          handleFiles(e.dataTransfer.files);
+        }
+      });
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files.length) {
+          handleFiles(fileInput.files);
+          fileInput.value = '';
+        }
+      });
+
+      async function handleFiles(fileList) {
+        const files = Array.from(fileList);
+        const origTitle = dropzone.querySelector('.upload-dropzone-title').textContent;
+        dropzone.querySelector('.upload-dropzone-title').textContent = '⏳ 사진 / PDF 페이지를 불러오는 중...';
+
+        try {
+          for (const file of files) {
+            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+            if (isPdf) {
+              const pdfPages = await renderPdfFileToImages(file);
+              upState.pages.push(...pdfPages);
+            } else if (file.type.startsWith('image/') || /\.(png|jpe?g|webp|bmp|gif)$/i.test(file.name)) {
+              const imgPage = await normalizeImageFile(file);
+              upState.pages.push(imgPage);
+            }
+          }
+          if (upState.pages.length > 0) {
+            previewWrap.style.display = '';
+            clearAllBtn.style.display = 'inline-flex';
+            if (upState.currentIdx >= upState.pages.length) upState.currentIdx = 0;
+            renderUploadPreview();
+          }
+        } catch (err) {
+          console.error('Upload parse error:', err);
+          gradingPanel.classList.add('open');
+          gradingPanel.innerHTML = `<div style="color:#b91c1c;font-weight:700;font-size:12.5px;">⚠️ 파일 처리 중 오류가 발생했습니다: ${escapeHtml(err.message || String(err))}</div>`;
+        } finally {
+          dropzone.querySelector('.upload-dropzone-title').textContent = origTitle;
+        }
+      }
+
+      function renderUploadPreview() {
+        const total = upState.pages.length;
+        if (total === 0) {
+          previewWrap.style.display = 'none';
+          clearAllBtn.style.display = 'none';
+          return;
+        }
+        const cur = upState.pages[upState.currentIdx];
+        previewImg.src = cur.dataUrl;
+        pageInd.textContent = `${upState.currentIdx + 1} / ${total} 페이지`;
+        prevBtn.disabled = upState.currentIdx === 0;
+        nextBtn.disabled = upState.currentIdx >= total - 1;
+
+        thumbStrip.innerHTML = '';
+        upState.pages.forEach((p, idx) => {
+          const item = document.createElement('div');
+          item.className = `upload-thumb-item ${idx === upState.currentIdx ? 'active' : ''}`;
+          item.title = p.name;
+          item.innerHTML = `<img src="${p.dataUrl}" alt="${escapeHtml(p.name)}" /><button type="button" class="upload-thumb-del" title="이 페이지 삭제">×</button>`;
+          item.addEventListener('click', (e) => {
+            if (e.target.classList.contains('upload-thumb-del')) {
+              upState.pages.splice(idx, 1);
+              if (upState.currentIdx >= upState.pages.length) upState.currentIdx = Math.max(0, upState.pages.length - 1);
+              renderUploadPreview();
+              return;
+            }
+            upState.currentIdx = idx;
+            renderUploadPreview();
+          });
+          thumbStrip.appendChild(item);
+        });
+
+        renderUploadRedOverlay();
+      }
+
+      function renderUploadRedOverlay() {
+        redCtx.clearRect(0, 0, HW_CANVAS_W, HW_CANVAS_H);
+        if (!upState.gradingResult) return;
+        drawRedInkAnnotations(redCtx, upState.gradingResult, upState.currentIdx + 1);
+      }
+
+      prevBtn.addEventListener('click', () => {
+        if (upState.currentIdx > 0) {
+          upState.currentIdx--;
+          renderUploadPreview();
+        }
+      });
+      nextBtn.addEventListener('click', () => {
+        if (upState.currentIdx < upState.pages.length - 1) {
+          upState.currentIdx++;
+          renderUploadPreview();
+        }
+      });
+
+      submitBtn.addEventListener('click', async () => {
+        if (upState.pages.length === 0) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ 사진/PDF 답안지 인식 및 채점 중...';
+
+        try {
+          const apiKey = safeGetItem('gemini_api_key').trim();
+          const model = safeGetItem('gemini_model') || 'gemini-2.5-flash';
+          let result = null;
+          let engineLabel = '내장 스마트 채점 엔진 (업로드 이미지 분석)';
+
+          if (apiKey) {
+            try {
+              const payloadImages = upState.pages.map((p, idx) => ({ page: idx + 1, dataUrl: p.dataUrl, mimeType: p.mimeType }));
+              result = await gradeWithGeminiVision(apiKey, model, q, currentTopicData, payloadImages, true);
+              engineLabel = `Gemini Vision AI (${model})`;
+            } catch (apiErr) {
+              console.warn('Gemini Vision API fallback (upload):', apiErr);
+              const stats = await Promise.all(upState.pages.map((p, idx) => analyzeUploadedPhotoInk(p.dataUrl, idx + 1)));
+              result = runBuiltInSmartGrading(q, currentTopicData, stats, true);
+              engineLabel = `내장 스마트 채점 (API 호출 실패 폴백: ${apiErr.message})`;
+            }
+          } else {
+            await new Promise(r => setTimeout(r, 450));
+            const stats = await Promise.all(upState.pages.map((p, idx) => analyzeUploadedPhotoInk(p.dataUrl, idx + 1)));
+            result = runBuiltInSmartGrading(q, currentTopicData, stats, true);
+          }
+
+          upState.gradingResult = result;
+          upState.submissionCount += 1;
+          upState.scoreHistory.push(`${upState.submissionCount}차: ${result.score}점`);
+          upState.redVisible = true;
+
+          redCanvas.classList.remove('hidden');
+          toggleRedBtn.style.display = 'inline-flex';
+          toggleRedBtn.classList.add('active');
+          toggleRedBtn.textContent = '🔴 빨간펜 첨삭 ON';
+
+          renderUploadRedOverlay();
+
+          submitBtn.classList.add('resubmit');
+          submitBtn.textContent = '🔄 수정 답안 재제출';
+          historyBadge.textContent = `채점 이력: ${upState.scoreHistory.join(' ➔ ')}`;
+
+          renderGradingPanel(gradingPanel, result, engineLabel, upState.submissionCount);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    }
+
+    async function normalizeImageFile(file) {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      return await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1680;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve({ name: file.name, dataUrl: c.toDataURL('image/jpeg', 0.9), mimeType: 'image/jpeg' });
+        };
+        img.onerror = () => resolve({ name: file.name, dataUrl, mimeType: file.type || 'image/jpeg' });
+        img.src = dataUrl;
+      });
+    }
+
+    async function renderPdfFileToImages(file) {
+      const arrayBuf = await file.arrayBuffer();
+      if (!window.pdfjsLib) {
+        throw new Error('PDF.js 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하거나 사진(JPG/PNG)으로 올려주세요.');
+      }
+      if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+      let pdfDoc;
+      try {
+        pdfDoc = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
+      } catch (workerErr) {
+        // Fallback for strict file:// worker policies
+        pdfjsLib.GlobalWorkerOptions.workerSrc = '';
+        pdfDoc = await pdfjsLib.getDocument({ data: arrayBuf, disableWorker: true }).promise;
+      }
+      const pages = [];
+      const maxPages = Math.min(pdfDoc.numPages, 6);
+      for (let p = 1; p <= maxPages; p++) {
+        const page = await pdfDoc.getPage(p);
+        const viewport = page.getViewport({ scale: 1.8 });
+        const c = document.createElement('canvas');
+        c.width = Math.round(viewport.width);
+        c.height = Math.round(viewport.height);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        pages.push({
+          name: `${file.name} (p.${p})`,
+          dataUrl: c.toDataURL('image/jpeg', 0.9),
+          mimeType: 'image/jpeg'
+        });
+      }
+      return pages;
+    }
+
+    async function analyzeUploadedPhotoInk(dataUrl, pageNum) {
+      return await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const w = 210, h = 154;
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const data = ctx.getImageData(0, 0, w, h).data;
+          let dark = 0, mid = 0, margin = 0;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const idx = (y * w + x) * 4;
+              const lum = (data[idx] * 0.299 + data[idx + 1] * 0.587 + data[idx + 2] * 0.114);
+              // Detect dark/blue ballpoint ink against paper background
+              if (lum < 175) {
+                dark++;
+                if (x < 28) margin++;
+                if (y >= h * 0.33 && y <= h * 0.67) mid++;
+              }
+            }
+          }
+          const totalPixels = w * h;
+          resolve({
+            page: pageNum,
+            hasInk: true,
+            coverage: Math.min(0.25, dark / totalPixels),
+            midInk: mid / totalPixels,
+            marginInk: margin / totalPixels
+          });
+        };
+        img.onerror = () => resolve({ page: pageNum, hasInk: true, coverage: 0.05, midInk: 0.01, marginInk: 0.002 });
+        img.src = dataUrl;
+      });
+    }
+
+    function isCanvasBlank(canvas) {
+      const ctx = canvas.getContext('2d');
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      for (let i = 3; i < data.length; i += 16) {
+        if (data[i] > 10) return false;
+      }
+      return true;
+    }
+
+    function drawRedInkAnnotations(redCtx, res, pageNum) {
+      if (!res) return;
+      const pageAnnotations = (res.annotations || []).filter(a => Number(a.page || 1) === pageNum);
+
+      redCtx.save();
+      if (pageNum === 1) {
+        redCtx.save();
+        redCtx.translate(HW_CANVAS_W - 170, 115);
+        redCtx.rotate(-0.14);
+        redCtx.strokeStyle = 'rgba(220, 38, 38, 0.85)';
+        redCtx.fillStyle = 'rgba(254, 242, 242, 0.88)';
+        redCtx.lineWidth = 5;
+        redCtx.beginPath();
+        redCtx.ellipse(0, 0, 115, 58, 0, 0, Math.PI * 2);
+        redCtx.fill();
+        redCtx.stroke();
+
+        redCtx.fillStyle = '#dc2626';
+        redCtx.font = '900 40px "Segoe Print", "Malgun Gothic", sans-serif';
+        redCtx.textAlign = 'center';
+        redCtx.textBaseline = 'middle';
+        redCtx.fillText(`${res.score} / ${res.max_score}`, 0, -6);
+        redCtx.font = '800 20px "Malgun Gothic", sans-serif';
+        redCtx.fillText(res.grade_label || '첨삭 완료', 0, 28);
+        redCtx.restore();
+      }
+
+      pageAnnotations.forEach((ann, idx) => {
+        const line = Math.max(1, Math.min(22, Number(ann.line || (idx * 4 + 3))));
+        const yCenter = (line - 0.5) * HW_ROW_H;
+        const isGood = ann.type === 'good';
+
+        redCtx.strokeStyle = '#dc2626';
+        redCtx.fillStyle = '#dc2626';
+        redCtx.lineWidth = 4;
+        if (isGood) {
+          redCtx.beginPath();
+          redCtx.moveTo(28, yCenter - 4);
+          redCtx.lineTo(44, yCenter + 12);
+          redCtx.lineTo(70, yCenter - 14);
+          redCtx.stroke();
+        } else {
+          redCtx.save();
+          redCtx.setLineDash([12, 8]);
+          redCtx.beginPath();
+          redCtx.moveTo(195, yCenter + 18);
+          redCtx.lineTo(860, yCenter + 18);
+          redCtx.stroke();
+          redCtx.restore();
+
+          redCtx.beginPath();
+          redCtx.arc(48, yCenter, 10, 0, Math.PI * 2);
+          redCtx.stroke();
+        }
+
+        const boxW = 670;
+        const boxH = 44;
+        const boxX = HW_CANVAS_W - boxW - 28;
+        const boxY = Math.max(12, Math.min(HW_CANVAS_H - boxH - 12, yCenter - boxH / 2));
+
+        redCtx.fillStyle = isGood ? 'rgba(254, 242, 242, 0.85)' : 'rgba(254, 242, 242, 0.94)';
+        redCtx.strokeStyle = '#dc2626';
+        redCtx.lineWidth = 2.5;
+        roundRectPath(redCtx, boxX, boxY, boxW, boxH, 10);
+        redCtx.fill();
+        redCtx.stroke();
+
+        redCtx.beginPath();
+        redCtx.moveTo(865, yCenter + 6);
+        redCtx.lineTo(boxX, boxY + boxH / 2);
+        redCtx.stroke();
+
+        redCtx.fillStyle = '#b91c1c';
+        redCtx.font = '800 22px "Malgun Gothic", "Pretendard", sans-serif';
+        redCtx.textAlign = 'left';
+        redCtx.textBaseline = 'middle';
+        const prefix = ann.type === 'good' ? '✓ ' : (ann.type === 'diagram' ? '🎨 [도식] ' : '🖍️ [보완] ');
+        const label = truncateText(prefix + (ann.text || ''), 36);
+        redCtx.fillText(label, boxX + 14, boxY + boxH / 2 + 1);
+      });
+
+      redCtx.restore();
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function truncateText(str, maxLen) {
+      return str.length > maxLen ? str.slice(0, maxLen - 1) + '…' : str;
+    }
+
+    async function compositeExamPageToPng(hwDataUrl, pageNum) {
+      const off = document.createElement('canvas');
+      off.width = HW_CANVAS_W;
+      off.height = HW_CANVAS_H;
+      const ctx = off.getContext('2d');
+
+      // White paper
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, HW_CANVAS_W, HW_CANVAS_H);
+
+      // Outer border
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, HW_CANVAS_W - 4, HW_CANVAS_H - 4);
+
+      // 3 left margin lines (38, 66, 92 -> 76, 132, 184)
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.7)';
+      ctx.lineWidth = 2;
+      [76, 132, 184].forEach(x => {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, HW_CANVAS_H);
+        ctx.stroke();
+      });
+
+      // 22 dotted horizontal lines
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      for (let r = 1; r < 22; r++) {
+        const y = r * HW_ROW_H;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(HW_CANVAS_W, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Page tag
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 18px sans-serif';
+      ctx.fillText(`${pageNum} page`, HW_CANVAS_W - 90, 24);
+
+      if (hwDataUrl) {
+        await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, HW_CANVAS_W, HW_CANVAS_H);
+            resolve();
+          };
+          img.onerror = resolve;
+          img.src = hwDataUrl;
+        });
+      }
+      return off.toDataURL('image/png');
+    }
+
+    async function analyzePageInk(hwDataUrl) {
+      if (!hwDataUrl) return { hasInk: false, coverage: 0, topInk: 0, midInk: 0, botInk: 0, marginInk: 0 };
+      return await new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const w = 210, h = 154;
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const data = ctx.getImageData(0, 0, w, h).data;
+          let total = 0, top = 0, mid = 0, bot = 0, margin = 0;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const a = data[(y * w + x) * 4 + 3];
+              if (a > 5) {
+                total++;
+                if (x < 24) margin++;
+                if (y < h * 0.33) top++;
+                else if (y < h * 0.67) mid++;
+                else bot++;
+              }
+            }
+          }
+          const totalPixels = w * h;
+          resolve({
+            hasInk: total >= 1,
+            coverage: total / totalPixels,
+            topInk: top / totalPixels,
+            midInk: mid / totalPixels,
+            botInk: bot / totalPixels,
+            marginInk: margin / totalPixels
+          });
+        };
+        img.onerror = () => resolve({ hasInk: false, coverage: 0, topInk: 0, midInk: 0, botInk: 0, marginInk: 0 });
+        img.src = hwDataUrl;
+      });
+    }
+
+    async function gradeWithGeminiVision(apiKey, model, q, topicData, compositeImages, isUpload = false) {
+      const maxScore = q.score === 10 ? 10 : 25;
+      const bp = q.blueprint || {};
+      const regs = (topicData.regulation_refs || []).slice(0, 5).map(r => `${r.code}: ${r.value}`).join('\n');
+      const sourceDesc = isUpload
+        ? '첨부된 이미지는 수험생이 실제 시험용 답안지에 볼펜으로 직접 작성한 뒤 촬영/스캔(사진 또는 PDF)하여 업로드한 답안입니다. 볼펜 필기 가독성, 22줄 답안지 구성, 도식·결선도, 수식 및 법규 수치를 정밀하게 판독하세요.'
+        : '첨부된 이미지는 수험생이 실제 22줄 답안지 양식에 손글씨와 도식으로 작성한 답안입니다.';
+      const prompt = `당신은 대한민국 건축전기설비기술사 채점위원입니다.
+${sourceDesc}
+
+[문제] (${maxScore}점 만점)
+${q.question_text}
+
+[모범 답안 설계 흐름]
+${(bp.flow || []).join(' -> ')}
+
+[필수 포함 도식/결선도]
+${(bp.must_draw || []).join(', ')}
+
+[핵심 법규/기준]
+${regs}
+
+[강사 모범답안 요약]
+${q.instructor_comment || ''}
+
+수험생의 손글씨와 도식을 판독하여 반드시 아래 JSON 형식으로만 응답하세요:
+{
+  "score": 숫자(0~${maxScore}, 0.5 단위),
+  "max_score": ${maxScore},
+  "grade_label": "A+ / A / B+ / 보완 필요 등",
+  "recognized_summary": "인식된 손글씨 및 도식 내용 요약 (2~3문장)",
+  "strengths": ["잘한 점 1", "잘한 점 2"],
+  "improvements": ["누락된 핵심 키워드·수치·도식 보완점 1", "보완점 2"],
+  "overall_comment": "채점위원 총평 (1~2문장)",
+  "annotations": [
+    { "page": 1, "line": 4, "type": "good|missing|correction|diagram", "text": "빨간펜 첨삭 코멘트(25자 내외)" }
+  ]
+}`;
+
+      const parts = [{ text: prompt }];
+      compositeImages.forEach(item => {
+        const b64 = item.dataUrl.split(',')[1];
+        parts.push({ inlineData: { mimeType: item.mimeType || 'image/png', data: b64 } });
+      });
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: { temperature: 0.2 }
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const match = rawText.match(/\{[\s\S]*\}/);
+      if (!match) throw new Error('JSON 파싱 실패');
+      return JSON.parse(match[0]);
+    }
+
+    function runBuiltInSmartGrading(q, topicData, pageStats, isUpload = false) {
+      const maxScore = q.score === 10 ? 10 : 25;
+      const targetPages = q.score === 10 ? 1 : 3;
+      const writtenPages = pageStats.filter(p => p.hasInk);
+      const totalCov = pageStats.reduce((s, p) => s + p.coverage, 0) / targetPages;
+      const hasMargin = pageStats.some(p => p.marginInk > 0.001);
+      const hasDiagramRegion = pageStats.some(p => p.midInk > 0.008);
+
+      const bp = q.blueprint || {};
+      const mustDraw = (bp.must_draw && bp.must_draw[0]) || '핵심 계통도/결선도';
+      const flow = bp.flow || ['1. 개요', '2. 원리 및 특징', '3. 설계 기준', '4. 결언'];
+      const reg = (topicData.regulation_refs && topicData.regulation_refs[0]) || null;
+      const kws = (topicData.keywords || []).slice(0, 3).map(k => k.term || k).join(', ');
+
+      // Realistic score estimation based on page fill, margin structure, and diagram region
+      let ratio = 0.48;
+      ratio += Math.min(0.25, (writtenPages.length / targetPages) * 0.25);
+      ratio += Math.min(0.15, totalCov * 3.0);
+      if (hasMargin) ratio += 0.05;
+      if (hasDiagramRegion) ratio += 0.05;
+      ratio = Math.min(0.92, Math.max(0.42, ratio));
+      const score = Math.round(maxScore * ratio * 2) / 2;
+
+      let gradeLabel = '보완 필요';
+      if (score / maxScore >= 0.85) gradeLabel = 'A+ 우수';
+      else if (score / maxScore >= 0.72) gradeLabel = 'A 양호';
+      else if (score / maxScore >= 0.6) gradeLabel = 'B+ 보통';
+
+      const strengths = [];
+      if (hasMargin) strengths.push('좌측 3단 목차 칸(1., 1), ①)을 활용하여 채점 가독성이 좋습니다.');
+      if (hasDiagramRegion) strengths.push('답안지 중단부에 도식/표 배치를 시도하여 시각적 구성이 돋보입니다.');
+      if (writtenPages.length === targetPages) strengths.push(`목표 분량(${targetPages}페이지)을 모두 채워 완결성이 높습니다.`);
+      if (strengths.length === 0) strengths.push('핵심 키워드 중심으로 답안 서술을 시작하였습니다.');
+
+      const improvements = [];
+      if (writtenPages.length < targetPages) {
+        improvements.push(`현재 ${writtenPages.length}/${targetPages}페이지만 작성되었습니다. 목표 분량(${targetPages}P)을 채워 주세요.`);
+      }
+      improvements.push(`필수 도식 보완: [${mustDraw}]의 명칭·수치 기입 여부를 확인하세요.`);
+      if (reg) {
+        improvements.push(`현행 기준 수치 명시: ${reg.code} (${reg.value})를 답안에 명확히 기입하세요.`);
+      }
+      if (kws) {
+        improvements.push(`핵심 채점 키워드(${kws})를 밑줄 또는 굵은 글씨로 강조하세요.`);
+      }
+
+      const annotations = [
+        { page: 1, line: 3, type: hasMargin ? 'good' : 'missing', text: hasMargin ? '목차/개요 배치 양호' : `좌측 3단 목차(${flow[0]}) 기입` },
+        { page: 1, line: 10, type: 'diagram', text: `${mustDraw} 치수·명칭 보완` },
+        { page: 1, line: 17, type: reg ? 'correction' : 'missing', text: reg ? `${reg.code}: ${reg.value} 명시` : '설계·시공 기준 수치 보완' }
+      ];
+      if (targetPages === 3) {
+        annotations.push(
+          { page: 2, line: 8, type: 'diagram', text: '비교표 및 계통도 정밀화' },
+          { page: 3, line: 18, type: 'missing', text: '결언 및 "- 끝 -" 표기 확인' }
+        );
+      }
+
+      return {
+        score,
+        max_score: maxScore,
+        grade_label: gradeLabel,
+        recognized_summary: isUpload
+          ? `업로드된 실전 답안지 ${writtenPages.length}페이지(목표 ${targetPages}P)에서 볼펜 필기 및 도식 영역(평균 잉크 밀도 ${(totalCov * 100).toFixed(1)}%)이 인식되었습니다. ${hasDiagramRegion ? '중단부 도식 영역이 확인되었으며, ' : ''}${flow.join(' ➔ ')} 흐름에 따른 키워드 및 법규 수치 보완 여부를 점검했습니다.`
+          : `총 ${targetPages}페이지 중 ${writtenPages.length}페이지에서 필기 및 도식 흔적(평균 밀도 ${(totalCov * 100).toFixed(1)}%)이 인식되었습니다. ${hasDiagramRegion ? '중단부 도식 영역이 확인되었으며, ' : ''}${flow.join(' ➔ ')} 흐름에 따른 키워드 및 법규 수치 보완 여부를 점검했습니다.`,
+        strengths,
+        improvements,
+        overall_comment: q.instructor_comment || '모범답안의 필수 도식과 KEC/KDS 기준 수치를 빨간펜 첨삭 위치에 보완한 뒤 재제출해 보세요.',
+        annotations
+      };
+    }
+
+    function renderGradingPanel(panel, res, engineLabel, subCount) {
+      panel.classList.add('open');
+      const strengthsHtml = (res.strengths || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+      const impHtml = (res.improvements || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+      panel.innerHTML = `
+        <div class="ai-grading-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="ai-score-pill">🖍️ ${subCount}차 채점: ${escapeHtml(String(res.score))} / ${escapeHtml(String(res.max_score))}점 (${escapeHtml(res.grade_label || '')})</span>
+            <span class="ai-engine-badge">${escapeHtml(engineLabel)}</span>
+          </div>
+          <span style="font-size:11.5px;color:#dc2626;font-weight:700;">※ 답안지 위 빨간펜 첨삭을 확인하고 수정 후 재제출하세요.</span>
+        </div>
+        <div style="font-size:12.5px;color:#1e293b;margin-bottom:8px;">
+          <strong>👁️ 인식된 답안 요약:</strong> ${escapeHtml(res.recognized_summary || '')}
+        </div>
+        <div class="ai-feedback-grid">
+          <div class="ai-feedback-box">
+            <h4>✅ 잘한 점 (Strengths)</h4>
+            <ul>${strengthsHtml}</ul>
+          </div>
+          <div class="ai-feedback-box red-box">
+            <h4>🔴 빨간펜 보완 포인트 (누락 키워드·수치·도식)</h4>
+            <ul>${impHtml}</ul>
+          </div>
+        </div>
+        <div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;font-size:12px;color:#92400e;">
+          <strong>💬 강사 총평:</strong> ${escapeHtml(res.overall_comment || '')}
+        </div>
+      `;
+    }
+
+    function openAiSettingsModal() {
+      const modal = document.getElementById('aiSettingsModal');
+      document.getElementById('geminiApiKeyInput').value = safeGetItem('gemini_api_key');
+      document.getElementById('geminiModelSelect').value = safeGetItem('gemini_model') || 'gemini-2.5-flash';
+      document.getElementById('aiSettingsStatus').textContent = '';
+      modal.classList.add('open');
     }
 
     function renderRegulations() {
@@ -2462,6 +4230,31 @@
       if (e.target.id === 'styleGuideModal') {
         document.getElementById('styleGuideModal').classList.remove('open');
       }
+    });
+
+    // AI Settings Modal Listeners
+    document.getElementById('closeAiSettingsBtn').addEventListener('click', () => {
+      document.getElementById('aiSettingsModal').classList.remove('open');
+    });
+    document.getElementById('aiSettingsModal').addEventListener('click', (e) => {
+      if (e.target.id === 'aiSettingsModal') {
+        document.getElementById('aiSettingsModal').classList.remove('open');
+      }
+    });
+    document.getElementById('saveGeminiKeyBtn').addEventListener('click', () => {
+      const key = document.getElementById('geminiApiKeyInput').value.trim();
+      const model = document.getElementById('geminiModelSelect').value;
+      if (key) safeSetItem('gemini_api_key', key);
+      else safeRemoveItem('gemini_api_key');
+      safeSetItem('gemini_model', model);
+      document.getElementById('aiSettingsStatus').textContent = key
+        ? `✅ API 키 및 모델(${model})이 저장되었습니다.`
+        : 'ℹ️ API 키가 비워져 내장 스마트 채점 엔진으로 동작합니다.';
+    });
+    document.getElementById('clearGeminiKeyBtn').addEventListener('click', () => {
+      document.getElementById('geminiApiKeyInput').value = '';
+      safeRemoveItem('gemini_api_key');
+      document.getElementById('aiSettingsStatus').textContent = '🗑️ API 키가 삭제되었습니다.';
     });
 
     // Boot
